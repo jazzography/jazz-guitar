@@ -7,2874 +7,361 @@
 <meta name="description" content="매일의 재즈기타 연습 목록과 기록. 배움은 준킴 유튜브와 개인레슨에서.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="1095 Guitar">
-<title>1095 Jazz Guitar v2.4 — 큰 글씨</title>
-
+<title>1095 Jazz Guitar v2.5 — 메트로놈 터치 개선</title>
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#0B1220;
-  --surface:#142034;
-  --card:#1A2B41;
-  --line:#2B3B52;
-  --mint:#63E6BE;
-  --text:#F1F6FC;
-  --muted:#93A4BA;
-  --gold:#F8C66A;
-  --danger:#FF9AAA;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:#070C15;color:var(--text);
-  font-size:16px;line-height:1.7;
-}
-button,input,select,textarea{font:inherit}
-button,a,input,select,summary{touch-action:manipulation}
-button,a{-webkit-tap-highlight-color:transparent}
-button{
-  cursor:pointer;color:inherit;border:1px solid var(--line);
-  background:var(--card);border-radius:14px;
-  min-height:48px;padding:10px 14px;
-  font-weight:650;font-size:16px;line-height:1.5;
-}
-button:hover{border-color:#59728d}
-button:active{transform:translateY(1px)}
-button:disabled{cursor:default;opacity:.4}
-button:focus-visible,a:focus-visible,input:focus-visible,
-textarea:focus-visible,select:focus-visible,summary:focus-visible{
-  outline:3px solid var(--mint);outline-offset:3px;
-}
-a{color:var(--mint);text-underline-offset:4px}
-h1,h2,h3,p{margin:0}
-h1{font-size:24px;letter-spacing:-.7px;line-height:1.4}
-h2{font-size:23px;letter-spacing:-.6px}
-h3{font-size:18px}
-small,.muted{color:var(--muted)}
-.app{
-  max-width:480px;min-height:100dvh;margin:auto;
-  background:var(--bg);border-inline:1px solid #263449;
-  padding-bottom:calc(110px + env(safe-area-inset-bottom));
-}
-header{
-  display:flex;align-items:center;gap:8px;
-  padding:max(16px,env(safe-area-inset-top)) 20px 14px;
-  border-bottom:1px solid #1a293b;
-}
-.logo{
-  display:grid;place-items:center;width:40px;height:44px;
-  border-radius:13px;background:var(--mint);color:#09251E;
-  font-size:25px;font-weight:900;
-}
-.brand{flex:1;line-height:1.3;min-width:0}
-.brand strong{display:block;font-size:13px;letter-spacing:.4px}
-.brand small{font-size:11px;letter-spacing:.5px}
-.icon-btn{
-  padding:7px 11px;min-width:44px;min-height:44px;font-size:14px;
-}
-.header-coffee{
-  display:flex;gap:4px;align-items:center;min-height:44px;
-  padding:7px 10px;font-size:14px;background:#f8c66a12;
-  color:#f8d494;border-color:#f8c66a40;
-  border-radius:13px;white-space:nowrap;
-}
-main{padding:22px 20px 12px}
-.eyebrow{
-  font-size:12px;color:var(--mint);
-  letter-spacing:1.2px;font-weight:700;
-}
-.intro{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:20px;
-}
-.intro small{
-  display:block;font-size:14px;color:var(--muted);
-  margin-top:7px;line-height:1.7;
-}
-.day-switch{display:flex;align-items:center;gap:5px}
-.day-switch button{padding:7px 10px;min-width:44px;min-height:46px}
-.day-switch .day{
-  color:var(--mint);font-variant-numeric:tabular-nums;font-size:15px;
-}
-.hero{
-  padding:20px;border:1px solid var(--line);border-radius:26px;
-  background:radial-gradient(ellipse at top,#1C3044,#132034 80%);
-  position:relative;margin-bottom:16px;
-}
-.hero-top{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;
-}
-.hero-top>div:first-child{flex:1 1 130px;min-width:0}
-.hero-top .day-switch{margin-left:auto}
-.pill{
-  font-size:12px;border:1px solid #63e6be35;
-  background:#63e6be0c;color:var(--mint);padding:4px 9px;
-  border-radius:20px;white-space:nowrap;
-}
-.hero h2{
-  font-size:40px;letter-spacing:-1px;font-weight:800;line-height:1.2;
-}
-.scale-name{color:#d0deed;font-size:18px;margin-top:5px;line-height:1.6}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{
-  padding:5px 10px;background:#0b122080;
-  border-radius:8px;font-size:14px;color:#b7c9da;
-}
-.hero-note{font-size:15px;color:var(--muted);margin-top:14px;line-height:1.7}
-.progress-meta{
-  display:flex;justify-content:space-between;font-size:14px;
-  color:var(--muted);margin:16px 0 7px;gap:8px;
-}
-.hero .progress-meta{margin-top:12px}
-.progress-meta strong{color:var(--mint);font-weight:600}
-.bar{height:7px;background:#223148;border-radius:5px;overflow:hidden}
-.bar>span{
-  display:block;height:100%;background:var(--mint);transition:width .2s;
-}
-.modes{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
-  padding:4px;background:var(--surface);
-  border-radius:16px;margin:9px 0 7px;
-}
-.modes button{
-  border:0;background:transparent;min-height:48px;
-  border-radius:12px;padding:6px;font-size:16px;color:var(--muted);
-}
-.modes button[aria-pressed=true]{background:var(--mint);color:#09251e}
-.mode-note{
-  font-size:14px;color:var(--muted);
-  margin-top:10px;margin-bottom:24px;line-height:1.8;
-}
-.section-head{
-  display:flex;justify-content:space-between;
-  align-items:baseline;margin:26px 0 10px;gap:10px;
-}
-.section-head h2{font-size:18px}
-.section-head span{font-size:14px;color:var(--muted);text-align:right}
-.routine{
-  border:1px solid var(--line);border-radius:18px;
-  background:#121E30;margin-bottom:12px;overflow:hidden;
-}
-.routine summary{
-  list-style:none;padding:16px;cursor:pointer;
-  display:flex;gap:10px;align-items:center;min-height:86px;
-}
-.routine summary::-webkit-details-marker{display:none}
-.step-num{
-  font-size:14px;color:var(--mint);font-variant-numeric:tabular-nums;
-  border:1px solid #63e6be30;border-radius:11px;width:34px;
-  height:38px;display:grid;place-items:center;
-  background:#63e6be08;flex-shrink:0;
-}
-.step-title{flex:1;min-width:0}
-.step-title strong{
-  font-size:17px;display:block;line-height:1.6;overflow-wrap:anywhere;
-}
-.step-title small{font-size:14px;line-height:1.6}
-.step-meta{
-  font-size:14px;color:var(--muted);text-align:right;flex-shrink:0;
-}
-.routine summary:after{
-  content:'＋';color:var(--muted);font-size:20px;flex-shrink:0;
-}
-.routine[open] summary:after{content:'−'}
-.routine[open]{border-color:#63e6be55}
-.task-list{border-top:1px solid #25354a;padding:0 16px}
-.task{padding:19px 0;border-bottom:1px solid #243248}
-.task:last-child{border-bottom:0}
-.task label{
-  display:flex;gap:12px;cursor:pointer;align-items:flex-start;
-  font-size:18px;line-height:1.75;min-height:44px;
-}
-.task input{
-  accent-color:var(--mint);width:24px;height:24px;
-  margin:4px 0 0;flex-shrink:0;
-}
-.task label>span{min-width:0;overflow-wrap:anywhere}
-.task input:checked+span{color:#91b7ad}
-.task-foot{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;
-  align-items:center;margin:12px 0 0 36px;gap:10px;
-}
-.task-foot span{font-size:14px;color:var(--muted);line-height:1.7}
-.task-foot button{
-  min-height:44px;font-size:14px;padding:8px 12px;
-  border-radius:9px;color:var(--mint);background:#63e6be09;
-}
-.group-lesson{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;border-top:1px solid #2b3b52;padding:15px 16px;
-  min-height:56px;background:#63e6be06;color:#8ce9cd;
-  text-decoration:none;font-size:14px;line-height:1.75;
-}
-.group-lesson:hover{background:#63e6be12}
-.note-card{
-  background:var(--surface);border:1px solid var(--line);
-  border-radius:18px;padding:18px;margin-top:24px;
-}
-.note-top{
-  display:flex;justify-content:space-between;
-  margin-bottom:9px;font-size:16px;gap:10px;flex-wrap:wrap;
-}
-.note-top small{font-size:14px}
-textarea{
-  resize:vertical;width:100%;min-height:118px;
-  border:1px solid #30445d;border-radius:12px;background:#0b1525;
-  color:var(--text);padding:14px;font-size:17px;line-height:1.8;
-}
-input,select{
-  border:1px solid #30445d;border-radius:12px;background:#0b1525;
-  color:var(--text);padding:10px;min-height:48px;
-  max-width:100%;font-size:16px;
-}
-input[type=number]{width:100%}
-.primary{
-  background:var(--mint);border-color:var(--mint);color:#09251e;
-  width:100%;min-height:58px;border-radius:16px;
-  font-size:17px;padding:14px 16px;
-}
-.finish{margin-top:16px}
-.finish-help{
-  text-align:center;font-size:14px;color:var(--muted);
-  margin:12px 0 20px;line-height:1.8;
-}
-.quick-links{
-  display:flex;justify-content:center;
-  gap:20px;font-size:14px;margin-top:20px;
-}
-.nav{
-  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:480px;display:grid;
-  grid-template-columns:repeat(4,1fr);
-  padding:8px 12px max(8px,env(safe-area-inset-bottom));
-  gap:6px;z-index:10;background:#0e1828ed;
-  backdrop-filter:blur(20px);border-top:1px solid #263449;
-}
-.nav button{
-  border:0;background:transparent;border-radius:14px;
-  padding:7px 2px;min-height:64px;display:flex;flex-direction:column;
-  gap:5px;align-items:center;color:var(--muted);font-size:13px;
-}
-.nav b{font-size:23px;line-height:26px;font-weight:500}
-.nav button[aria-current=page]{background:#63e6be0e;color:var(--mint)}
-dialog{
-  position:fixed;inset:auto 0 0;margin:0 auto;width:100%;
-  max-width:480px;max-height:90dvh;border:1px solid #30445d;
-  border-radius:28px 28px 0 0;background:#142034;color:var(--text);
-  padding:12px 20px max(24px,env(safe-area-inset-bottom));
-  box-shadow:0 -20px 80px #0004;overscroll-behavior:contain;
-}
-dialog::backdrop{background:#030915b8;backdrop-filter:blur(8px)}
-.handle{
-  width:36px;height:4px;background:#526278;
-  margin:0 auto 18px;border-radius:5px;
-}
-.dialog-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:20px;
-}
-.dialog-head button{min-width:48px;min-height:48px}
-.dialog-head h2{margin-top:3px;font-size:24px;line-height:1.5}
-.block{
-  background:#0e192a;border:1px solid #2b3b52;
-  border-radius:16px;padding:18px;margin-bottom:12px;
-}
-.block p{font-size:14px;color:var(--muted);margin-top:7px;line-height:1.85}
-.block h3{font-size:18px}
-.row{display:flex;gap:9px;align-items:center}
-.row>*{flex:1;min-width:0}
-.stack{display:grid;gap:10px}
-.list-btn{
-  width:100%;text-align:left;display:flex;
-  justify-content:space-between;gap:8px;
-  font-size:16px;line-height:1.7;padding:14px;
-}
-.list-btn small{font-size:14px;display:block;margin-top:4px;line-height:1.7}
-.list-btn.current{border-color:var(--mint)}
-.search{width:100%;margin:12px 0}
-.tune-list{max-height:40dvh;overflow:auto;display:grid;gap:7px}
-.tune-list button{min-height:76px}
-.metric-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;
-}
-.metric{
-  background:#0e192a;border:1px solid #2b3b52;
-  border-radius:16px;padding:15px;
-}
-.metric strong{
-  display:block;font-size:32px;color:var(--mint);
-  font-variant-numeric:tabular-nums;
-}
-.metric strong span{font-size:16px!important}
-.metric small{font-size:14px;line-height:1.6}
-.heat{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:7px;margin:16px 0;
-}
-.heat button{
-  padding:0;min-height:44px;font-size:14px;
-  border-radius:6px;background:#23334b;
-}
-.heat button.done{background:#63e6be;color:#09251e}
-.heat button.partial{background:#285b53;color:#c3ffe9}
-.heat button.current{outline:2px solid var(--gold);outline-offset:1px}
-.tempo{
-  font-size:80px;text-align:center;font-weight:800;
-  color:var(--mint);font-variant-numeric:tabular-nums;line-height:1.3;
-}
-.beat-dots{display:flex;justify-content:center;gap:16px;margin:24px}
-.beat-dots i{
-  width:16px;height:16px;border:1px solid #526278;
-  border-radius:50%;background:#223148;
-}
-.beat-dots i.on{
-  background:var(--mint);border-color:var(--mint);
-  box-shadow:0 0 12px #63e6be50;
-}
-#bpm-minus,#bpm-plus,#tap{font-size:18px;min-height:56px}
-.range{width:100%;accent-color:var(--mint);padding:0;min-height:44px}
-.field-label{
-  display:block;font-size:15px;color:var(--muted);margin-bottom:10px;
-}
-.tempo-option{
-  display:flex;gap:12px;align-items:center;margin-top:16px;
-  font-size:16px;color:var(--text);cursor:pointer;
-  min-height:52px;line-height:1.7;
-}
-.tempo-option input{
-  width:24px;height:24px;min-height:0;padding:0;
-  flex-shrink:0;accent-color:var(--mint);
-}
-.timer-box{
-  position:sticky;top:0;background:#102a29;
-  border:1px solid #63e6be55;border-radius:18px;
-  padding:15px;margin-bottom:15px;z-index:9;
-}
-.timer-box .row{margin-top:10px}
-.timer-box strong{
-  font-size:36px;color:var(--mint);font-variant-numeric:tabular-nums;
-}
-.timer-box small{display:block;font-size:15px;line-height:1.7}
-.timer-box button{min-height:46px;font-size:15px;padding:8px}
-.timer-box[hidden]{display:none}
-.toast{
-  position:fixed;left:50%;transform:translateX(-50%);bottom:116px;
-  width:calc(100% - 36px);max-width:428px;
-  border:1px solid #63e6be60;background:#17352f;color:#d2fff0;
-  border-radius:14px;padding:13px 16px;font-size:15px;
-  z-index:50;box-shadow:0 6px 30px #0006;line-height:1.7;
-}
-.toast:empty{display:none}
-.warning{
-  font-size:14px;color:var(--gold);padding:12px;background:#f8c66a0d;
-  border:1px solid #f8c66a40;border-radius:12px;
-  margin-bottom:12px;line-height:1.8;
-}
-.fret-scroll{overflow:auto;margin-top:12px}
-.fretboard{
-  border-collapse:collapse;min-width:760px;
-  width:100%;font-size:14px;text-align:center;
-}
-.fretboard th{
-  font-weight:400;color:var(--muted);height:34px;min-width:50px;
-}
-.fretboard td{border:1px solid #344155;height:42px;padding:2px}
-.fretboard td span{
-  display:inline-grid;place-content:center;width:31px;height:31px;
-  border-radius:50%;background:#2b554e;color:#c4fbee;font-size:12px;
-}
-.fretboard td.root span{background:var(--mint);color:#09251e;font-weight:800}
-.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
-.empty{color:var(--muted);font-size:12px;padding:20px 0}
-.hidden,[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0B1220;--surface:#142034;--card:#1A2B41;--line:#2B3B52;--mint:#63E6BE;--text:#F1F6FC;--muted:#93A4BA;--gold:#F8C66A;--danger:#FF9AAA;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#070C15;color:var(--text);font-size:14px;line-height:1.6}button,input,select,textarea{font:inherit}button,a,input,select,summary{touch-action:manipulation}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:44px;padding:10px 14px;font-weight:650}button:hover{border-color:#59728d}button:active{transform:translateY(1px)}button:disabled{cursor:default;opacity:.4}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}a{color:var(--mint);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:-.7px}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:16px}small,.muted{color:var(--muted)}.app{max-width:480px;min-height:100dvh;margin:auto;background:var(--bg);border-inline:1px solid #263449;padding-bottom:calc(92px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:10px;padding:max(16px,env(safe-area-inset-top)) 20px 14px;border-bottom:1px solid #1a293b}.logo{display:grid;place-items:center;width:40px;height:44px;border-radius:13px;background:var(--mint);color:#09251E;font-size:25px;font-weight:900}.brand{flex:1;line-height:1.3}.brand strong{display:block;font-size:13px;letter-spacing:1px}.brand small{font-size:10px;letter-spacing:.5px}.icon-btn{padding:7px 11px;min-width:44px;font-size:12px}main{padding:22px 20px 12px}.eyebrow{font-size:10px;color:var(--mint);letter-spacing:2px;font-weight:700}.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.intro small{display:block;margin-top:4px;font-size:12px}.day-switch{display:flex;align-items:center;gap:5px}.day-switch button{padding:6px 10px}.day-switch .day{color:var(--mint);font-variant-numeric:tabular-nums;font-size:13px}.hero{padding:22px;border:1px solid var(--line);border-radius:26px;background:radial-gradient(ellipse at top,#1C3044,#132034 80%);position:relative;margin-bottom:18px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.pill{font-size:10px;border:1px solid #63e6be35;background:#63e6be0c;color:var(--mint);padding:4px 9px;border-radius:20px;white-space:nowrap}.hero h2{font-size:32px;letter-spacing:-1px;font-weight:800}.scale-name{color:#d0deed;font-size:14px;margin-top:2px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.chip{padding:4px 9px;background:#0b122080;border-radius:8px;font-size:11px;color:#b7c9da}.hero-note{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.7}.progress-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:16px 0 7px}.progress-meta strong{color:var(--mint);font-weight:600}.bar{height:5px;background:#223148;border-radius:5px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--mint);transition:width .2s}.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--surface);border-radius:16px;margin:9px 0 7px}.modes button{border:0;background:transparent;min-height:40px;border-radius:12px;padding:6px;font-size:12px;color:var(--muted)}.modes button[aria-pressed=true]{background:var(--mint);color:#09251e}.mode-note{font-size:11px;color:var(--muted);margin-bottom:20px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px}.section-head h2{font-size:14px}.section-head span{font-size:11px;color:var(--muted)}.routine{border:1px solid var(--line);border-radius:18px;background:#121E30;margin-bottom:9px;overflow:hidden}.routine summary{list-style:none;padding:16px;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:72px}.routine summary::-webkit-details-marker{display:none}.step-num{font-size:12px;color:var(--mint);font-variant-numeric:tabular-nums;border:1px solid #63e6be30;border-radius:11px;width:32px;height:34px;display:grid;place-items:center;background:#63e6be08;flex-shrink:0}.step-title{flex:1}.step-title strong{font-size:13px;display:block}.step-title small{font-size:11px}.step-meta{font-size:11px;color:var(--muted);text-align:right}.routine summary:after{content:'＋';color:var(--muted);font-size:17px}.routine[open] summary:after{content:'−'}.routine[open]{border-color:#63e6be55}.task-list{border-top:1px solid #25354a;padding:0 16px}.task{padding:14px 0;border-bottom:1px solid #243248}.task:last-child{border-bottom:0}.task label{display:flex;gap:10px;cursor:pointer;align-items:flex-start;font-size:13px;line-height:1.6}.task input{accent-color:var(--mint);width:19px;height:19px;margin:2px 0 0;flex-shrink:0}.task input:checked+span{color:#91b7ad}.task-foot{display:flex;justify-content:space-between;align-items:center;margin:9px 0 0 29px;gap:8px}.task-foot span{font-size:11px;color:var(--muted)}.task-foot button{min-height:32px;font-size:10px;padding:4px 10px;border-radius:9px;color:var(--mint);background:#63e6be09}.note-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}.note-top{display:flex;justify-content:space-between;margin-bottom:9px;font-size:12px}.note-top small{font-size:10px}textarea{resize:vertical;width:100%;min-height:85px;border:1px solid #30445d;border-radius:12px;background:#0b1525;color:var(--text);padding:12px;font-size:16px;line-height:1.6}input,select{border:1px solid #30445d;border-radius:12px;background:#0b1525;color:var(--text);padding:10px;min-height:44px;max-width:100%}input[type=number]{width:100%}.primary{background:var(--mint);border-color:var(--mint);color:#09251e;width:100%;min-height:54px;border-radius:16px}.finish{margin-top:16px}.finish-help{text-align:center;font-size:11px;color:var(--muted);margin:8px 0 20px}.quick-links{display:flex;justify-content:center;gap:20px;font-size:11px;margin-top:14px}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:6px;z-index:10;background:#0e1828ed;backdrop-filter:blur(20px);border-top:1px solid #263449}.nav button{border:0;background:transparent;border-radius:14px;padding:7px 2px;min-height:52px;display:flex;flex-direction:column;gap:3px;align-items:center;color:var(--muted);font-size:10px}.nav b{font-size:20px;line-height:24px;font-weight:500}.nav button[aria-current=page]{background:#63e6be0e;color:var(--mint)}dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:480px;max-height:90dvh;border:1px solid #30445d;border-radius:28px 28px 0 0;background:#142034;color:var(--text);padding:12px 22px max(24px,env(safe-area-inset-bottom));box-shadow:0 -20px 80px #0004;overscroll-behavior:contain}dialog::backdrop{background:#030915b8;backdrop-filter:blur(8px)}.handle{width:36px;height:4px;background:#526278;margin:0 auto 18px;border-radius:5px}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.dialog-head button{min-width:44px}.dialog-head h2{margin-top:3px}.block{background:#0e192a;border:1px solid #2b3b52;border-radius:16px;padding:16px;margin-bottom:12px}.block p{font-size:12px;color:var(--muted);margin-top:7px}.block h3{font-size:14px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}.stack{display:grid;gap:10px}.list-btn{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;font-size:13px}.list-btn small{font-size:10px;display:block;margin-top:4px}.list-btn.current{border-color:var(--mint)}.search{width:100%;margin:12px 0}.tune-list{max-height:40dvh;overflow:auto;display:grid;gap:7px}.tune-list button{min-height:58px}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.metric{background:#0e192a;border:1px solid #2b3b52;border-radius:16px;padding:15px}.metric strong{display:block;font-size:26px;color:var(--mint);font-variant-numeric:tabular-nums}.metric small{font-size:11px}.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0}.heat button{padding:0;min-height:32px;font-size:10px;border-radius:6px;background:#23334b}.heat button.done{background:#63e6be;color:#09251e}.heat button.partial{background:#285b53;color:#c3ffe9}.heat button.current{outline:2px solid var(--gold);outline-offset:1px}.tempo{font-size:64px;text-align:center;font-weight:800;color:var(--mint);font-variant-numeric:tabular-nums;line-height:1.3}.beat-dots{display:flex;justify-content:center;gap:12px;margin:20px}.beat-dots i{width:13px;height:13px;border:1px solid #526278;border-radius:50%;background:#223148}.beat-dots i.on{background:var(--mint);border-color:var(--mint);box-shadow:0 0 12px #63e6be50}.range{width:100%;accent-color:var(--mint);padding:0}.field-label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}.timer-box{position:sticky;top:0;background:#102a29;border:1px solid #63e6be55;border-radius:18px;padding:15px;margin-bottom:15px;z-index:9}.timer-box .row{margin-top:10px}.timer-box strong{font-size:30px;color:var(--mint);font-variant-numeric:tabular-nums}.timer-box small{display:block;font-size:11px}.timer-box button{min-height:37px;font-size:11px;padding:6px}.timer-box[hidden]{display:none}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;width:calc(100% - 36px);max-width:428px;border:1px solid #63e6be60;background:#17352f;color:#d2fff0;border-radius:14px;padding:13px 16px;font-size:12px;z-index:50;box-shadow:0 6px 30px #0006}.toast:empty{display:none}.warning{font-size:12px;color:var(--gold);padding:12px;background:#f8c66a0d;border:1px solid #f8c66a40;border-radius:12px;margin-bottom:12px}.fret-scroll{overflow:auto;margin-top:12px}.fretboard{border-collapse:collapse;min-width:650px;width:100%;font-size:10px;text-align:center}.fretboard th{font-weight:400;color:var(--muted);height:27px;min-width:44px}.fretboard td{border:1px solid #344155;height:34px;padding:2px}.fretboard td span{display:inline-grid;place-content:center;width:25px;height:25px;border-radius:50%;background:#2b554e;color:#c4fbee;font-size:9px}.fretboard td.root span{background:var(--mint);color:#09251e;font-weight:800}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}.empty{color:var(--muted);font-size:12px;padding:20px 0}.support{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.support a{display:block;text-align:center;padding:10px;background:#1a2b41;border-radius:12px;text-decoration:none;font-size:12px}.hidden{display:none!important}[hidden]{display:none!important}@media(max-width:360px){main{padding:18px 14px}header{padding-inline:14px}.hero{padding:18px}.hero h2{font-size:29px}.intro{gap:4px}.intro h1{font-size:18px}.day-switch{gap:2px}.day-switch button{padding:6px 8px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+.hero{padding:18px;margin-bottom:16px}.hero-top{margin-bottom:8px}.hero .chips{margin-top:10px}.hero-note{margin-top:10px;font-size:11px}.hero .progress-meta{margin-top:12px}.hero h2{font-size:30px}.intro{margin-bottom:14px}.intro small{display:none}.routine summary{min-height:66px;padding:13px 16px}
+.tempo-option{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:12px;color:var(--text);cursor:pointer;min-height:44px}.tempo-option input{width:19px;height:19px;min-height:0;padding:0;flex-shrink:0;accent-color:var(--mint)}
 
-/* 유튜브와 개인레슨 */
-.learn-card{
-  border:1px solid #36516a;border-radius:20px;padding:22px;
-  background:linear-gradient(140deg,#183547,#142034);
-  margin:26px 0 14px;
-}
-.learn-card h2{font-size:24px;margin:7px 0 9px;line-height:1.5}
-.learn-card>p{font-size:15px;line-height:1.85;color:#b8cddd;word-break:keep-all}
-.learn-actions{display:grid;gap:9px;margin-top:16px}
-.learn-actions a{
-  display:flex;align-items:center;gap:11px;border:1px solid #476177;
-  border-radius:13px;padding:14px;min-height:78px;
-  text-decoration:none;font-size:17px;font-weight:650;line-height:1.6;
-}
-.learn-actions a>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
-.learn-actions small{display:block;font-size:14px;font-weight:400;margin-top:3px;line-height:1.6}
-.lesson-video{background:#112539;color:#eef6fd}
-.lesson-video>span:first-child{
-  background:#ff6b6b;color:#112539;display:grid;
-  place-items:center;width:34px;height:34px;border-radius:9px;
-  font-size:12px;flex-shrink:0;
-}
-.lesson-personal{background:#63e6be16;color:#9af6d8}
-.lesson-personal>span:first-child{
-  background:#63e6be;color:#09251e;display:grid;
-  place-items:center;width:34px;height:34px;border-radius:9px;
-  font-size:19px;flex-shrink:0;
-}
+/* Practice list → lessons and private teaching → support. */
+.brand strong{font-size:12px}.header-coffee{display:flex;gap:4px;align-items:center;min-height:40px;padding:7px 10px;font-size:11px;background:#f8c66a12;color:#f8d494;border-color:#f8c66a40;border-radius:13px;white-space:nowrap}.intro small{display:block;font-size:11px;color:var(--muted);margin-top:5px}.task-foot{margin-top:7px}.group-lesson{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #2b3b52;padding:13px 16px;min-height:48px;background:#63e6be06;color:#8ce9cd;text-decoration:none;font-size:11px;line-height:1.6}.group-lesson:hover{background:#63e6be12}.learn-card{border:1px solid #36516a;border-radius:20px;padding:20px;background:linear-gradient(140deg,#183547,#142034);margin:22px 0 14px}.learn-card h2{font-size:20px;margin:7px 0 9px}.learn-card>p{font-size:12px;line-height:1.8;color:#b8cddd;word-break:keep-all}.learn-actions{display:grid;gap:9px;margin-top:16px}.learn-actions a{display:flex;align-items:center;gap:11px;border:1px solid #476177;border-radius:13px;padding:12px;min-height:61px;text-decoration:none;font-size:13px;font-weight:650}.learn-actions a>span:nth-child(2){flex:1}.learn-actions small{display:block;font-size:10px;font-weight:400;margin-top:3px}.lesson-video{background:#112539;color:#eef6fd}.lesson-video>span:first-child{background:#ff6b6b;color:#112539;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;font-size:12px}.lesson-personal{background:#63e6be16;color:#9af6d8}.lesson-personal>span:first-child{background:#63e6be;color:#09251e;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;font-size:19px}.coffee-card{position:relative;isolation:isolate;border-radius:24px;border:1px solid #d6ad71;background:radial-gradient(ellipse at 0% 100%,#84552c33,transparent 65%),#f3d8aa;color:#382719;padding:20px;margin:20px 0 16px;overflow:hidden;box-shadow:0 12px 28px #0002}.coffee-card:before{content:'♫';position:absolute;right:-7px;top:-30px;font-size:160px;font-weight:800;color:#7c4a2510;z-index:-1;transform:rotate(-15deg)}.coffee-label{font-size:8px;font-weight:800;letter-spacing:1.6px;color:#704426}.coffee-body{display:flex;gap:9px;align-items:center;margin:14px 0 17px}.coffee-illustration{width:104px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;transform:rotate(-5deg);transition:transform .2s}.coffee-card:hover .coffee-illustration{transform:rotate(0deg)}.coffee-note{font-size:9px;font-weight:700;background:#ffedcd;border:1px solid #c9a87c;border-radius:20px;padding:3px 8px;transform:rotate(4deg);margin-top:2px}.coffee-steam{fill:none;stroke:#9f663c;stroke-width:3;stroke-linecap:round;opacity:.6;animation:coffee-rise 3s ease-in-out infinite}.steam-two{animation-delay:.5s}.steam-three{animation-delay:1s}@keyframes coffee-rise{0%,100%{transform:translateY(2px);opacity:.35}50%{transform:translateY(-3px);opacity:.8}}.coffee-copy h2{font-size:25px;line-height:1.3;letter-spacing:-.8px;color:#382719}.coffee-copy p{font-size:11px;line-height:1.8;color:#6a482c;margin-top:10px;word-break:keep-all}.coffee-buttons{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}.coffee-buttons a{min-height:48px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:13px;font-size:11px;font-weight:800;text-decoration:none;border:1px solid #4c302322;box-shadow:0 3px 0 #58371e22;transition:transform .15s}.coffee-buttons a:hover{transform:translateY(-2px)}.coffee-pay-kakao{background:#fee500;color:#282212}.coffee-pay-kofi{background:#e96557;color:#fff}.coffee-footer{margin-top:16px;border-top:1px dashed #b48a5f;padding-top:10px;font-size:9px;text-align:center;color:#765334}.support-note{font-size:12px;color:var(--muted);text-align:center;line-height:1.8;margin:20px 0}.coffee-card .coffee-copy p{color:#6a482c}.coffee-card h2{color:#382719}.coffee-card .coffee-pay-kakao{color:#282212}.coffee-card .coffee-pay-kofi{color:#fff}
+@media(max-width:360px){header{gap:6px}.brand strong{font-size:10px;letter-spacing:.5px}.brand small{font-size:8px}.logo{width:32px;height:38px;font-size:21px}.header-coffee{padding:6px 8px}.header-coffee span{display:none}.icon-btn{min-width:38px;padding:7px 9px}.coffee-card{padding:17px}.coffee-illustration{width:85px}.coffee-illustration svg{width:80px;height:93px}.coffee-copy h2{font-size:23px}.coffee-copy p{font-size:10px}.coffee-buttons a{font-size:10px}.coffee-label{font-size:7px;letter-spacing:1px}.learn-card{padding:17px}}
+@media(prefers-reduced-motion:reduce){.coffee-steam{animation:none!important}.coffee-illustration,.coffee-buttons a{transition:none!important}}
+/* v2.4 — readable from the music stand */
+body{font-size:16px;line-height:1.7}
+button{font-size:16px;min-height:48px;line-height:1.5}
+.app{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:24px;line-height:1.4}h2{font-size:23px}h3{font-size:18px}
+header{gap:8px}.brand{min-width:0}.brand strong{font-size:13px;letter-spacing:.4px}.brand small{font-size:11px}.icon-btn{font-size:14px;min-width:44px;min-height:44px}.header-coffee{font-size:14px;min-height:44px}
+.eyebrow{font-size:12px;letter-spacing:1.2px}.intro small{font-size:14px;line-height:1.7;margin-top:7px}.intro{margin-bottom:20px}
+.hero{padding:20px}.hero-top{flex-wrap:wrap;gap:12px}.hero-top>div:first-child{flex:1 1 130px;min-width:0}.hero-top .day-switch{margin-left:auto}.hero h2{font-size:40px;line-height:1.2}.scale-name{font-size:18px;line-height:1.6;margin-top:5px}.pill{font-size:12px}.day-switch{gap:5px}.day-switch button{min-width:44px;min-height:46px;padding:7px 10px}.day-switch .day{font-size:15px}.chip{font-size:14px;padding:5px 10px}.chips{gap:8px}.hero-note{font-size:15px;line-height:1.7;margin-top:14px}.progress-meta{font-size:14px;gap:8px}.bar{height:7px}
+.section-head{gap:10px;align-items:baseline;margin-top:26px}.section-head h2{font-size:18px}.section-head span{font-size:14px;text-align:right}.modes{gap:5px}.modes button{font-size:16px;min-height:48px}.mode-note{font-size:14px;line-height:1.8;margin-top:10px;margin-bottom:24px}
+.routine{margin-bottom:12px}.routine summary{padding:16px;min-height:86px;gap:10px}.step-num{width:34px;height:38px;font-size:14px}.step-title{min-width:0}.step-title strong{font-size:17px;line-height:1.6;overflow-wrap:anywhere}.step-title small{font-size:14px;line-height:1.6}.step-meta{font-size:14px;flex-shrink:0}.routine summary:after{font-size:20px;flex-shrink:0}.task-list{padding:0 16px}.task{padding:19px 0}.task label{font-size:18px;line-height:1.75;gap:12px;min-height:44px}.task input{width:24px;height:24px;margin-top:4px}.task label>span{min-width:0;overflow-wrap:anywhere}.task-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:12px 0 0 36px}.task-foot span{font-size:14px;line-height:1.7}.task-foot button{font-size:14px;min-height:44px;padding:8px 12px}.group-lesson{font-size:14px;line-height:1.75;padding:15px 16px;min-height:56px}
+.note-card{padding:18px;margin-top:24px}.note-top{font-size:16px;gap:10px;flex-wrap:wrap}.note-top small{font-size:14px}textarea{font-size:17px;line-height:1.8;min-height:118px;padding:14px}.primary{font-size:17px;min-height:58px;padding:14px 16px}.finish-help{font-size:14px;line-height:1.8;margin-top:12px}.quick-links{font-size:14px;margin-top:20px}.nav button{font-size:13px;min-height:64px;gap:5px}.nav b{font-size:23px;line-height:26px}
+dialog{padding-left:20px;padding-right:20px}.dialog-head h2{font-size:24px;line-height:1.5}.dialog-head button{min-width:48px;min-height:48px}.block{padding:18px}.block h3{font-size:18px}.block p{font-size:14px;line-height:1.85}.field-label{font-size:15px;margin-bottom:10px}input,select{font-size:16px;min-height:48px}.list-btn{font-size:16px;line-height:1.7;padding:14px}.list-btn small{font-size:14px;line-height:1.7}.tune-list button{min-height:76px}.metric strong{font-size:32px}.metric small{font-size:14px;line-height:1.6}.metric strong span{font-size:16px!important}.heat{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.heat button{min-height:44px;font-size:14px}
+.tempo{font-size:80px;line-height:1.3}.beat-dots{gap:16px;margin:24px}.beat-dots i{width:16px;height:16px}#bpm-minus,#bpm-plus,#tap{font-size:18px;min-height:56px}.tempo-option{font-size:16px;line-height:1.7;gap:12px;min-height:52px}.tempo-option input{width:24px;height:24px;min-height:0}.range{min-height:44px}.timer-box small{font-size:15px;line-height:1.7}.timer-box strong{font-size:36px}.timer-box button{font-size:15px;min-height:46px;padding:8px}.toast{font-size:15px;line-height:1.7;bottom:116px}.warning{font-size:14px;line-height:1.8}.fretboard{min-width:760px;font-size:14px}.fretboard th{height:34px;min-width:50px}.fretboard td{height:42px}.fretboard td span{width:31px;height:31px;font-size:12px}
+.learn-card{padding:22px;margin-top:26px}.learn-card h2{font-size:24px;line-height:1.5}.learn-card>p{font-size:15px;line-height:1.85}.learn-actions a{font-size:17px;line-height:1.6;min-height:78px;padding:14px}.learn-actions small{font-size:14px;line-height:1.6}.learn-actions a>span:first-child{width:34px;height:34px;flex-shrink:0}.learn-actions a>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.coffee-card{padding:22px}.coffee-label{font-size:12px;letter-spacing:.6px;line-height:1.8}.coffee-copy h2{font-size:29px;line-height:1.4}.coffee-copy p{font-size:14px;line-height:1.8}.coffee-note{font-size:12px}.coffee-buttons a{font-size:15px;line-height:1.6;min-height:56px;padding:10px 8px;text-align:center}.coffee-footer{font-size:14px;line-height:1.7}.support-note{font-size:15px;line-height:1.8}
+@media(max-width:400px){.coffee-buttons{grid-template-columns:1fr}.coffee-buttons a{font-size:16px}.hero{padding:18px}.learn-card{padding:18px}.coffee-card{padding:18px}.coffee-illustration{width:84px}.coffee-illustration svg{width:80px;height:94px}.coffee-copy h2{font-size:27px}.coffee-body{gap:10px}.coffee-note{font-size:11px}.learn-actions a{font-size:16px}}
+@media(max-width:360px){header{gap:6px}.brand strong{font-size:12px}.brand small{font-size:10px}.logo{width:32px;height:38px}.header-coffee{min-width:42px;padding:7px}.header-coffee span{display:none}.icon-btn{font-size:14px;min-width:42px}.intro h1{font-size:23px}.modes button{font-size:15px}.section-head h2{font-size:17px}.section-head span{font-size:14px}.routine summary{padding:14px 12px;gap:8px}.step-title strong{font-size:17px}.task-list{padding-inline:14px}.task label{font-size:17px}.task-foot{margin-left:0}.task-foot button{font-size:14px;padding:8px 10px}.nav{padding-inline:8px;gap:3px}.nav button{font-size:12px}dialog{padding-inline:16px}.dialog-head h2{font-size:22px}.coffee-copy h2{font-size:26px}.coffee-copy p{font-size:14px}.coffee-label{font-size:12px}.coffee-footer{font-size:14px}.list-btn{font-size:16px}.learn-actions a{gap:9px}.eyebrow{font-size:12px;letter-spacing:1px}}
 
-/* 커피 후원 */
-.coffee-card{
-  position:relative;isolation:isolate;border-radius:24px;
-  border:1px solid #d6ad71;
-  background:radial-gradient(ellipse at 0% 100%,#84552c33,transparent 65%),#f3d8aa;
-  color:#382719;padding:22px;margin:20px 0 16px;
-  overflow:hidden;box-shadow:0 12px 28px #0002;
-}
-.coffee-card:before{
-  content:'♫';position:absolute;right:-7px;top:-30px;
-  font-size:160px;font-weight:800;color:#7c4a2510;
-  z-index:-1;transform:rotate(-15deg);
-}
-.coffee-label{
-  font-size:12px;font-weight:800;letter-spacing:.6px;
-  color:#704426;line-height:1.8;
-}
-.coffee-body{display:flex;gap:9px;align-items:center;margin:14px 0 17px}
-.coffee-illustration{
-  width:104px;flex-shrink:0;display:flex;flex-direction:column;
-  align-items:center;transform:rotate(-5deg);transition:transform .2s;
-}
-.coffee-card:hover .coffee-illustration{transform:rotate(0deg)}
-.coffee-note{
-  font-size:12px;font-weight:700;background:#ffedcd;
-  border:1px solid #c9a87c;border-radius:20px;padding:3px 8px;
-  transform:rotate(4deg);margin-top:2px;
-}
-.coffee-steam{
-  fill:none;stroke:#9f663c;stroke-width:3;stroke-linecap:round;
-  opacity:.6;animation:coffee-rise 3s ease-in-out infinite;
-}
-.steam-two{animation-delay:.5s}
-.steam-three{animation-delay:1s}
-@keyframes coffee-rise{
-  0%,100%{transform:translateY(2px);opacity:.35}
-  50%{transform:translateY(-3px);opacity:.8}
-}
-.coffee-copy h2{font-size:29px;line-height:1.4;letter-spacing:-.8px;color:#382719}
-.coffee-copy p{
-  font-size:14px;line-height:1.8;color:#6a482c;
-  margin-top:10px;word-break:keep-all;
-}
-.coffee-buttons{
-  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;
-}
-.coffee-buttons a{
-  min-height:56px;display:flex;align-items:center;justify-content:center;
-  gap:4px;border-radius:13px;font-size:15px;font-weight:800;
-  text-decoration:none;border:1px solid #4c302322;
-  box-shadow:0 3px 0 #58371e22;transition:transform .15s;
-  line-height:1.6;padding:10px 8px;text-align:center;
-}
-.coffee-buttons a:hover{transform:translateY(-2px)}
-.coffee-pay-kakao{background:#fee500;color:#282212}
-.coffee-pay-kofi{background:#e96557;color:#fff}
-.coffee-footer{
-  margin-top:16px;border-top:1px dashed #b48a5f;padding-top:10px;
-  font-size:14px;text-align:center;color:#765334;line-height:1.7;
-}
-.support-note{
-  font-size:15px;color:var(--muted);
-  text-align:center;line-height:1.8;margin:20px 0;
-}
-.coffee-card .coffee-copy p{color:#6a482c}
-.coffee-card h2{color:#382719}
-.coffee-card .coffee-pay-kakao{color:#282212}
-.coffee-card .coffee-pay-kofi{color:#fff}
-
-@media(max-width:400px){
-  .coffee-buttons{grid-template-columns:1fr}
-  .coffee-buttons a{font-size:16px}
-  .hero{padding:18px}
-  .learn-card{padding:18px}
-  .coffee-card{padding:18px}
-  .coffee-illustration{width:84px}
-  .coffee-illustration svg{width:80px;height:94px}
-  .coffee-copy h2{font-size:27px}
-  .coffee-body{gap:10px}
-  .coffee-note{font-size:11px}
-  .learn-actions a{font-size:16px}
-}
-@media(max-width:360px){
-  main{padding:18px 14px}
-  header{padding-inline:14px;gap:6px}
-  .brand strong{font-size:12px}
-  .brand small{font-size:10px}
-  .logo{width:32px;height:38px;font-size:21px}
-  .header-coffee{min-width:42px;padding:7px}
-  .header-coffee span{display:none}
-  .icon-btn{font-size:14px;min-width:42px;padding:7px 9px}
-  .intro{gap:4px}
-  .intro h1{font-size:23px}
-  .day-switch{gap:2px}
-  .day-switch button{padding:6px 8px}
-  .modes button{font-size:15px}
-  .section-head h2{font-size:17px}
-  .section-head span{font-size:14px}
-  .routine summary{padding:14px 12px;gap:8px}
-  .step-title strong{font-size:17px}
-  .task-list{padding-inline:14px}
-  .task label{font-size:17px}
-  .task-foot{margin-left:0}
-  .task-foot button{font-size:14px;padding:8px 10px}
-  .nav{padding-inline:8px;gap:3px}
-  .nav button{font-size:12px}
-  dialog{padding-inline:16px}
-  .dialog-head h2{font-size:22px}
-  .coffee-copy h2{font-size:26px}
-  .coffee-copy p{font-size:14px}
-  .coffee-label{font-size:12px}
-  .coffee-footer{font-size:14px}
-  .list-btn{font-size:16px}
-  .learn-actions a{gap:9px}
-  .eyebrow{font-size:12px;letter-spacing:1px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{transition:none!important;scroll-behavior:auto!important}
-  .coffee-steam{animation:none!important}
-}
+/* Prevent iOS callouts, selection and drag on tempo controls only. */
+#bpm-minus,#bpm-plus,#bpm-minus *,#bpm-plus *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-user-drag:none;touch-action:none}
 </style>
 </head>
-
 <body>
 <div class="app">
-  <header>
-    <div class="logo" aria-hidden="true">♮</div>
-    <div class="brand">
-      <strong>1095 JAZZ GUITAR</strong>
-      <small>DAILY LIST · BY JUN KIM</small>
-    </div>
-    <button id="support-open" class="header-coffee"
-      aria-label="준킴에게 커피 한 잔 후원하기">
-      ☕ <span data-ko="응원" data-en="Support">응원</span>
-    </button>
-    <button id="lang" class="icon-btn" aria-label="언어 변경">EN</button>
-  </header>
-
-  <main id="main"></main>
-
-  <nav class="nav" aria-label="주 메뉴">
-    <button data-nav="home" aria-current="page">
-      <b aria-hidden="true">⌂</b>
-      <span data-ko="오늘 연습" data-en="Practice"></span>
-    </button>
-    <button data-nav="course">
-      <b aria-hidden="true">▤</b>
-      <span data-ko="커리큘럼" data-en="Courses"></span>
-    </button>
-    <button data-nav="tools">
-      <b aria-hidden="true">♩</b>
-      <span data-ko="연습 도구" data-en="Tools"></span>
-    </button>
-    <button data-nav="more">
-      <b aria-hidden="true">···</b>
-      <span data-ko="더보기" data-en="More"></span>
-    </button>
-  </nav>
+<header><div class="logo" aria-hidden="true">♮</div><div class="brand"><strong>1095 JAZZ GUITAR</strong><small>DAILY LIST · BY JUN KIM</small></div><button id="support-open" class="header-coffee" aria-label="준킴에게 커피 한 잔 후원하기">☕ <span data-ko="응원" data-en="Support">응원</span></button><button id="lang" class="icon-btn" aria-label="언어 변경">EN</button></header>
+<main id="main"></main>
+<nav class="nav" aria-label="주 메뉴">
+<button data-nav="home" aria-current="page"><b aria-hidden="true">⌂</b><span data-ko="오늘 연습" data-en="Practice"></span></button>
+<button data-nav="course"><b aria-hidden="true">▤</b><span data-ko="커리큘럼" data-en="Courses"></span></button>
+<button data-nav="tools"><b aria-hidden="true">♩</b><span data-ko="연습 도구" data-en="Tools"></span></button>
+<button data-nav="more"><b aria-hidden="true">···</b><span data-ko="더보기" data-en="More"></span></button>
+</nav>
 </div>
-
-<dialog id="sheet" aria-labelledby="sheet-title">
-  <div class="handle"></div>
-  <div class="dialog-head">
-    <div>
-      <div class="eyebrow" id="sheet-tag"></div>
-      <h2 id="sheet-title"></h2>
-    </div>
-    <button id="close-sheet" aria-label="닫기">✕</button>
-  </div>
-  <div id="sheet-body"></div>
-</dialog>
-
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="handle"></div><div class="dialog-head"><div><div class="eyebrow" id="sheet-tag"></div><h2 id="sheet-title"></h2></div><button id="close-sheet" aria-label="닫기">✕</button></div><div id="sheet-body"></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
 <script>
 'use strict';
-
-const TUNES = [
-  "Autumn Leaves", "Blue Bossa", "Fly Me to the Moon", "All of Me",
-  "Black Orpheus", "Take the A Train", "Now's the Time",
-  "There Will Never Be Another You", "Satin Doll", "Doxy",
-  "Someday My Prince Will Come", "Blue Monk", "All the Things You Are",
-  "Beautiful Love", "Alone Together", "Days of Wine and Roses",
-  "Night and Day", "Stella by Starlight", "Oleo", "Body and Soul",
-  "Have You Met Miss Jones", "Softly, as in a Morning Sunrise",
-  "My Romance", "Wave", "Just Friends", "Cherokee", "I'll Remember April",
-  "In a Mellow Tone", "Four", "Yardbird Suite", "Corcovado",
-  "The Girl from Ipanema", "Out of Nowhere", "Billie's Bounce",
-  "What Is This Thing Called Love", "Solar", "Recorda Me",
-  "How Deep Is the Ocean", "Giant Steps", "Donna Lee", "Round Midnight",
-  "Confirmation", "Joy Spring", "Inner Urge", "Stablemates", "Con Alma",
-  "Footprints", "Like Someone in Love", "Blues for Alice", "Up Jumped Spring",
-  "Nardis", "Very Early", "Moment's Notice", "Lazy Bird", "Along Came Betty",
-  "Dolphin Dance", "Maiden Voyage", "Invitation", "Central Park West",
-  "26-2", "Impressions", "Airegin", "Spain", "Anthropology"
+const TUNES=["Autumn Leaves", "Blue Bossa", "Fly Me to the Moon", "All of Me", "Black Orpheus", "Take the A Train", "Now's the Time", "There Will Never Be Another You", "Satin Doll", "Doxy", "Someday My Prince Will Come", "Blue Monk", "All the Things You Are", "Beautiful Love", "Alone Together", "Days of Wine and Roses", "Night and Day", "Stella by Starlight", "Oleo", "Body and Soul", "Have You Met Miss Jones", "Softly, as in a Morning Sunrise", "My Romance", "Wave", "Just Friends", "Cherokee", "I'll Remember April", "In a Mellow Tone", "Four", "Yardbird Suite", "Corcovado", "The Girl from Ipanema", "Out of Nowhere", "Billie's Bounce", "What Is This Thing Called Love", "Solar", "Recorda Me", "How Deep Is the Ocean", "Giant Steps", "Donna Lee", "Round Midnight", "Confirmation", "Joy Spring", "Inner Urge", "Stablemates", "Con Alma", "Footprints", "Like Someone in Love", "Blues for Alice", "Up Jumped Spring", "Nardis", "Very Early", "Moment's Notice", "Lazy Bird", "Along Came Betty", "Dolphin Dance", "Maiden Voyage", "Invitation", "Central Park West", "26-2", "Impressions", "Airegin", "Spain", "Anthropology"];
+const TOTAL=1095, STORE='jazz_v2_state', PLAYLIST='https://youtube.com/playlist?list=PLUhKlj-gxAgo9UYVF1jAqp22rVRnKvqE_';
+const CHANNEL='https://youtube.com/@junkimmusic', LESSON='https://open.kakao.com/o/swe6Byrf', KAKAO_PAY='https://qr.kakaopay.com/FMnnbr8OU', KOFI='https://ko-fi.com/junkimmusic';
+const KEYS=['C','F','Bb','Eb','Ab','Db','Gb','B','E','A','D','G'];
+const PHASES=[
+ {day:1,ko:'메이저 펜타토닉',en:'Major pentatonic',intervals:[0,2,4,7,9],degrees:[0,1,2,4,5],quality:'major'},
+ {day:15,ko:'마이너 펜타토닉',en:'Minor pentatonic',intervals:[0,3,5,7,10],degrees:[0,2,3,4,6],quality:'minor'},
+ {day:29,ko:'메이저 스케일',en:'Major scale',intervals:[0,2,4,5,7,9,11],quality:'major'},
+ {day:61,ko:'메이저 블루스',en:'Major blues',intervals:[0,2,3,4,7,9],quality:'major'},
+ {day:75,ko:'마이너 블루스',en:'Minor blues',intervals:[0,3,5,6,7,10],quality:'minor'},
+ {day:91,ko:'메이저 모드 · 도리안',en:'Major modes · Dorian',intervals:[0,2,3,5,7,9,10],quality:'minor'},
+ {day:181,ko:'메이저 모드 · 믹솔리디안',en:'Major modes · Mixolydian',intervals:[0,2,4,5,7,9,10],quality:'dominant'},
+ {day:271,ko:'메이저 모드 · 리디안',en:'Major modes · Lydian',intervals:[0,2,4,6,7,9,11],quality:'major'},
+ {day:366,ko:'멜로딕 마이너',en:'Melodic minor',intervals:[0,2,3,5,7,9,11],quality:'minor'},
+ {day:380,ko:'하모닉 마이너',en:'Harmonic minor',intervals:[0,2,3,5,7,8,11],quality:'minor'},
+ {day:394,ko:'홀톤',en:'Whole tone',intervals:[0,2,4,6,8,10],quality:'dominant'},
+ {day:408,ko:'디미니시드 H/W',en:'Half-whole diminished',intervals:[0,1,3,4,6,7,9,10],quality:'dominant'},
+ {day:422,ko:'얼터드',en:'Altered',intervals:[0,1,3,4,6,8,10],degrees:[0,1,1,2,3,4,6],quality:'dominant'},
+ {day:548,ko:'리디안 도미넌트',en:'Lydian dominant',intervals:[0,2,4,6,7,9,10],quality:'dominant'},
+ {day:731,ko:'하모닉 메이저',en:'Harmonic major',intervals:[0,2,4,5,7,8,11],quality:'major'},
+ {day:821,ko:'메이저 비밥',en:'Major bebop',intervals:[0,2,4,5,7,8,9,11],quality:'major'},
+ {day:913,ko:'도미넌트 비밥',en:'Dominant bebop',intervals:[0,2,4,5,7,9,10,11],quality:'dominant'},
+ {day:1005,ko:'실전 모드 전환',en:'Modal integration',intervals:[0,2,4,5,7,9,11],quality:'major'}
 ];
-
-const TOTAL = 1095;
-const STORE = 'jazz_v2_state';
-
-const PLAYLIST = 'https://youtube.com/playlist?list=PLUhKlj-gxAgo9UYVF1jAqp22rVRnKvqE_';
-const CHANNEL = 'https://youtube.com/@junkimmusic';
-const LESSON = 'https://open.kakao.com/o/swe6Byrf';
-const KAKAO_PAY = 'https://qr.kakaopay.com/FMnnbr8OU';
-const KOFI = 'https://ko-fi.com/junkimmusic';
-
-const KEYS = ['C','F','Bb','Eb','Ab','Db','Gb','B','E','A','D','G'];
-
-const PHASES = [
-  {day:1,ko:'메이저 펜타토닉',en:'Major pentatonic',intervals:[0,2,4,7,9],degrees:[0,1,2,4,5],quality:'major'},
-  {day:15,ko:'마이너 펜타토닉',en:'Minor pentatonic',intervals:[0,3,5,7,10],degrees:[0,2,3,4,6],quality:'minor'},
-  {day:29,ko:'메이저 스케일',en:'Major scale',intervals:[0,2,4,5,7,9,11],quality:'major'},
-  {day:61,ko:'메이저 블루스',en:'Major blues',intervals:[0,2,3,4,7,9],quality:'major'},
-  {day:75,ko:'마이너 블루스',en:'Minor blues',intervals:[0,3,5,6,7,10],quality:'minor'},
-  {day:91,ko:'메이저 모드 · 도리안',en:'Major modes · Dorian',intervals:[0,2,3,5,7,9,10],quality:'minor'},
-  {day:181,ko:'메이저 모드 · 믹솔리디안',en:'Major modes · Mixolydian',intervals:[0,2,4,5,7,9,10],quality:'dominant'},
-  {day:271,ko:'메이저 모드 · 리디안',en:'Major modes · Lydian',intervals:[0,2,4,6,7,9,11],quality:'major'},
-  {day:366,ko:'멜로딕 마이너',en:'Melodic minor',intervals:[0,2,3,5,7,9,11],quality:'minor'},
-  {day:380,ko:'하모닉 마이너',en:'Harmonic minor',intervals:[0,2,3,5,7,8,11],quality:'minor'},
-  {day:394,ko:'홀톤',en:'Whole tone',intervals:[0,2,4,6,8,10],quality:'dominant'},
-  {day:408,ko:'디미니시드 H/W',en:'Half-whole diminished',intervals:[0,1,3,4,6,7,9,10],quality:'dominant'},
-  {day:422,ko:'얼터드',en:'Altered',intervals:[0,1,3,4,6,8,10],degrees:[0,1,1,2,3,4,6],quality:'dominant'},
-  {day:548,ko:'리디안 도미넌트',en:'Lydian dominant',intervals:[0,2,4,6,7,9,10],quality:'dominant'},
-  {day:731,ko:'하모닉 메이저',en:'Harmonic major',intervals:[0,2,4,5,7,8,11],quality:'major'},
-  {day:821,ko:'메이저 비밥',en:'Major bebop',intervals:[0,2,4,5,7,8,9,11],quality:'major'},
-  {day:913,ko:'도미넌트 비밥',en:'Dominant bebop',intervals:[0,2,4,5,7,9,10,11],quality:'dominant'},
-  {day:1005,ko:'실전 모드 전환',en:'Modal integration',intervals:[0,2,4,5,7,9,11],quality:'major'}
-];
-
-const $ = id => document.getElementById(id);
-const t = (ko,en) => state.lang === 'ko' ? ko : en;
-
-const esc = s => String(s).replace(/[&<>"']/g,c => ({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
-}[c]));
-
-const validDay = d => Number.isInteger(d) && d >= 1 && d <= TOTAL;
-const isObject = o => o !== null && typeof o === 'object' && !Array.isArray(o);
-
-let storageError = false;
-let toastTimeout;
-let activeSheet = '';
-let previousFocus = null;
-
-/* 저장 */
-function read(k,fallback = null) {
-  try {
-    return localStorage.getItem(k) ?? fallback;
-  } catch {
-    return fallback;
-  }
+const $=id=>document.getElementById(id), t=(ko,en)=>state.lang==='ko'?ko:en, esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const validDay=d=>Number.isInteger(d)&&d>=1&&d<=TOTAL;
+const isObject=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+let storageError=false,toastTimeout,activeSheet='',previousFocus=null;
+function read(k,fallback=null){try{return localStorage.getItem(k)??fallback}catch{return fallback}}
+function parse(s,fallback){try{return JSON.parse(s)}catch{return fallback}}
+function cleanState(raw){
+ if(!isObject(raw)||raw.version!==2||!isObject(raw.days))throw Error('invalid');
+ const out={version:2,lang:raw.lang==='en'?'en':'ko',day:validDay(raw.day)?raw.day:1,mode:[30,60,90,180].includes(raw.mode)?raw.mode:180,bpm:Number.isFinite(raw.bpm)?Math.max(30,Math.min(240,Math.round(raw.bpm))):85,holdTen:raw.holdTen!==false,days:{}};
+ for(const [k,v] of Object.entries(raw.days)){
+  if(!validDay(Number(k))||!isObject(v))continue;
+  const checked={};if(isObject(v.checked))for(const [id,b]of Object.entries(v.checked))if(/^(s[0-3]t[0-2]|r[0-2])$/.test(id)&&b===true)checked[id]=true;
+  const secs={};if(isObject(v.seconds))for(const [id,n]of Object.entries(v.seconds))if(/^(s[0-3]t[0-2]|r[0-2])$/.test(id)&&Number.isFinite(n)&&n>=0&&n<=86400)secs[id]=n;
+  out.days[k]={checked,seconds:secs,memo:typeof v.memo==='string'?v.memo.slice(0,20000):'',mode:[30,60,90,180].includes(v.mode)?v.mode:out.mode,completed:v.completed===true,legacy:v.legacy===true,completedAt:typeof v.completedAt==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(v.completedAt)&&Number.isFinite(Date.parse(v.completedAt))?v.completedAt:null};
+ }
+ return out;
 }
-
-function parse(s,fallback) {
-  try {
-    return JSON.parse(s);
-  } catch {
-    return fallback;
-  }
+function migrate(){
+ const initial={version:2,lang:read('jazz_lang','ko')==='en'?'en':'ko',day:Number(read('jazz_day',1)),mode:180,bpm:85,holdTen:true,days:{}};if(!validDay(initial.day))initial.day=1;
+ const map=parse(read('jazz_completed_map','{}'),{});
+ for(let d=1;d<=TOTAL;d++){
+  const memo=read('jazz_memo_'+d,''),done=isObject(map)&&map[d]===true;
+  if(done||memo)initial.days[d]={checked:{},seconds:{},memo,mode:180,completed:done,legacy:done,completedAt:null};
+ }
+ return initial;
 }
-
-function cleanState(raw) {
-  if (!isObject(raw) || raw.version !== 2 || !isObject(raw.days)) {
-    throw Error('invalid');
-  }
-
-  const out = {
-    version:2,
-    lang:raw.lang === 'en' ? 'en' : 'ko',
-    day:validDay(raw.day) ? raw.day : 1,
-    mode:[30,60,90,180].includes(raw.mode) ? raw.mode : 180,
-    bpm:Number.isFinite(raw.bpm)
-      ? Math.max(30,Math.min(240,Math.round(raw.bpm)))
-      : 85,
-    holdTen:raw.holdTen !== false,
-    days:{}
-  };
-
-  for (const [k,v] of Object.entries(raw.days)) {
-    if (!validDay(Number(k)) || !isObject(v)) continue;
-
-    const checked = {};
-
-    if (isObject(v.checked)) {
-      for (const [id,b] of Object.entries(v.checked)) {
-        if (/^(s[0-3]t[0-2]|r[0-2])$/.test(id) && b === true) {
-          checked[id] = true;
-        }
-      }
-    }
-
-    const secs = {};
-
-    if (isObject(v.seconds)) {
-      for (const [id,n] of Object.entries(v.seconds)) {
-        if (
-          /^(s[0-3]t[0-2]|r[0-2])$/.test(id) &&
-          Number.isFinite(n) && n >= 0 && n <= 86400
-        ) {
-          secs[id] = n;
-        }
-      }
-    }
-
-    out.days[k] = {
-      checked,
-      seconds:secs,
-      memo:typeof v.memo === 'string' ? v.memo.slice(0,20000) : '',
-      mode:[30,60,90,180].includes(v.mode) ? v.mode : out.mode,
-      completed:v.completed === true,
-      legacy:v.legacy === true,
-      completedAt:
-        typeof v.completedAt === 'string' &&
-        /^\d{4}-\d{2}-\d{2}T/.test(v.completedAt) &&
-        Number.isFinite(Date.parse(v.completedAt))
-          ? v.completedAt
-          : null
-    };
-  }
-
-  return out;
-}
-
-/* 원래 앱의 완료 기록과 메모 가져오기 */
-function migrate() {
-  const initial = {
-    version:2,
-    lang:read('jazz_lang','ko') === 'en' ? 'en' : 'ko',
-    day:Number(read('jazz_day',1)),
-    mode:180,
-    bpm:85,
-    holdTen:true,
-    days:{}
-  };
-
-  if (!validDay(initial.day)) initial.day = 1;
-
-  const map = parse(read('jazz_completed_map','{}'),{});
-
-  for (let d = 1; d <= TOTAL; d++) {
-    const memo = read('jazz_memo_'+d,'');
-    const done = isObject(map) && map[d] === true;
-
-    if (done || memo) {
-      initial.days[d] = {
-        checked:{},
-        seconds:{},
-        memo,
-        mode:180,
-        completed:done,
-        legacy:done,
-        completedAt:null
-      };
-    }
-  }
-
-  return initial;
-}
-
 let state;
-
-try {
-  const raw = read(STORE);
-  state = raw ? cleanState(JSON.parse(raw)) : migrate();
-} catch {
-  state = migrate();
-  storageError = true;
+try{const raw=read(STORE);state=raw?cleanState(JSON.parse(raw)):migrate()}catch{state=migrate();storageError=true}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch{storageError=true;toast(t('기기에 저장하지 못했습니다. 더보기에서 백업을 내려받아 주세요.','Storage unavailable. Download a backup from More.'));return false}}
+function dayRecord(d=state.day){return state.days[d]||(state.days[d]={checked:{},seconds:{},memo:'',mode:state.mode,completed:false,legacy:false,completedAt:null})}
+function phaseFor(d){return PHASES.filter(p=>p.day<=d).at(-1)}
+function tuneIndex(d){return Math.min(TUNES.length-1,d<=360?Math.floor((d-1)/30):12+Math.floor((d-361)/14))}
+function tuneStart(i){return i<12?i*30+1:361+(i-12)*14}
+function tuneEnd(i){return i===TUNES.length-1?TOTAL:tuneStart(i+1)-1}
+function keyFor(d){return KEYS[(d-Math.floor(d/7)-1)%12]}
+function rhythmFor(d){return d<=14?['4분음표 ♩','Quarter notes ♩']:d<=28?['8분음표 ♪','Eighth notes ♪']:d<=60?['8분음표 · 스윙','Swing eighths']:d<=90?['셋잇단음표','Eighth-note triplets']:d<=365?['8분음표 ↔ 셋잇단음표','Eighths ↔ triplets']:d<=730?['8분음표 ↔ 16분음표','Eighths ↔ sixteenths']:['싱코페이션 · 리듬 변형','Syncopation · rhythmic variation']}
+const NAT={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function notePitch(n){return (NAT[n[0]]+[...n.slice(1)].reduce((a,c)=>a+(c==='#'?1:c==='b'?-1:0),0)+24)%12}
+function spell(root,semitones,degree){const letters='CDEFGAB',letter=letters[(letters.indexOf(root[0])+degree)%7];let diff=(notePitch(root)+semitones-NAT[letter]+120)%12;if(diff>6)diff-=12;return letter+(diff>0?'#'.repeat(diff):'b'.repeat(-diff))}
+function scaleNotes(root,p){return p.intervals.map((v,i)=>p.degrees?spell(root,v,p.degrees[i]):p.intervals.length===7?spell(root,v,i):(root.includes('b')?['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B']:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'])[(notePitch(root)+v)%12])}
+function progression(root,minor=false){return minor?[spell(root,2,1)+'m7♭5',spell(root,7,4)+'7',root+'m6']: [spell(root,2,1)+'m7',spell(root,7,4)+'7',root+'maj7']}
+function allocateMinutes(total,weights){let vals=weights.map(w=>Math.floor(total*w/weights.reduce((a,b)=>a+b,0))),remaining=total-vals.reduce((a,b)=>a+b,0);for(let i=0;remaining>0;i=(i+1)%vals.length,remaining--)vals[i]++;return vals}
+function curriculum(d,mode=180){
+ const rest=d%7===0,year=Math.ceil(d/365),p=phaseFor(d),root=rest?keyFor(d-1):keyFor(d),rhythm=rhythmFor(d),pos=(d-1)%(year===1?5:7)+1,scale=scaleNotes(root,p),tune=TUNES[tuneIndex(d)],minor=p.quality==='minor',prog=progression(root,minor).join(' → ');
+ const spec={d,rest,year,p,root,rhythm,pos,scale,tune,prog,groups:[]};
+ const task=(id,ko,en,weight)=>({id,ko,en,weight});
+ if(rest){spec.groups=[{ko:'복습 & 자유 연주',en:'Review & free play',tasks:[
+ task('r0','지난 6일의 어려웠던 포지션 다시 연결하기','Revisit the difficult positions from this week',1),
+ task('r1','이번 주 곡으로 자유 즉흥연주','Improvise on this week’s tune',2),
+ task('r2','연주 녹음 듣기 & 다음 주 목표 쓰기','Listen to your recording & set a goal',1)
+ ]}];}else{
+ const pairs=[['1–2–3–5','1–2–3–5'],['1–3–2–1','1–3–2–1'],['3–5–6–5','3–5–6–5'],['5–3–2–1','5–3–2–1']];const cell=pairs[(d-1)%4][0];
+ spec.groups=[
+ {ko:'기본기 & 스케일',en:'Core & scale',tasks:[
+ task('s0t0','가볍게 몸 풀고, 크로매틱 핑거링','Warm up & chromatic fingering',1),
+ task('s0t1',root+' '+p.ko+' · 포지션 '+pos,root+' '+p.en+' · position '+pos,3),
+ task('s0t2','리듬을 유지하며 포지션 연결','Connect positions with steady time',2)]},
+ {ko:'화성 & 보이스리딩',en:'Harmony & voice leading',tasks:[
+ task('s1t0',d<56?'장·단 3화음 구성음 말하고 연주하기':'가이드톤 3도·7도 찾기',d<56?'Name and play major & minor triads':'Locate the 3rds & 7ths',2),
+ task('s1t1',d<56?'3화음 전위 연결하기':year===1?'가까운 음으로 ii–V–I 연결':'셸 보이싱에 텐션 하나 추가',d<56?'Connect triad inversions':year===1?'Connect ii–V–I with minimal movement':'Add one tension to shell voicings',2),
+ task('s1t2','두 마디 컴핑으로 적용하기','Apply it to two-bar comping',2)]},
+ {ko:'코드멜로디 · '+tune,en:'Chord melody · '+tune,tasks:[
+ task('s2t0','멜로디 4마디를 노래하고 연주하기','Sing and play four bars of melody',2),
+ task('s2t1',d<=60?'멜로디 아래에 루트 추가':'멜로디 아래에 셸 보이싱 추가',d<=60?'Add roots under the melody':'Add shell voicings under the melody',2),
+ task('s2t2','4마디 연결하고 연주 점검하기','Connect four bars and review',2)]},
+ {ko:'재즈 언어 & 귀 훈련',en:'Jazz language & ear training',tasks:[
+ task('s3t0',year===1?'짧은 모티프 '+cell:'도착음을 향한 어프로치',year===1?'Short motif '+cell:'Approach a target note',2),
+ task('s3t1','두 마디 듣고 따라 연주하기','Learn two bars by ear',2),
+ task('s3t2',year===1?'모티프로 질문과 대답 만들기':'트랜스크립션을 오늘의 키에 적용',year===1?'Create a musical question and answer':'Transpose your transcription to today’s key',2)]}
+ ];}
+ const groupMinutes=allocateMinutes(mode,spec.groups.map(()=>1));spec.groups.forEach((g,i)=>{g.minutes=groupMinutes[i];const mins=allocateMinutes(g.minutes,g.tasks.map(x=>x.weight));g.tasks.forEach((x,j)=>x.minutes=mins[j])});return spec;
 }
-
-function save() {
-  try {
-    localStorage.setItem(STORE,JSON.stringify(state));
-    return true;
-  } catch {
-    storageError = true;
-
-    toast(t(
-      '기기에 저장하지 못했습니다. 더보기에서 백업을 내려받아 주세요.',
-      'Storage unavailable. Download a backup from More.'
-    ));
-
-    return false;
-  }
+function tasksOf(d=state.day){const r=dayRecord(d);return curriculum(d,r.mode).groups.flatMap(g=>g.tasks)}
+function countDone(d=state.day){const r=dayRecord(d);return tasksOf(d).filter(x=>r.checked[x.id]).length}
+function completedCount(){return Object.values(state.days).filter(r=>r.completed).length}
+function setTexts(){document.documentElement.lang=state.lang;$('lang').textContent=state.lang==='ko'?'EN':'KO';$('lang').ariaLabel=t('언어 변경','Change language');document.querySelectorAll('[data-ko]').forEach(n=>n.textContent=n.dataset[state.lang]);document.querySelector('nav').ariaLabel=t('주 메뉴','Main navigation');$('close-sheet').ariaLabel=t('닫기','Close');$('support-open').ariaLabel=t('준킴에게 커피 한 잔 후원하기','Buy Jun Kim a coffee')}
+function render(){
+ setTexts();const r=dayRecord(),c=curriculum(state.day,r.mode),tasks=c.groups.flatMap(g=>g.tasks),done=countDone(),n=completedCount(),pct=n/TOTAL*100,localPct=done/tasks.length*100;
+ $('main').innerHTML=`${storageError?'<div class="warning">'+t('자동 저장이 제한되었거나 저장 데이터를 읽지 못했습니다. 백업 파일을 보관해 주세요.','Storage is limited or saved data could not be read. Keep a backup file.')+'</div>':''}
+ <div class="intro"><div><div class="eyebrow">YOUR DAILY SESSION</div><h1>${t('오늘 할 연습, 한눈에.','Your daily practice list.')}</h1><small>${t('목록은 여기서, 배움은 준킴과 함께.','Check it off here. Learn with Jun Kim.')}</small></div></div>
+ <div class="hero"><div class="hero-top"><span class="eyebrow">${c.rest?'REVIEW & FREE PLAY':'TODAY’S MISSION'}</span><span class="pill">YEAR ${c.year} / 3</span></div>
+ <div class="hero-top"><div><h2>${c.rest?t('자유 연주', 'Free play'):esc(c.root)}</h2><div class="scale-name">${c.rest?t('한 주를 돌아보고, 음악으로.','Reflect on the week. Make music.'):esc(t(c.p.ko,c.p.en))}</div></div><div class="day-switch"><button id="prev" aria-label="${t('이전 연습일','Previous practice day')}" ${state.day===1?'disabled':''}>‹</button><button id="day-jump" class="day">Day ${state.day}</button><button id="next" aria-label="${t('다음 연습일','Next practice day')}" ${state.day===TOTAL?'disabled':''}>›</button></div></div>
+ <div class="chips">${c.rest?`<span class="chip">${t('매 7번째 연습일','Every seventh practice day')}</span><span class="chip">${t('회복 · 복습 · 잼','Recovery · Review · Jam')}</span>`:`<span class="chip">${c.year===1?'CAGED':'3NPS'} · ${c.pos}</span><span class="chip">${esc(t(...c.rhythm))}</span><span class="chip">♩ = ${state.bpm}</span>`}</div>
+ <p class="hero-note">♫ ${esc(c.tune)}</p>
+ <div class="progress-meta"><span>${t('3년 여정','Your journey')} <strong>${n} / ${TOTAL}</strong></span><span>${pct.toFixed(1)}%</span></div><div class="bar" role="progressbar" aria-label="${t('3년 과정 진행률','Course progress')}" aria-valuemin="0" aria-valuemax="1095" aria-valuenow="${n}"><span style="width:${pct}%"></span></div></div>
+ <div class="section-head"><h2>${t('오늘의 연습 시간','Today’s session length')}</h2><span>${r.completed?t('완료한 회차','Completed session'):t('4가지 영역 균형 배정','Balanced across four areas')}</span></div><div class="modes">${[30,60,90,180].map(m=>`<button data-mode="${m}" aria-pressed="${r.mode===m}" ${r.completed?'disabled':''}>${m}${t('분',' min')}</button>`).join('')}</div><p class="mode-note">${t('목표 시간은 과제별로 배분됩니다. 체크는 직접 연습한 뒤 표시하세요.','Target time is divided among tasks. Check each task after practicing.')}</p>
+ <div id="timer" class="timer-box" hidden></div>
+ <div class="section-head"><h2>${t('오늘의 루틴','Today’s routine')}</h2><span id="daily-count">${done} / ${tasks.length} ${t('완료','done')}</span></div><div class="bar" style="margin-bottom:14px"><span id="daily-bar" style="width:${localPct}%"></span></div>
+ ${c.groups.map((g,i)=>`<details class="routine" data-group="${i}" ${openGroups.has(i)?'open':''}><summary><span class="step-num">${String(i+1).padStart(2,'0')}</span><span class="step-title"><strong>${esc(t(g.ko,g.en))}</strong><small data-group-count="${i}">${g.tasks.filter(x=>r.checked[x.id]).length} / ${g.tasks.length} ${t('완료','done')}</small></span><span class="step-meta">${g.minutes}${t('분',' min')}</span></summary><div class="task-list">${g.tasks.map(x=>`<div class="task"><label><input type="checkbox" data-task="${x.id}" ${r.checked[x.id]?'checked':''} ${r.completed?'disabled':''}><span>${esc(t(x.ko,x.en))}</span></label><div class="task-foot"><span>${x.minutes}${t('분 목표',' min target')} · <span id="elapsed-${x.id}">${fmt(r.seconds[x.id]||0)}</span></span><button data-timer="${x.id}" ${r.completed?'disabled':''}>▷ ${t('집중 연습','Focus')}</button></div></div>`).join('')}</div><a class="group-lesson" href="${PLAYLIST}" target="_blank" rel="noopener noreferrer"><span>▶ ${t('이 연습이 낯설다면? 기타전공수업 보기','Need a refresher? Guitar Major Class playlist')}</span><span aria-hidden="true">↗</span></a></details>`).join('')}
+ <div class="note-card"><div class="note-top"><label for="memo">${t('나의 연습 노트','Practice notes')}</label><small id="save-status">${t('기기에 자동 저장','Autosaved on this device')}</small></div><textarea id="memo" maxlength="20000" placeholder="${t('교재 페이지, 어려웠던 연결, 다음에 다시 연습할 것…','Book pages, tricky changes, what to revisit…')}">${esc(r.memo)}</textarea></div>
+ <button id="finish" class="primary finish" ${!r.completed&&done!==tasks.length?'disabled':''}>${r.completed?'✓ '+t('기록 완료 · 다음 연습으로','Session saved · Continue'):'✓ '+t('이번 회차 완료하기','Complete this session')}</button><p class="finish-help">${r.completed?(r.legacy?t('기존 앱에서 가져온 완료 기록입니다.','Completion imported from the original app.'):t('체크한 과제를 기준으로 완료를 기록했습니다.','Completion is based on checked tasks.')):t('중간에 멈춰도 체크와 노트는 그대로 남아요.','Your checks and notes stay saved when you stop.')}</p>
+ ${r.completed?`<button id="undo" style="width:100%;font-size:14px">${t('완료 취소하고 다시 연습하기','Undo completion & revisit')}</button>`:''}
+ ${learningCard()}${coffeeCard()}<div class="quick-links"><a href="https://jazzography.github.io/harmony-buster/" target="_blank" rel="noopener noreferrer">Harmony Buster ↗</a></div>`;
+ $('prev').onclick=()=>goDay(state.day-1);$('next').onclick=()=>goDay(state.day+1);$('day-jump').onclick=()=>showCourse();
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{flushTimer();focusTimer=null;r.mode=Number(b.dataset.mode);state.mode=r.mode;save();render()});
+ document.querySelectorAll('[data-task]').forEach(x=>x.onchange=()=>{r.checked[x.dataset.task]=x.checked;save();updateDaily()});
+ document.querySelectorAll('[data-timer]').forEach(b=>b.onclick=()=>startTimer(b.dataset.timer));
+ document.querySelectorAll('details.routine').forEach(x=>x.ontoggle=()=>{const i=Number(x.dataset.group);x.open?openGroups.add(i):openGroups.delete(i)});
+ $('memo').oninput=()=>{r.memo=$('memo').value;$('save-status').textContent=save()?t('저장됨','Saved'):t('저장 실패 · 백업 필요','Save failed · Back up')};
+ $('finish').onclick=completeDay;if($('undo'))$('undo').onclick=()=>{r.completed=false;r.completedAt=null;r.legacy=false;save();render();toast(t('완료를 취소했습니다. 체크와 메모는 유지됩니다.','Completion undone. Checks and notes are kept.'))};
+ bindSupport();paintTimer();
 }
-
-function dayRecord(d = state.day) {
-  return state.days[d] || (state.days[d] = {
-    checked:{},
-    seconds:{},
-    memo:'',
-    mode:state.mode,
-    completed:false,
-    legacy:false,
-    completedAt:null
-  });
+let openGroups=new Set([0]);
+function updateDaily(){const done=countDone(),total=tasksOf().length;$('daily-count').textContent=`${done} / ${total} ${t('완료','done')}`;$('daily-bar').style.width=(done/total*100)+'%';$('finish').disabled=done!==total;const r=dayRecord(),c=curriculum(state.day,r.mode);document.querySelectorAll('[data-group-count]').forEach(n=>{const g=c.groups[Number(n.dataset.groupCount)];n.textContent=g.tasks.filter(x=>r.checked[x.id]).length+' / '+g.tasks.length+' '+t('완료','done')})}
+function goDay(d){if(!validDay(d))return;flushTimer();state.day=d;save();openGroups=new Set([0]);closeSheet();render();window.scrollTo({top:0,behavior:'instant'})}
+function nextIncomplete(){for(let i=state.day+1;i<=TOTAL;i++)if(!state.days[i]?.completed)return i;for(let i=1;i<state.day;i++)if(!state.days[i]?.completed)return i;return state.day}
+function completeDay(){const r=dayRecord();if(r.completed){const d=nextIncomplete();if(d===state.day){toast(t('1095회차를 모두 완료했습니다!','All 1095 sessions are complete!'));return}goDay(d);return}if(countDone()!==tasksOf().length)return;flushTimer();focusTimer=null;r.completed=true;r.completedAt=new Date().toISOString();r.legacy=false;save();render();if(completedCount()===TOTAL){showSheet('milestone',t('1095번의 연습, 당신의 음악.','1095 sessions. Your music.'),'YOUR JOURNEY',`<div class="block"><h3>${t('3년 과정을 모두 완료했습니다.','You completed the entire course.')}</h3><p>${t('이제 좋아하는 곡으로 나만의 레퍼토리를 넓혀가세요.','Keep growing your repertoire with the music you love.')}</p></div>`)}else toast(t('한 회차를 쌓았습니다. 수고하셨어요.','Another session in the books. Well done.'))}
+function fmt(seconds){const s=Math.max(0,Math.floor(seconds));return Math.floor(s/60).toString().padStart(2,'0')+':'+(s%60).toString().padStart(2,'0')}
+function toast(msg){$('toast').textContent=msg;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').textContent='',5000)}
+// Timers measure elapsed monotonic time in the foreground and wall time across page suspension.
+// Refresh intentionally restores only already saved time, never silently starts a timer.
+let focusTimer=null;
+function elapsedTimer(){if(!focusTimer?.running)return 0;return Math.max(0,(Date.now()-focusTimer.started)/1000)}
+function flushTimer(){if(!focusTimer)return;const f=focusTimer,r=dayRecord(f.day);r.seconds[f.id]=(r.seconds[f.id]||0)+elapsedTimer();f.running=false;f.started=0;save();paintTimer()}
+function startTimer(id){flushTimer();const x=tasksOf().find(x=>x.id===id);if(!x)return;focusTimer={id,day:state.day,running:true,started:Date.now(),target:x.minutes*60,notified:false};paintTimer()}
+function paintTimer(){
+ const box=$('timer');if(!box)return;
+ if(!focusTimer||focusTimer.day!==state.day){box.hidden=true;return}
+ const f=focusTimer,r=dayRecord(f.day),x=tasksOf(f.day).find(x=>x.id===f.id);if(!x)return;box.hidden=false;const seconds=(r.seconds[f.id]||0)+elapsedTimer();
+ box.innerHTML=`<small>${esc(t(x.ko,x.en))}</small><div class="row"><strong id="timer-value">${fmt(seconds)}</strong><span class="muted" style="text-align:right;font-size:14px">${t('목표','Target')} ${fmt(f.target)}</span></div><div class="row"><button id="timer-toggle">${f.running?'Ⅱ '+t('일시 정지','Pause'):'▷ '+t('계속하기','Resume')}</button><button id="timer-end">${t('타이머 닫기','Close timer')}</button></div>`;
+ $('timer-toggle').onclick=()=>{if(f.running)flushTimer();else{f.started=Date.now();f.running=true}paintTimer()};$('timer-end').onclick=()=>{flushTimer();focusTimer=null;paintTimer()};
 }
-
-/* 연습 회차와 음악 정보 */
-function phaseFor(d) {
-  return PHASES.filter(p => p.day <= d).at(-1);
+setInterval(()=>{if(!focusTimer?.running)return;const f=focusTimer,r=dayRecord(f.day),sec=(r.seconds[f.id]||0)+elapsedTimer();if($('timer-value'))$('timer-value').textContent=fmt(sec);const el=$('elapsed-'+f.id);if(el&&f.day===state.day)el.textContent=fmt(sec);if(sec>=f.target&&!f.notified){f.notified=true;toast(t('목표 시간이 되었습니다. 연습을 마쳤다면 과제를 체크하세요.','Target time reached. Check the task when you finish practicing.'))}},500);
+setInterval(()=>{if(focusTimer?.running){const f=focusTimer,r=dayRecord(f.day);r.seconds[f.id]=(r.seconds[f.id]||0)+elapsedTimer();f.started=Date.now();save()}},5000);
+function showSheet(type,title,tag,body){stopTempoHolds();tempoHoldStops.clear();activeSheet=type;previousFocus=document.activeElement;$('sheet-title').textContent=title;$('sheet-tag').textContent=tag;$('sheet-body').innerHTML=body;document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===(type==='stats'?'more':type)?'page':'false'));if(!$('sheet').open)$('sheet').showModal();document.body.style.overflow='hidden'}
+function closeSheet(){stopTempoHolds();tempoHoldStops.clear();if($('sheet').open)$('sheet').close();activeSheet='';document.body.style.overflow='';document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav==='home'?'page':'false'));if(previousFocus?.isConnected)previousFocus.focus()}
+function showCourse(){
+ showSheet('course',t('나의 3년 커리큘럼','Your three-year curriculum'),'THE LONG GAME',`<div class="block"><h3>${t('진도는 달력이 아닌 연습 회차입니다.','Days count practice sessions, not calendar dates.')}</h3><p>${t('매 7번째 회차는 복습·자유 연주입니다. 원래의 64곡 순서를 유지하며 마지막 곡은 Day 1095까지 배정합니다. 스케일은 새 단계부터 누적해서 복습하세요.','Every seventh session is for review. The original 64-tune order is preserved, and the last tune extends through Day 1095. Keep reviewing earlier scales.')}</p></div><label class="field-label" for="jump-input">${t('연습일 바로 이동 · 1–1095','Jump to a session · 1–1095')}</label><form id="jump-form" class="row"><input id="jump-input" type="number" min="1" max="1095" step="1" required value="${state.day}" aria-label="${t('이동할 연습일','Session number')}"><button type="submit">${t('이동','Go')} →</button></form><hr class="divider"><h3>${t('스케일 & 모드 로드맵','Scale & mode roadmap')}</h3><div class="stack" style="margin-top:12px">${PHASES.map((p,i)=>`<button class="list-btn ${phaseFor(state.day)===p?'current':''}" data-jump="${p.day}"><span>${esc(t(p.ko,p.en))}<small>Day ${p.day}–${(PHASES[i+1]?.day||1096)-1}</small></span><span>↗</span></button>`).join('')}</div><hr class="divider"><h3>${t('스탠다드 64곡','64 jazz standards')}</h3><input class="search" id="tune-search" type="search" placeholder="${t('곡명 검색','Search tunes')}" aria-label="${t('곡명 검색','Search tunes')}"><div class="tune-list" id="tune-list">${TUNES.map((name,i)=>`<button class="list-btn ${tuneIndex(state.day)===i?'current':''}" data-jump="${tuneStart(i)}" data-tune="${esc(name.toLowerCase())}"><span>${String(i+1).padStart(2,'0')} · ${esc(name)}<small>Day ${tuneStart(i)}–${tuneEnd(i)}</small></span><span>→</span></button>`).join('')}</div>`);
+ $('jump-form').onsubmit=e=>{e.preventDefault();const d=Number($('jump-input').value);if(validDay(d))goDay(d)};bindJumps();$('tune-search').oninput=()=>{const q=$('tune-search').value.toLowerCase().trim();document.querySelectorAll('[data-tune]').forEach(b=>b.hidden=!b.dataset.tune.includes(q))};
 }
-
-function tuneIndex(d) {
-  return Math.min(
-    TUNES.length-1,
-    d <= 360 ? Math.floor((d-1)/30) : 12+Math.floor((d-361)/14)
-  );
+function bindJumps(){document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>goDay(Number(b.dataset.jump)))}
+// Web Audio lookahead scheduler: muted beats still advance the four-beat bar.
+let audio=null,metro={running:false,beat:0,next:0,timeout:null,pattern:'all',nodes:new Set(),visuals:new Set()},tapTimes=[];
+async function toggleMetro(){
+ if(metro.running){stopMetro();return}
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('unsupported');audio=audio||new AC();await audio.resume();if(audio.state!=='running')throw Error('suspended');metro.running=true;metro.beat=0;metro.next=audio.currentTime+.08;scheduleMetro();paintMetroButton()}catch{toast(t('이 브라우저에서 소리를 시작할 수 없습니다. 기기의 소리 설정을 확인해 주세요.','Audio could not start. Check your browser and device sound settings.'))}
 }
-
-function tuneStart(i) {
-  return i < 12 ? i*30+1 : 361+(i-12)*14;
+// Two inharmonic square-wave partials and a short filtered decay form a synthesized cowbell.
+function playCowbell(when,accent=false){
+ const filter=audio.createBiquadFilter(),envelope=audio.createGain();
+ filter.type='bandpass';filter.frequency.value=1000;filter.Q.value=.7;
+ envelope.gain.setValueAtTime(0,when);
+ envelope.gain.linearRampToValueAtTime(accent?.24:.17,when+.002);
+ envelope.gain.exponentialRampToValueAtTime(.018,when+.045);
+ envelope.gain.exponentialRampToValueAtTime(.0001,when+.16);
+ filter.connect(envelope);envelope.connect(audio.destination);
+ let remaining=2;
+ for(const frequency of [540,800]){
+  const osc=audio.createOscillator();osc.type='square';osc.frequency.value=frequency;
+  osc.connect(filter);metro.nodes.add(osc);
+  osc.onended=()=>{metro.nodes.delete(osc);osc.disconnect();if(--remaining===0){filter.disconnect();envelope.disconnect()}};
+  osc.start(when);osc.stop(when+.17);
+ }
 }
-
-function tuneEnd(i) {
-  return i === TUNES.length-1 ? TOTAL : tuneStart(i+1)-1;
+function scheduleMetro(){if(!metro.running)return;let safety=0;if(metro.next<audio.currentTime-.1)metro.next=audio.currentTime+.04;while(metro.next<audio.currentTime+.12&&safety++<12){const beat=metro.beat,when=metro.next,pattern=metro.pattern;
+ if(pattern==='all'||(pattern==='24'&&(beat===1||beat===3))||(pattern==='one'&&beat===0)){
+  playCowbell(when,beat===0);
+ }
+ const id=setTimeout(()=>{metro.visuals.delete(id);if(metro.running)document.querySelectorAll('[data-beat]').forEach(n=>n.classList.toggle('on',Number(n.dataset.beat)===beat))},Math.max(0,(when-audio.currentTime)*1000));metro.visuals.add(id);metro.beat=(beat+1)%4;metro.next+=60/state.bpm;
+ }metro.timeout=setTimeout(scheduleMetro,25)}
+function stopMetro(){metro.running=false;clearTimeout(metro.timeout);for(const id of metro.visuals)clearTimeout(id);metro.visuals.clear();for(const n of metro.nodes){try{n.stop()}catch{}}metro.nodes.clear();document.querySelectorAll('[data-beat]').forEach(n=>n.classList.remove('on'));paintMetroButton()}
+function paintMetroButton(){if($('metro-play')){$('metro-play').textContent=metro.running?'■ '+t('정지','Stop'):'▷ '+t('메트로놈 시작','Start metronome');$('metro-play').setAttribute('aria-pressed',String(metro.running))}}
+function setBpm(v){if(!Number.isFinite(v))return;state.bpm=Math.max(30,Math.min(240,Math.round(v)));save();if($('bpm'))$('bpm').textContent=state.bpm;if($('bpm-range'))$('bpm-range').value=state.bpm}
+// Short press: 1 BPM. Hold: next multiple of ten, then repeat every 450 ms after a 650 ms hold.
+function stepTempoTen(direction){setBpm((direction>0?Math.floor(state.bpm/10)+1:Math.ceil(state.bpm/10)-1)*10)}
+const tempoHoldStops=new Set();
+function stopTempoHolds(){for(const stop of tempoHoldStops)stop()}
+function bindTempoButton(button,direction){
+ const holdDelay=650,repeatDelay=450;
+ let timer=null,pressed=null,held=false,pointerId=null,key=null,captured=false;
+ let releases=null,ignoreClickUntil=0;
+ function inside(e){const r=button.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
+ function stop(){
+  clearTimeout(timer);timer=null;
+  const oldPointer=pointerId,hadCapture=captured;
+  pressed=null;pointerId=null;key=null;captured=false;
+  if(releases){releases.abort();releases=null}
+  if(hadCapture&&oldPointer!==null){try{if(button.hasPointerCapture(oldPointer))button.releasePointerCapture(oldPointer)}catch{}}
+ }
+ function cancel(){if(pressed)ignoreClickUntil=performance.now()+600;stop()}
+ function repeat(){
+  if(!pressed)return;
+  if(!button.isConnected||document.visibilityState==='hidden'){cancel();return}
+  if(pressed==='pointer'&&captured&&!button.hasPointerCapture(pointerId)){cancel();return}
+  held=true;stepTempoTen(direction);
+  timer=setTimeout(repeat,repeatDelay);
+ }
+ function begin(kind){
+  stopTempoHolds();pressed=kind;held=false;
+  releases=new AbortController();
+  const options={capture:true,signal:releases.signal};
+  window.addEventListener('pointerup',finishPointer,options);
+  window.addEventListener('pointercancel',cancelPointer,options);
+  window.addEventListener('mouseup',finishPointer,options);
+  window.addEventListener('touchend',cancel,options);
+  window.addEventListener('touchcancel',cancel,options);
+  window.addEventListener('keyup',finishKey,options);
+  window.addEventListener('blur',cancel,options);
+  window.addEventListener('pagehide',cancel,options);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()},options);
+  if(state.holdTen)timer=setTimeout(repeat,holdDelay);
+ }
+ function finishPointer(e){
+  if(pressed!=='pointer')return;
+  if(e.pointerId!==undefined&&e.pointerId!==pointerId)return;
+  if(e.type==='mouseup'&&e.button!==0)return;
+  const short=!held&&inside(e);
+  ignoreClickUntil=performance.now()+600;stop();
+  if(short)setBpm(state.bpm+direction);
+ }
+ function cancelPointer(e){if(pressed==='pointer'&&(e.pointerId===undefined||e.pointerId===pointerId))cancel()}
+ function finishKey(e){
+  if(pressed!=='keyboard'||e.key!==key)return;
+  e.preventDefault();const short=!held;
+  ignoreClickUntil=performance.now()+600;stop();
+  if(short)setBpm(state.bpm+direction);
+ }
+ button.style.touchAction='none';button.style.userSelect='none';
+ button.style.webkitUserSelect='none';button.style.webkitTouchCallout='none';
+ button.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  e.preventDefault();button.focus({preventScroll:true});
+  begin('pointer');pointerId=e.pointerId;
+  try{button.setPointerCapture(pointerId);captured=button.hasPointerCapture(pointerId)}catch{captured=false}
+ };
+ button.onpointerup=finishPointer;
+ button.onpointermove=e=>{
+  if(pressed!=='pointer'||e.pointerId!==pointerId)return;
+  if(!inside(e)||(e.pointerType==='mouse'&&e.buttons===0))cancel();
+ };
+ button.onpointerleave=()=>{if(pressed==='pointer')cancel()};
+ button.onpointercancel=cancelPointer;
+ button.onlostpointercapture=cancelPointer;
+ // Pointer and keyboard releases apply their own single step. Click remains for assistive activation.
+ button.onclick=e=>{if(performance.now()>=ignoreClickUntil&&e.detail===0)setBpm(state.bpm+direction)};
+ button.onkeydown=e=>{
+  if(e.key!==' '&&e.key!=='Enter')return;
+  e.preventDefault();if(e.repeat||pressed)return;
+  begin('keyboard');key=e.key;
+ };
+ button.onkeyup=finishKey;
+ button.onblur=cancel;
+ button.oncontextmenu=e=>{e.preventDefault();cancel()};
+ button.onselectstart=e=>e.preventDefault();
+ button.ondragstart=e=>{e.preventDefault();cancel()};
+ tempoHoldStops.add(cancel);
 }
-
-function keyFor(d) {
-  return KEYS[(d-Math.floor(d/7)-1)%12];
+function showTools(){
+ const c=curriculum(state.day,dayRecord().mode),notes=c.scale,pitches=notes.map(notePitch),rootPitch=notePitch(c.root),strings=[['E',64],['B',59],['G',55],['D',50],['A',45],['E',40]];
+ showSheet('tools',t('박과 음을 손에 익히기','Make time & tone your own'),'PRACTICE TOOLS',`<div class="block"><span class="eyebrow">METRONOME · COWBELL · 4/4</span><div id="bpm" class="tempo">${state.bpm}</div><p style="text-align:center;margin:0">♩ = BPM · ${t('범위 30–240','Range 30–240')}</p><div class="beat-dots" aria-hidden="true">${[0,1,2,3].map(i=>`<i data-beat="${i}"></i>`).join('')}</div><div class="row"><button id="bpm-minus" aria-label="${t('템포 1 줄이기','Decrease tempo by 1')}">− 1</button><button id="tap">TAP</button><button id="bpm-plus" aria-label="${t('템포 1 늘리기','Increase tempo by 1')}">+ 1</button></div><label class="tempo-option" for="hold-ten"><input id="hold-ten" type="checkbox" ${state.holdTen?'checked':''}><span>${t('길게 누르면 10의 배수로 연속 조절','Hold to move through multiples of 10 BPM')}</span></label><p id="tempo-help" style="margin-top:4px">${t('짧게 누르면 1 BPM씩 · 길게 누르면 87 → 90 → 100','Tap: 1 BPM · Hold: 87 → 90 → 100')}</p><label class="field-label" for="bpm-range" style="margin-top:14px">${t('템포 조절','Tempo')}</label><input class="range" id="bpm-range" type="range" min="30" max="240" value="${state.bpm}"><label for="click-pattern" class="field-label">${t('클릭 패턴','Click pattern')}</label><select id="click-pattern" style="width:100%"><option value="all">${t('매 박 · 첫 박 강조','Every beat · Accent beat 1')}</option><option value="24">${t('2·4박만 · BPM은 4분음표 기준','Beats 2 & 4 · Quarter-note BPM')}</option><option value="one">${t('첫 박만 · BPM은 4분음표 기준','Beat 1 only · Quarter-note BPM')}</option></select><button class="primary" id="metro-play" style="margin-top:14px"></button><p>${t('메뉴를 닫아도 재생됩니다. 앱을 다른 화면으로 전환하면 정지합니다.','Playback continues when this menu closes. Switching away from the app stops it.')}</p></div>
+ <div class="block"><div class="eyebrow">SCALE MAP</div><h3 style="margin-top:5px">${esc(c.root+' '+t(c.p.ko,c.p.en))}</h3><p>${esc(notes.join(' · '))}</p><p>${t('민트 = 루트 · 초록 = 구성음. 표준 튜닝, 위쪽이 1번 줄입니다. 특정 운지법을 강제하지 않는 전체 음 지도입니다.','Mint = root · Green = scale notes. Standard tuning, high E on top. This map shows notes rather than prescribing a fingering.')}</p><div class="fret-scroll" tabindex="0" aria-label="${t('좌우로 스크롤하는 지판 음 지도','Scrollable fretboard note map')}"><table class="fretboard"><caption class="hidden">${esc(c.root+' '+t(c.p.ko,c.p.en))}</caption><thead><tr><th>${t('줄','String')}</th>${Array.from({length:13},(_,f)=>`<th scope="col">${f===0?t('개방','Open'):f}</th>`).join('')}</tr></thead><tbody>${strings.map(([n,midi],si)=>`<tr><th scope="row">${si+1} · ${n}</th>${Array.from({length:13},(_,f)=>{const pc=(midi+f)%12,i=pitches.indexOf(pc);return `<td class="${pc===rootPitch?'root':''}">${i>=0?'<span>'+esc(notes[i])+'</span>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>`);
+ bindTempoButton($('bpm-minus'),-1);bindTempoButton($('bpm-plus'),1);$('hold-ten').onchange=e=>{stopTempoHolds();state.holdTen=e.target.checked;save()};$('bpm-range').oninput=e=>setBpm(Number(e.target.value));$('metro-play').onclick=toggleMetro;$('click-pattern').value=metro.pattern;$('click-pattern').onchange=e=>metro.pattern=e.target.value;
+ $('tap').onclick=()=>{const now=performance.now();if(tapTimes.length&&now-tapTimes.at(-1)>2500)tapTimes=[];tapTimes.push(now);tapTimes=tapTimes.slice(-6);if(tapTimes.length>=2){const avg=(tapTimes.at(-1)-tapTimes[0])/(tapTimes.length-1);setBpm(60000/avg)}};paintMetroButton();
 }
-
-function rhythmFor(d) {
-  return d <= 14 ? ['4분음표 ♩','Quarter notes ♩']
-    : d <= 28 ? ['8분음표 ♪','Eighth notes ♪']
-    : d <= 60 ? ['8분음표 · 스윙','Swing eighths']
-    : d <= 90 ? ['셋잇단음표','Eighth-note triplets']
-    : d <= 365 ? ['8분음표 ↔ 셋잇단음표','Eighths ↔ triplets']
-    : d <= 730 ? ['8분음표 ↔ 16분음표','Eighths ↔ sixteenths']
-    : ['싱코페이션 · 리듬 변형','Syncopation · rhythmic variation'];
+function showStats(){
+ const n=completedCount(),seconds=Object.values(state.days).reduce((n,r)=>n+Object.values(r.seconds).reduce((a,b)=>a+b,0),0),partial=Object.values(state.days).filter(r=>!r.completed&&Object.values(r.checked).some(Boolean)).length;
+ const start=Math.min(Math.max(1,state.day-14),TOTAL-29),end=start+29;
+ showSheet('stats',t('쌓여가는 나의 연습','Your practice, accumulated'),'PRACTICE JOURNAL',`<div class="metric-grid"><div class="metric"><strong>${n}</strong><small>${t('완료한 연습 회차','Completed sessions')}</small></div><div class="metric"><strong>${(n/TOTAL*100).toFixed(1)}<span style="font-size:13px">%</span></strong><small>${t('전체 과정 진행률','Course progress')}</small></div><div class="metric"><strong>${Math.floor(seconds/60)}</strong><small>${t('타이머 누적 시간 · 분','Tracked practice · minutes')}</small></div><div class="metric"><strong>${partial}</strong><small>${t('연습 중인 회차','Sessions in progress')}</small></div></div><div class="block"><h3>${t('연차별 기록','Progress by year')}</h3>${[1,2,3].map(y=>{const count=Object.entries(state.days).filter(([d,r])=>r.completed&&Number(d)>(y-1)*365&&Number(d)<=y*365).length;return `<div class="progress-meta"><span>YEAR ${y}</span><strong>${count} / 365</strong></div><div class="bar"><span style="width:${count/365*100}%"></span></div>`}).join('')}</div><div class="block"><h3>Day ${start}–${end}</h3><div class="heat">${Array.from({length:30},(_,i)=>{const d=start+i,r=state.days[d];return `<button data-jump="${d}" class="${r?.completed?'done':r&&Object.values(r.checked).some(Boolean)?'partial':''} ${d===state.day?'current':''}" aria-label="Day ${d} · ${r?.completed?t('완료','Complete'):t('미완료','Incomplete')}">${d}</button>`}).join('')}</div><p>${t('민트: 완료 · 진초록: 연습 중 · 노란 테두리: 선택한 회차. 회차를 누르면 이동합니다.','Mint: complete · Dark green: in progress · Gold outline: selected. Tap a session to open it.')}</p></div><div class="block"><p>${t('기존 완료 기록은 그대로 보존됩니다. 타이머 시간은 이번 버전에서 측정한 값만 집계합니다. 회차와 실제 날짜가 다르므로 연속 출석일로 표시하지 않습니다.','Imported completions are preserved. Tracked time includes only measurements made in this version. Session counts are independent of calendar dates.')}</p></div>`);bindJumps();
 }
-
-const NAT = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-
-function notePitch(n) {
-  return (
-    NAT[n[0]] +
-    [...n.slice(1)].reduce(
-      (a,c) => a+(c === '#' ? 1 : c === 'b' ? -1 : 0),0
-    ) + 24
-  )%12;
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function exportBackup(){checkpoint();download('1095-guitar-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'1095-jazz-guitar',exportedAt:new Date().toISOString(),state},null,2),'application/json');toast(t('백업 파일을 내려받았습니다.','Backup downloaded.'))}
+function exportJournal(){checkpoint();const quote=s=>'"'+String(s).replace(/"/g,'""')+'"';const rows=[['Day','Key','Scale','Tune','Target minutes','Completed','Tracked seconds','Notes']];for(const [d,r]of Object.entries(state.days).sort((a,b)=>Number(a[0])-Number(b[0]))){if(!r.completed&&!r.memo&&!Object.values(r.checked).some(Boolean)&&!Object.values(r.seconds).some(Boolean))continue;const c=curriculum(Number(d),r.mode);rows.push([d,c.root,c.p.en,c.tune,r.mode,r.completed,Object.values(r.seconds).reduce((a,b)=>a+b,0).toFixed(0),r.memo])}download('1095-practice-journal.csv','\uFEFF'+rows.map(r=>r.map(s=>quote(/^[=+@\-\t\r]/.test(String(s))?"'"+s:s)).join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+let pendingImport=null;
+async function readBackup(file){if(!file)return;if(file.size>5*1024*1024){toast(t('5MB 이하의 백업 파일을 선택하세요.','Choose a backup file under 5 MB.'));return}try{const raw=JSON.parse(await file.text());if(raw.app!=='1095-jazz-guitar')throw Error('invalid');pendingImport=cleanState(raw.state);const n=Object.values(pendingImport.days).filter(r=>r.completed).length;$('import-preview').hidden=false;$('import-summary').textContent=t(`완료 ${n}회차 · 저장 ${Object.keys(pendingImport.days).length}회차. 현재 기록과 합치며, 같은 회차의 체크·시간·메모·완료 상태는 백업 내용으로 바뀝니다.`,`Backup: ${n} complete, ${Object.keys(pendingImport.days).length} saved sessions. Merge with current data; backup values replace matching sessions.`)}catch{pendingImport=null;$('import-preview').hidden=true;toast(t('올바른 1095 기타 백업 파일이 아닙니다.','This is not a valid 1095 Guitar backup.'))}}
+function applyImport(){if(!pendingImport)return;exportBackup();flushTimer();focusTimer=null;stopMetro();state={...pendingImport,days:{...state.days,...pendingImport.days}};pendingImport=null;save();closeSheet();render();toast(t('복원했습니다. 복원 전 기록도 백업으로 내려받았습니다.','Restored. Your previous data was also downloaded as a backup.'))}
+function learningCard(){return `<section class="learn-card" aria-label="${t('준킴과 함께 배우기','Learn with Jun Kim')}"><div class="eyebrow">LEARN WITH JUN KIM</div><h2>${t('연습은 매일, 배움은 함께.','Daily practice. A real teacher.')}</h2><p>${t('목록 속 연습이 낯설다면 유튜브 강의로.<br>내 연주에 맞는 방향이 필요하다면 개인레슨으로.','New to an item? Watch Jun Kim’s YouTube lessons.<br>Want help with your own playing? Ask about private lessons.')}</p><div class="learn-actions"><a class="lesson-video" href="${PLAYLIST}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span><span>${t('유튜브 강의 보기','Watch the lessons')}<small>${t('기타전공수업 플레이리스트','Guitar Major Class playlist')}</small></span><span aria-hidden="true">↗</span></a><a class="lesson-personal" href="${LESSON}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>${t('준킴 개인레슨 문의','Private lessons with Jun Kim')}<small>${t('카카오 오픈채팅으로 연결','Opens Kakao Open Chat')}</small></span><span aria-hidden="true">↗</span></a></div></section>`}
+function coffeeCard(){return `<section class="coffee-card" aria-label="${t('준킴에게 커피 한 잔','Buy Jun Kim a coffee')}"><div class="coffee-label">A LITTLE COFFEE, A LOT OF JAZZ.</div><div class="coffee-body"><div class="coffee-illustration" aria-hidden="true"><svg viewBox="0 0 116 128" width="96" height="106"><path class="coffee-steam steam-one" d="M37 39c-13-11 13-14 0-27"/><path class="coffee-steam steam-two" d="M58 34c-13-11 13-14 0-27"/><path class="coffee-steam steam-three" d="M78 39c-13-11 13-14 0-27"/><ellipse cx="57" cy="116" rx="45" ry="7" fill="#291b18" opacity=".28"/><path d="M83 55h9c26 0 26 37-2 37h-7" fill="none" stroke="#ffdda4" stroke-width="10"/><path d="M20 48h65v43c0 30-65 30-65 0z" fill="#ffe6b9"/><ellipse cx="52.5" cy="49" rx="32.5" ry="9" fill="#fff0cf"/><ellipse cx="52.5" cy="50" rx="26" ry="6" fill="#65412b"/><path d="M43 79c-7-10-20 2 9 18 29-16 16-28 9-18l-9 8z" fill="#ce7958"/><text x="52" y="111" text-anchor="middle" fill="#7f4b30" font-size="8" font-family="sans-serif" font-weight="700">JUN KIM</text></svg><span class="coffee-note">${t('연습의 연료 ☕','Jazz fuel ☕')}</span></div><div class="coffee-copy"><h2>${t('준킴에게<br>커피 한 잔','Buy Jun Kim<br>a coffee')}</h2><p>${t('덕분에 오늘도 기타를 잡았다면,<br>준킴에게 따뜻한 응원 한 잔.','If this list got you playing today,<br>send a warm little thank-you.')}</p></div></div><div class="coffee-buttons"><a class="coffee-pay-kakao" href="${KAKAO_PAY}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> ${t('카카오페이로 한 잔','Coffee via KakaoPay')} ↗</a><a class="coffee-pay-kofi" href="${KOFI}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♡</span> Ko-fi ↗</a></div><div class="coffee-footer">${t('당신의 연습에 박수를. 그 마음에 재즈를. ♫','Cheers to your practice. Thanks for keeping the jazz going. ♫')}</div></section>`}
+function showSupport(){showSheet('support',t('커피 한 잔의 응원','A coffee-sized thank-you'),'THANK YOU FOR THE JAZZ',coffeeCard()+`<p class="support-note">${t('커피값으로 전하는 작은 응원, 고맙습니다.<br>카카오페이와 Ko-fi에서 편한 방법으로 후원할 수 있어요.','Thank you for supporting Jun Kim.<br>Choose KakaoPay or Ko-fi, whichever works for you.')}</p>`)}
+function bindSupport(){document.querySelectorAll('[data-support]').forEach(b=>b.onclick=showSupport)}
+function showMore(){
+ showSheet('more',t('기록과 준킴의 연습실','Your records & Jun Kim’s studio'),'JUN KIM · JAZZ LAB',`<button class="list-btn" id="stats-open"><span>${t('연습 통계 & 회차별 기록','Practice statistics & session history')}<small>${t('나의 1095일 여정 돌아보기','Look back on your 1095-session journey')}</small></span><span>→</span></button><hr class="divider">${learningCard()}${coffeeCard()}<div class="block"><h3>${t('백업 & 내보내기','Backup & export')}</h3><p>${t('기록은 현재 브라우저에 저장됩니다. 기기를 바꾸기 전에 백업하세요.','Records are saved in this browser. Back up before switching devices.')}</p><div class="stack" style="margin-top:14px"><button id="backup">↓ ${t('전체 기록 백업 · JSON','Back up all records · JSON')}</button><button id="journal">↓ ${t('연습 일지 내보내기 · CSV','Export practice journal · CSV')}</button></div><label class="field-label" for="restore" style="margin-top:18px">${t('백업 파일에서 복원','Restore from backup')}</label><input id="restore" type="file" accept=".json,application/json" style="width:100%;font-size:14px"><div id="import-preview" hidden><p id="import-summary"></p><button id="import-confirm" style="width:100%;margin-top:12px">${t('현재 기록 백업 후 복원하기','Back up current records & restore')}</button></div></div><div class="block"><h3>${t('앱과 강의, 이렇게 함께','The list and the lessons')}</h3><p>${t('앱은 매일의 연습 목록과 기록을 제공합니다. 연습 내용을 알고 있다면 체크하며 진행하고, 배우고 싶은 내용은 준킴 유튜브 강의 또는 개인레슨에서 만나세요.','This app provides daily practice lists and records. Check off the exercises you know, and turn to Jun Kim’s YouTube lessons or private lessons for teaching.')}</p></div><div class="block"><h3>${t('준킴의 다른 연습실','More from Jun Kim')}</h3><div class="stack" style="margin-top:12px"><a href="https://jazzography.github.io/harmony-buster/" target="_blank" rel="noopener noreferrer">Harmony Buster ↗</a><a href="${CHANNEL}" target="_blank" rel="noopener noreferrer">${t('준킴 유튜브 채널 ↗','Jun Kim’s YouTube channel ↗')}</a><a href="https://www.youtube.com/channel/UCI8PtsibK2wGkrvaKUdW0kg/join" target="_blank" rel="noopener noreferrer">${t('Jun Kim 유튜브 멤버십 ↗','Jun Kim YouTube membership ↗')}</a></div></div><p class="muted" style="text-align:center;font-size:14px">1095 JAZZ GUITAR · 2.5<br>Your daily list. Learn with Jun Kim.</p>`);
+ $('stats-open').onclick=showStats;$('backup').onclick=exportBackup;$('journal').onclick=exportJournal;$('restore').onchange=e=>readBackup(e.target.files[0]);$('import-confirm').onclick=applyImport;bindSupport();
 }
+function checkpoint(){if(focusTimer?.running){const f=focusTimer,r=dayRecord(f.day);r.seconds[f.id]=(r.seconds[f.id]||0)+elapsedTimer();f.started=Date.now()}save()}
+$('support-open').onclick=showSupport;
+$('lang').onclick=()=>{checkpoint();state.lang=state.lang==='ko'?'en':'ko';save();render();if(activeSheet==='course')showCourse();else if(activeSheet==='tools')showTools();else if(activeSheet==='more')showMore();else if(activeSheet==='stats')showStats();else if(activeSheet==='support')showSupport()};
+$('close-sheet').onclick=()=>{closeSheet();render()};$('sheet').addEventListener('cancel',e=>{e.preventDefault();closeSheet();render()});$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')){const r=$('sheet').getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right){closeSheet();render()}}});
+ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{if(b.dataset.nav==='home'){closeSheet();render();window.scrollTo({top:0,behavior:'smooth'})}else if(b.dataset.nav==='course')showCourse();else if(b.dataset.nav==='tools')showTools();else showMore()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopTempoHolds();checkpoint();stopMetro()}});window.addEventListener('pagehide',()=>{stopTempoHolds();checkpoint();stopMetro()});window.addEventListener('blur',stopTempoHolds);
+ // A second tab must not silently overwrite records edited in the first tab.
+ window.addEventListener('storage',e=>{if(e.key===STORE&&e.newValue){try{const incoming=cleanState(JSON.parse(e.newValue));if(focusTimer?.running){const f=focusTimer,r=incoming.days[f.day]||(incoming.days[f.day]=dayRecord(f.day));r.seconds[f.id]=Math.max(r.seconds[f.id]||0,(dayRecord(f.day).seconds[f.id]||0)+elapsedTimer())}state=incoming;focusTimer=null;closeSheet();render();toast(t('다른 탭에서 바뀐 기록을 불러왔습니다.','Loaded updated records from another tab.'))}catch{toast(t('다른 탭의 기록을 읽을 수 없습니다. 백업을 확인해 주세요.','Could not read changes from another tab. Check your backup.'))}}});
+ render();if(!read(STORE))save();
 
-function spell(root,semitones,degree) {
-  const letters = 'CDEFGAB';
-  const letter = letters[(letters.indexOf(root[0])+degree)%7];
-
-  let diff = (notePitch(root)+semitones-NAT[letter]+120)%12;
-  if (diff > 6) diff -= 12;
-
-  return letter+(diff > 0 ? '#'.repeat(diff) : 'b'.repeat(-diff));
-}
-
-function scaleNotes(root,p) {
-  return p.intervals.map((v,i) =>
-    p.degrees
-      ? spell(root,v,p.degrees[i])
-      : p.intervals.length === 7
-        ? spell(root,v,i)
-        : (
-          root.includes('b')
-            ? ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B']
-            : ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']
-        )[(notePitch(root)+v)%12]
-  );
-}
-
-function progression(root,minor = false) {
-  return minor
-    ? [spell(root,2,1)+'m7♭5',spell(root,7,4)+'7',root+'m6']
-    : [spell(root,2,1)+'m7',spell(root,7,4)+'7',root+'maj7'];
-}
-
-function allocateMinutes(total,weights) {
-  let vals = weights.map(
-    w => Math.floor(total*w/weights.reduce((a,b) => a+b,0))
-  );
-
-  let remaining = total-vals.reduce((a,b) => a+b,0);
-
-  for (
-    let i = 0;
-    remaining > 0;
-    i = (i+1)%vals.length,remaining--
-  ) {
-    vals[i]++;
-  }
-
-  return vals;
-}
-
-/* 설명 없이 목록만 배정 */
-function curriculum(d,mode = 180) {
-  const rest = d%7 === 0;
-  const year = Math.ceil(d/365);
-  const p = phaseFor(d);
-  const root = rest ? keyFor(d-1) : keyFor(d);
-  const rhythm = rhythmFor(d);
-  const pos = (d-1)%(year === 1 ? 5 : 7)+1;
-  const scale = scaleNotes(root,p);
-  const tune = TUNES[tuneIndex(d)];
-  const minor = p.quality === 'minor';
-  const prog = progression(root,minor).join(' → ');
-
-  const spec = {
-    d,rest,year,p,root,rhythm,pos,scale,tune,prog,groups:[]
-  };
-
-  const task = (id,ko,en,weight) => ({id,ko,en,weight});
-
-  if (rest) {
-    spec.groups = [{
-      ko:'복습 & 자유 연주',
-      en:'Review & free play',
-      tasks:[
-        task(
-          'r0',
-          '지난 6일의 어려웠던 포지션 다시 연결하기',
-          'Revisit the difficult positions from this week',
-          1
-        ),
-        task(
-          'r1',
-          '이번 주 곡으로 자유 즉흥연주',
-          'Improvise on this week’s tune',
-          2
-        ),
-        task(
-          'r2',
-          '연주 녹음 듣기 & 다음 주 목표 쓰기',
-          'Listen to your recording & set a goal',
-          1
-        )
-      ]
-    }];
-  } else {
-    const pairs = [
-      ['1–2–3–5','1–2–3–5'],
-      ['1–3–2–1','1–3–2–1'],
-      ['3–5–6–5','3–5–6–5'],
-      ['5–3–2–1','5–3–2–1']
-    ];
-
-    const cell = pairs[(d-1)%4][0];
-
-    spec.groups = [
-      {
-        ko:'기본기 & 스케일',
-        en:'Core & scale',
-        tasks:[
-          task(
-            's0t0',
-            '가볍게 몸 풀고, 크로매틱 핑거링',
-            'Warm up & chromatic fingering',
-            1
-          ),
-          task(
-            's0t1',
-            root+' '+p.ko+' · 포지션 '+pos,
-            root+' '+p.en+' · position '+pos,
-            3
-          ),
-          task(
-            's0t2',
-            '리듬을 유지하며 포지션 연결',
-            'Connect positions with steady time',
-            2
-          )
-        ]
-      },
-      {
-        ko:'화성 & 보이스리딩',
-        en:'Harmony & voice leading',
-        tasks:[
-          task(
-            's1t0',
-            d < 56 ? '장·단 3화음 구성음 말하고 연주하기' : '가이드톤 3도·7도 찾기',
-            d < 56 ? 'Name and play major & minor triads' : 'Locate the 3rds & 7ths',
-            2
-          ),
-          task(
-            's1t1',
-            d < 56
-              ? '3화음 전위 연결하기'
-              : year === 1
-                ? '가까운 음으로 ii–V–I 연결'
-                : '셸 보이싱에 텐션 하나 추가',
-            d < 56
-              ? 'Connect triad inversions'
-              : year === 1
-                ? 'Connect ii–V–I with minimal movement'
-                : 'Add one tension to shell voicings',
-            2
-          ),
-          task(
-            's1t2',
-            '두 마디 컴핑으로 적용하기',
-            'Apply it to two-bar comping',
-            2
-          )
-        ]
-      },
-      {
-        ko:'코드멜로디 · '+tune,
-        en:'Chord melody · '+tune,
-        tasks:[
-          task(
-            's2t0',
-            '멜로디 4마디를 노래하고 연주하기',
-            'Sing and play four bars of melody',
-            2
-          ),
-          task(
-            's2t1',
-            d <= 60 ? '멜로디 아래에 루트 추가' : '멜로디 아래에 셸 보이싱 추가',
-            d <= 60 ? 'Add roots under the melody' : 'Add shell voicings under the melody',
-            2
-          ),
-          task(
-            's2t2',
-            '4마디 연결하고 연주 점검하기',
-            'Connect four bars and review',
-            2
-          )
-        ]
-      },
-      {
-        ko:'재즈 언어 & 귀 훈련',
-        en:'Jazz language & ear training',
-        tasks:[
-          task(
-            's3t0',
-            year === 1 ? '짧은 모티프 '+cell : '도착음을 향한 어프로치',
-            year === 1 ? 'Short motif '+cell : 'Approach a target note',
-            2
-          ),
-          task(
-            's3t1',
-            '두 마디 듣고 따라 연주하기',
-            'Learn two bars by ear',
-            2
-          ),
-          task(
-            's3t2',
-            year === 1 ? '모티프로 질문과 대답 만들기' : '트랜스크립션을 오늘의 키에 적용',
-            year === 1 ? 'Create a musical question and answer' : 'Transpose your transcription to today’s key',
-            2
-          )
-        ]
-      }
-    ];
-  }
-
-  const groupMinutes = allocateMinutes(mode,spec.groups.map(() => 1));
-
-  spec.groups.forEach((g,i) => {
-    g.minutes = groupMinutes[i];
-    const mins = allocateMinutes(g.minutes,g.tasks.map(x => x.weight));
-    g.tasks.forEach((x,j) => x.minutes = mins[j]);
-  });
-
-  return spec;
-}
-
-function tasksOf(d = state.day) {
-  const r = dayRecord(d);
-  return curriculum(d,r.mode).groups.flatMap(g => g.tasks);
-}
-
-function countDone(d = state.day) {
-  const r = dayRecord(d);
-  return tasksOf(d).filter(x => r.checked[x.id]).length;
-}
-
-function completedCount() {
-  return Object.values(state.days).filter(r => r.completed).length;
-}
-
-function setTexts() {
-  document.documentElement.lang = state.lang;
-  $('lang').textContent = state.lang === 'ko' ? 'EN' : 'KO';
-  $('lang').ariaLabel = t('언어 변경','Change language');
-
-  document.querySelectorAll('[data-ko]').forEach(n => {
-    n.textContent = n.dataset[state.lang];
-  });
-
-  document.querySelector('nav').ariaLabel = t('주 메뉴','Main navigation');
-  $('close-sheet').ariaLabel = t('닫기','Close');
-  $('support-open').ariaLabel = t(
-    '준킴에게 커피 한 잔 후원하기',
-    'Buy Jun Kim a coffee'
-  );
-}
-
-/* 메인 화면 */
-function render() {
-  setTexts();
-
-  const r = dayRecord();
-  const c = curriculum(state.day,r.mode);
-  const tasks = c.groups.flatMap(g => g.tasks);
-  const done = countDone();
-  const n = completedCount();
-  const pct = n/TOTAL*100;
-  const localPct = done/tasks.length*100;
-
-  $('main').innerHTML = `
-    ${storageError ? `
-      <div class="warning">
-        ${t(
-          '자동 저장이 제한되었거나 저장 데이터를 읽지 못했습니다. 백업 파일을 보관해 주세요.',
-          'Storage is limited or saved data could not be read. Keep a backup file.'
-        )}
-      </div>
-    ` : ''}
-
-    <div class="intro">
-      <div>
-        <div class="eyebrow">YOUR DAILY SESSION</div>
-        <h1>${t('오늘 할 연습, 한눈에.','Your daily practice list.')}</h1>
-        <small>${t(
-          '목록은 여기서, 배움은 준킴과 함께.',
-          'Check it off here. Learn with Jun Kim.'
-        )}</small>
-      </div>
-    </div>
-
-    <div class="hero">
-      <div class="hero-top">
-        <span class="eyebrow">
-          ${c.rest ? 'REVIEW & FREE PLAY' : 'TODAY’S MISSION'}
-        </span>
-        <span class="pill">YEAR ${c.year} / 3</span>
-      </div>
-
-      <div class="hero-top">
-        <div>
-          <h2>${c.rest ? t('자유 연주','Free play') : esc(c.root)}</h2>
-          <div class="scale-name">
-            ${c.rest
-              ? t('한 주를 돌아보고, 음악으로.','Reflect on the week. Make music.')
-              : esc(t(c.p.ko,c.p.en))}
-          </div>
-        </div>
-
-        <div class="day-switch">
-          <button id="prev"
-            aria-label="${t('이전 연습일','Previous practice day')}"
-            ${state.day === 1 ? 'disabled' : ''}>‹</button>
-          <button id="day-jump" class="day">Day ${state.day}</button>
-          <button id="next"
-            aria-label="${t('다음 연습일','Next practice day')}"
-            ${state.day === TOTAL ? 'disabled' : ''}>›</button>
-        </div>
-      </div>
-
-      <div class="chips">
-        ${c.rest ? `
-          <span class="chip">${t('매 7번째 연습일','Every seventh practice day')}</span>
-          <span class="chip">${t('회복 · 복습 · 잼','Recovery · Review · Jam')}</span>
-        ` : `
-          <span class="chip">${c.year === 1 ? 'CAGED' : '3NPS'} · ${c.pos}</span>
-          <span class="chip">${esc(t(...c.rhythm))}</span>
-          <span class="chip">♩ = ${state.bpm}</span>
-        `}
-      </div>
-
-      <p class="hero-note">♫ ${esc(c.tune)}</p>
-
-      <div class="progress-meta">
-        <span>${t('3년 여정','Your journey')} <strong>${n} / ${TOTAL}</strong></span>
-        <span>${pct.toFixed(1)}%</span>
-      </div>
-
-      <div class="bar" role="progressbar"
-        aria-label="${t('3년 과정 진행률','Course progress')}"
-        aria-valuemin="0"
-        aria-valuemax="1095"
-        aria-valuenow="${n}">
-        <span style="width:${pct}%"></span>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <h2>${t('오늘의 연습 시간','Today’s session length')}</h2>
-      <span>${r.completed
-        ? t('완료한 회차','Completed session')
-        : t('4가지 영역 균형 배정','Balanced across four areas')}</span>
-    </div>
-
-    <div class="modes">
-      ${[30,60,90,180].map(m => `
-        <button data-mode="${m}"
-          aria-pressed="${r.mode === m}"
-          ${r.completed ? 'disabled' : ''}>
-          ${m}${t('분',' min')}
-        </button>
-      `).join('')}
-    </div>
-
-    <p class="mode-note">${t(
-      '목표 시간은 과제별로 배분됩니다. 체크는 직접 연습한 뒤 표시하세요.',
-      'Target time is divided among tasks. Check each task after practicing.'
-    )}</p>
-
-    <div id="timer" class="timer-box" hidden></div>
-
-    <div class="section-head">
-      <h2>${t('오늘의 루틴','Today’s routine')}</h2>
-      <span id="daily-count">
-        ${done} / ${tasks.length} ${t('완료','done')}
-      </span>
-    </div>
-
-    <div class="bar" style="margin-bottom:14px">
-      <span id="daily-bar" style="width:${localPct}%"></span>
-    </div>
-
-    ${c.groups.map((g,i) => `
-      <details class="routine" data-group="${i}"
-        ${openGroups.has(i) ? 'open' : ''}>
-        <summary>
-          <span class="step-num">${String(i+1).padStart(2,'0')}</span>
-          <span class="step-title">
-            <strong>${esc(t(g.ko,g.en))}</strong>
-            <small data-group-count="${i}">
-              ${g.tasks.filter(x => r.checked[x.id]).length} /
-              ${g.tasks.length} ${t('완료','done')}
-            </small>
-          </span>
-          <span class="step-meta">${g.minutes}${t('분',' min')}</span>
-        </summary>
-
-        <div class="task-list">
-          ${g.tasks.map(x => `
-            <div class="task">
-              <label>
-                <input type="checkbox" data-task="${x.id}"
-                  ${r.checked[x.id] ? 'checked' : ''}
-                  ${r.completed ? 'disabled' : ''}>
-                <span>${esc(t(x.ko,x.en))}</span>
-              </label>
-
-              <div class="task-foot">
-                <span>
-                  ${x.minutes}${t('분 목표',' min target')} ·
-                  <span id="elapsed-${x.id}">${fmt(r.seconds[x.id] || 0)}</span>
-                </span>
-                <button data-timer="${x.id}" ${r.completed ? 'disabled' : ''}>
-                  ▷ ${t('집중 연습','Focus')}
-                </button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <a class="group-lesson" href="${PLAYLIST}"
-          target="_blank" rel="noopener noreferrer">
-          <span>▶ ${t(
-            '이 연습이 낯설다면? 기타전공수업 보기',
-            'Need a refresher? Guitar Major Class playlist'
-          )}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </details>
-    `).join('')}
-
-    <div class="note-card">
-      <div class="note-top">
-        <label for="memo">${t('나의 연습 노트','Practice notes')}</label>
-        <small id="save-status">${t('기기에 자동 저장','Autosaved on this device')}</small>
-      </div>
-
-      <textarea id="memo" maxlength="20000"
-        placeholder="${t(
-          '교재 페이지, 어려웠던 연결, 다음에 다시 연습할 것…',
-          'Book pages, tricky changes, what to revisit…'
-        )}">${esc(r.memo)}</textarea>
-    </div>
-
-    <button id="finish" class="primary finish"
-      ${!r.completed && done !== tasks.length ? 'disabled' : ''}>
-      ${r.completed
-        ? '✓ '+t('기록 완료 · 다음 연습으로','Session saved · Continue')
-        : '✓ '+t('이번 회차 완료하기','Complete this session')}
-    </button>
-
-    <p class="finish-help">
-      ${r.completed
-        ? r.legacy
-          ? t('기존 앱에서 가져온 완료 기록입니다.','Completion imported from the original app.')
-          : t('체크한 과제를 기준으로 완료를 기록했습니다.','Completion is based on checked tasks.')
-        : t('중간에 멈춰도 체크와 노트는 그대로 남아요.','Your checks and notes stay saved when you stop.')}
-    </p>
-
-    ${r.completed ? `
-      <button id="undo" style="width:100%;font-size:14px">
-        ${t('완료 취소하고 다시 연습하기','Undo completion & revisit')}
-      </button>
-    ` : ''}
-
-    ${learningCard()}
-    ${coffeeCard()}
-
-    <div class="quick-links">
-      <a href="https://jazzography.github.io/harmony-buster/"
-        target="_blank" rel="noopener noreferrer">Harmony Buster ↗</a>
-    </div>
-  `;
-
-  $('prev').onclick = () => goDay(state.day-1);
-  $('next').onclick = () => goDay(state.day+1);
-  $('day-jump').onclick = () => showCourse();
-
-  document.querySelectorAll('[data-mode]').forEach(b => {
-    b.onclick = () => {
-      flushTimer();
-      focusTimer = null;
-      r.mode = Number(b.dataset.mode);
-      state.mode = r.mode;
-      save();
-      render();
-    };
-  });
-
-  document.querySelectorAll('[data-task]').forEach(x => {
-    x.onchange = () => {
-      r.checked[x.dataset.task] = x.checked;
-      save();
-      updateDaily();
-    };
-  });
-
-  document.querySelectorAll('[data-timer]').forEach(b => {
-    b.onclick = () => startTimer(b.dataset.timer);
-  });
-
-  document.querySelectorAll('details.routine').forEach(x => {
-    x.ontoggle = () => {
-      const i = Number(x.dataset.group);
-      x.open ? openGroups.add(i) : openGroups.delete(i);
-    };
-  });
-
-  $('memo').oninput = () => {
-    r.memo = $('memo').value;
-
-    $('save-status').textContent = save()
-      ? t('저장됨','Saved')
-      : t('저장 실패 · 백업 필요','Save failed · Back up');
-  };
-
-  $('finish').onclick = completeDay;
-
-  if ($('undo')) {
-    $('undo').onclick = () => {
-      r.completed = false;
-      r.completedAt = null;
-      r.legacy = false;
-
-      save();
-      render();
-
-      toast(t(
-        '완료를 취소했습니다. 체크와 메모는 유지됩니다.',
-        'Completion undone. Checks and notes are kept.'
-      ));
-    };
-  }
-
-  bindSupport();
-  paintTimer();
-}
-
-let openGroups = new Set([0]);
-
-function updateDaily() {
-  const done = countDone();
-  const total = tasksOf().length;
-
-  $('daily-count').textContent = `${done} / ${total} ${t('완료','done')}`;
-  $('daily-bar').style.width = (done/total*100)+'%';
-  $('finish').disabled = done !== total;
-
-  const r = dayRecord();
-  const c = curriculum(state.day,r.mode);
-
-  document.querySelectorAll('[data-group-count]').forEach(n => {
-    const g = c.groups[Number(n.dataset.groupCount)];
-
-    n.textContent =
-      g.tasks.filter(x => r.checked[x.id]).length +
-      ' / '+g.tasks.length+' '+t('완료','done');
-  });
-}
-
-function goDay(d) {
-  if (!validDay(d)) return;
-
-  flushTimer();
-  state.day = d;
-  save();
-
-  openGroups = new Set([0]);
-
-  closeSheet();
-  render();
-  window.scrollTo({top:0,behavior:'instant'});
-}
-
-function nextIncomplete() {
-  for (let i = state.day+1; i <= TOTAL; i++) {
-    if (!state.days[i]?.completed) return i;
-  }
-
-  for (let i = 1; i < state.day; i++) {
-    if (!state.days[i]?.completed) return i;
-  }
-
-  return state.day;
-}
-
-function completeDay() {
-  const r = dayRecord();
-
-  if (r.completed) {
-    const d = nextIncomplete();
-
-    if (d === state.day) {
-      toast(t('1095회차를 모두 완료했습니다!','All 1095 sessions are complete!'));
-      return;
-    }
-
-    goDay(d);
-    return;
-  }
-
-  if (countDone() !== tasksOf().length) return;
-
-  flushTimer();
-  focusTimer = null;
-
-  r.completed = true;
-  r.completedAt = new Date().toISOString();
-  r.legacy = false;
-
-  save();
-  render();
-
-  if (completedCount() === TOTAL) {
-    showSheet(
-      'milestone',
-      t('1095번의 연습, 당신의 음악.','1095 sessions. Your music.'),
-      'YOUR JOURNEY',
-      `
-        <div class="block">
-          <h3>${t(
-            '3년 과정을 모두 완료했습니다.',
-            'You completed the entire course.'
-          )}</h3>
-          <p>${t(
-            '이제 좋아하는 곡으로 나만의 레퍼토리를 넓혀가세요.',
-            'Keep growing your repertoire with the music you love.'
-          )}</p>
-        </div>
-      `
-    );
-  } else {
-    toast(t(
-      '한 회차를 쌓았습니다. 수고하셨어요.',
-      'Another session in the books. Well done.'
-    ));
-  }
-}
-
-function fmt(seconds) {
-  const s = Math.max(0,Math.floor(seconds));
-
-  return Math.floor(s/60).toString().padStart(2,'0')+
-    ':'+(s%60).toString().padStart(2,'0');
-}
-
-function toast(msg) {
-  $('toast').textContent = msg;
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => $('toast').textContent = '',5000);
-}
-
-/* 집중 연습 타이머 */
-let focusTimer = null;
-
-function elapsedTimer() {
-  if (!focusTimer?.running) return 0;
-  return Math.max(0,(Date.now()-focusTimer.started)/1000);
-}
-
-function flushTimer() {
-  if (!focusTimer) return;
-
-  const f = focusTimer;
-  const r = dayRecord(f.day);
-
-  r.seconds[f.id] = (r.seconds[f.id] || 0)+elapsedTimer();
-  f.running = false;
-  f.started = 0;
-
-  save();
-  paintTimer();
-}
-
-function startTimer(id) {
-  flushTimer();
-
-  const x = tasksOf().find(x => x.id === id);
-  if (!x) return;
-
-  focusTimer = {
-    id,
-    day:state.day,
-    running:true,
-    started:Date.now(),
-    target:x.minutes*60,
-    notified:false
-  };
-
-  paintTimer();
-}
-
-function paintTimer() {
-  const box = $('timer');
-  if (!box) return;
-
-  if (!focusTimer || focusTimer.day !== state.day) {
-    box.hidden = true;
-    return;
-  }
-
-  const f = focusTimer;
-  const r = dayRecord(f.day);
-  const x = tasksOf(f.day).find(x => x.id === f.id);
-
-  if (!x) return;
-
-  box.hidden = false;
-
-  const seconds = (r.seconds[f.id] || 0)+elapsedTimer();
-
-  box.innerHTML = `
-    <small>${esc(t(x.ko,x.en))}</small>
-
-    <div class="row">
-      <strong id="timer-value">${fmt(seconds)}</strong>
-      <span class="muted" style="text-align:right;font-size:14px">
-        ${t('목표','Target')} ${fmt(f.target)}
-      </span>
-    </div>
-
-    <div class="row">
-      <button id="timer-toggle">
-        ${f.running
-          ? 'Ⅱ '+t('일시 정지','Pause')
-          : '▷ '+t('계속하기','Resume')}
-      </button>
-      <button id="timer-end">${t('타이머 닫기','Close timer')}</button>
-    </div>
-  `;
-
-  $('timer-toggle').onclick = () => {
-    if (f.running) {
-      flushTimer();
-    } else {
-      f.started = Date.now();
-      f.running = true;
-    }
-
-    paintTimer();
-  };
-
-  $('timer-end').onclick = () => {
-    flushTimer();
-    focusTimer = null;
-    paintTimer();
-  };
-}
-
-setInterval(() => {
-  if (!focusTimer?.running) return;
-
-  const f = focusTimer;
-  const r = dayRecord(f.day);
-  const sec = (r.seconds[f.id] || 0)+elapsedTimer();
-
-  if ($('timer-value')) $('timer-value').textContent = fmt(sec);
-
-  const el = $('elapsed-'+f.id);
-
-  if (el && f.day === state.day) {
-    el.textContent = fmt(sec);
-  }
-
-  if (sec >= f.target && !f.notified) {
-    f.notified = true;
-
-    toast(t(
-      '목표 시간이 되었습니다. 연습을 마쳤다면 과제를 체크하세요.',
-      'Target time reached. Check the task when you finish practicing.'
-    ));
-  }
-},500);
-
-setInterval(() => {
-  if (focusTimer?.running) {
-    const f = focusTimer;
-    const r = dayRecord(f.day);
-
-    r.seconds[f.id] = (r.seconds[f.id] || 0)+elapsedTimer();
-    f.started = Date.now();
-
-    save();
-  }
-},5000);
-
-/* 바텀 시트 */
-function showSheet(type,title,tag,body) {
-  stopTempoHolds();
-  tempoHoldStops.clear();
-
-  activeSheet = type;
-  previousFocus = document.activeElement;
-
-  $('sheet-title').textContent = title;
-  $('sheet-tag').textContent = tag;
-  $('sheet-body').innerHTML = body;
-
-  document.querySelectorAll('[data-nav]').forEach(b => {
-    b.setAttribute(
-      'aria-current',
-      b.dataset.nav === (type === 'stats' ? 'more' : type) ? 'page' : 'false'
-    );
-  });
-
-  if (!$('sheet').open) $('sheet').showModal();
-
-  document.body.style.overflow = 'hidden';
-}
-
-function closeSheet() {
-  stopTempoHolds();
-  tempoHoldStops.clear();
-
-  if ($('sheet').open) $('sheet').close();
-
-  activeSheet = '';
-  document.body.style.overflow = '';
-
-  document.querySelectorAll('[data-nav]').forEach(b => {
-    b.setAttribute(
-      'aria-current',
-      b.dataset.nav === 'home' ? 'page' : 'false'
-    );
-  });
-
-  if (previousFocus?.isConnected) previousFocus.focus();
-}
-
-/* 커리큘럼 */
-function showCourse() {
-  showSheet(
-    'course',
-    t('나의 3년 커리큘럼','Your three-year curriculum'),
-    'THE LONG GAME',
-    `
-      <div class="block">
-        <h3>${t(
-          '진도는 달력이 아닌 연습 회차입니다.',
-          'Days count practice sessions, not calendar dates.'
-        )}</h3>
-
-        <p>${t(
-          '매 7번째 회차는 복습·자유 연주입니다. 원래의 64곡 순서를 유지하며 마지막 곡은 Day 1095까지 배정합니다. 스케일은 새 단계부터 누적해서 복습하세요.',
-          'Every seventh session is for review. The original 64-tune order is preserved, and the last tune extends through Day 1095. Keep reviewing earlier scales.'
-        )}</p>
-      </div>
-
-      <label class="field-label" for="jump-input">
-        ${t('연습일 바로 이동 · 1–1095','Jump to a session · 1–1095')}
-      </label>
-
-      <form id="jump-form" class="row">
-        <input id="jump-input" type="number"
-          min="1" max="1095" step="1" required
-          value="${state.day}"
-          aria-label="${t('이동할 연습일','Session number')}">
-        <button type="submit">${t('이동','Go')} →</button>
-      </form>
-
-      <hr class="divider">
-
-      <h3>${t('스케일 & 모드 로드맵','Scale & mode roadmap')}</h3>
-
-      <div class="stack" style="margin-top:12px">
-        ${PHASES.map((p,i) => `
-          <button class="list-btn ${phaseFor(state.day) === p ? 'current' : ''}"
-            data-jump="${p.day}">
-            <span>
-              ${esc(t(p.ko,p.en))}
-              <small>Day ${p.day}–${(PHASES[i+1]?.day || 1096)-1}</small>
-            </span>
-            <span>↗</span>
-          </button>
-        `).join('')}
-      </div>
-
-      <hr class="divider">
-
-      <h3>${t('스탠다드 64곡','64 jazz standards')}</h3>
-
-      <input class="search" id="tune-search" type="search"
-        placeholder="${t('곡명 검색','Search tunes')}"
-        aria-label="${t('곡명 검색','Search tunes')}">
-
-      <div class="tune-list" id="tune-list">
-        ${TUNES.map((name,i) => `
-          <button class="list-btn ${tuneIndex(state.day) === i ? 'current' : ''}"
-            data-jump="${tuneStart(i)}"
-            data-tune="${esc(name.toLowerCase())}">
-            <span>
-              ${String(i+1).padStart(2,'0')} · ${esc(name)}
-              <small>Day ${tuneStart(i)}–${tuneEnd(i)}</small>
-            </span>
-            <span>→</span>
-          </button>
-        `).join('')}
-      </div>
-    `
-  );
-
-  $('jump-form').onsubmit = e => {
-    e.preventDefault();
-
-    const d = Number($('jump-input').value);
-    if (validDay(d)) goDay(d);
-  };
-
-  bindJumps();
-
-  $('tune-search').oninput = () => {
-    const q = $('tune-search').value.toLowerCase().trim();
-
-    document.querySelectorAll('[data-tune]').forEach(b => {
-      b.hidden = !b.dataset.tune.includes(q);
-    });
-  };
-}
-
-function bindJumps() {
-  document.querySelectorAll('[data-jump]').forEach(b => {
-    b.onclick = () => goDay(Number(b.dataset.jump));
-  });
-}
-
-/* 카우벨 메트로놈 */
-let audio = null;
-
-let metro = {
-  running:false,
-  beat:0,
-  next:0,
-  timeout:null,
-  pattern:'all',
-  nodes:new Set(),
-  visuals:new Set()
-};
-
-let tapTimes = [];
-
-async function toggleMetro() {
-  if (metro.running) {
-    stopMetro();
-    return;
-  }
-
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-
-    if (!AC) throw Error('unsupported');
-
-    audio = audio || new AC();
-    await audio.resume();
-
-    if (audio.state !== 'running') throw Error('suspended');
-
-    metro.running = true;
-    metro.beat = 0;
-    metro.next = audio.currentTime+.08;
-
-    scheduleMetro();
-    paintMetroButton();
-  } catch {
-    toast(t(
-      '이 브라우저에서 소리를 시작할 수 없습니다. 기기의 소리 설정을 확인해 주세요.',
-      'Audio could not start. Check your browser and device sound settings.'
-    ));
-  }
-}
-
-/* 외부 음원 없이 작동하는 합성 카우벨 */
-function playCowbell(when,accent = false) {
-  const filter = audio.createBiquadFilter();
-  const envelope = audio.createGain();
-
-  filter.type = 'bandpass';
-  filter.frequency.value = 1000;
-  filter.Q.value = .7;
-
-  envelope.gain.setValueAtTime(0,when);
-  envelope.gain.linearRampToValueAtTime(accent ? .24 : .17,when+.002);
-  envelope.gain.exponentialRampToValueAtTime(.018,when+.045);
-  envelope.gain.exponentialRampToValueAtTime(.0001,when+.16);
-
-  filter.connect(envelope);
-  envelope.connect(audio.destination);
-
-  let remaining = 2;
-
-  for (const frequency of [540,800]) {
-    const osc = audio.createOscillator();
-
-    osc.type = 'square';
-    osc.frequency.value = frequency;
-    osc.connect(filter);
-
-    metro.nodes.add(osc);
-
-    osc.onended = () => {
-      metro.nodes.delete(osc);
-      osc.disconnect();
-
-      if (--remaining === 0) {
-        filter.disconnect();
-        envelope.disconnect();
-      }
-    };
-
-    osc.start(when);
-    osc.stop(when+.17);
-  }
-}
-
-function scheduleMetro() {
-  if (!metro.running) return;
-
-  let safety = 0;
-
-  if (metro.next < audio.currentTime-.1) {
-    metro.next = audio.currentTime+.04;
-  }
-
-  while (metro.next < audio.currentTime+.12 && safety++ < 12) {
-    const beat = metro.beat;
-    const when = metro.next;
-    const pattern = metro.pattern;
-
-    if (
-      pattern === 'all' ||
-      (pattern === '24' && (beat === 1 || beat === 3)) ||
-      (pattern === 'one' && beat === 0)
-    ) {
-      playCowbell(when,beat === 0);
-    }
-
-    const id = setTimeout(() => {
-      metro.visuals.delete(id);
-
-      if (metro.running) {
-        document.querySelectorAll('[data-beat]').forEach(n => {
-          n.classList.toggle('on',Number(n.dataset.beat) === beat);
-        });
-      }
-    },Math.max(0,(when-audio.currentTime)*1000));
-
-    metro.visuals.add(id);
-    metro.beat = (beat+1)%4;
-    metro.next += 60/state.bpm;
-  }
-
-  metro.timeout = setTimeout(scheduleMetro,25);
-}
-
-function stopMetro() {
-  metro.running = false;
-
-  clearTimeout(metro.timeout);
-
-  for (const id of metro.visuals) clearTimeout(id);
-  metro.visuals.clear();
-
-  for (const n of metro.nodes) {
-    try {
-      n.stop();
-    } catch {}
-  }
-
-  metro.nodes.clear();
-
-  document.querySelectorAll('[data-beat]').forEach(n => {
-    n.classList.remove('on');
-  });
-
-  paintMetroButton();
-}
-
-function paintMetroButton() {
-  if ($('metro-play')) {
-    $('metro-play').textContent = metro.running
-      ? '■ '+t('정지','Stop')
-      : '▷ '+t('메트로놈 시작','Start metronome');
-
-    $('metro-play').setAttribute('aria-pressed',String(metro.running));
-  }
-}
-
-function setBpm(v) {
-  if (!Number.isFinite(v)) return;
-
-  state.bpm = Math.max(30,Math.min(240,Math.round(v)));
-  save();
-
-  if ($('bpm')) $('bpm').textContent = state.bpm;
-  if ($('bpm-range')) $('bpm-range').value = state.bpm;
-}
-
-/*
-  짧게 누르기: ±1 BPM
-  + 길게 누르기: 87 → 90 → 100 → 110
-  - 길게 누르기: 87 → 80 → 70 → 60
-*/
-function stepTempoTen(direction) {
-  setBpm(
-    (
-      direction > 0
-        ? Math.floor(state.bpm/10)+1
-        : Math.ceil(state.bpm/10)-1
-    )*10
-  );
-}
-
-const tempoHoldStops = new Set();
-
-function stopTempoHolds() {
-  for (const stop of tempoHoldStops) stop();
-}
-
-function bindTempoButton(button,direction) {
-  let wait = null;
-  let repeat = null;
-  let held = false;
-  let pressed = false;
-  let key = null;
-  let suppressClick = false;
-
-  function stop() {
-    clearTimeout(wait);
-    clearInterval(repeat);
-
-    wait = null;
-    repeat = null;
-    pressed = false;
-    key = null;
-  }
-
-  function cancel() {
-    if (pressed) suppressClick = true;
-    stop();
-  }
-
-  function begin() {
-    stopTempoHolds();
-
-    held = false;
-    suppressClick = false;
-    pressed = true;
-
-    if (state.holdTen) {
-      wait = setTimeout(() => {
-        if (!pressed) return;
-
-        held = true;
-        suppressClick = true;
-
-        stepTempoTen(direction);
-
-        repeat = setInterval(() => {
-          stepTempoTen(direction);
-        },180);
-      },450);
-    }
-  }
-
-  button.style.touchAction = 'none';
-  button.style.userSelect = 'none';
-
-  button.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0) return;
-
-    begin();
-    button.setPointerCapture(e.pointerId);
-  };
-
-  button.onpointerup = () => {
-    if (!pressed) return;
-
-    suppressClick = held;
-    stop();
-  };
-
-  button.onpointercancel = cancel;
-  button.onlostpointercapture = cancel;
-
-  button.onclick = () => {
-    if (suppressClick) {
-      suppressClick = false;
-      return;
-    }
-
-    setBpm(state.bpm+direction);
-  };
-
-  button.onkeydown = e => {
-    if (e.key !== ' ' && e.key !== 'Enter') return;
-
-    e.preventDefault();
-
-    if (e.repeat || pressed) return;
-
-    begin();
-    key = e.key;
-  };
-
-  button.onkeyup = e => {
-    if (e.key !== ' ' && e.key !== 'Enter') return;
-
-    e.preventDefault();
-
-    if (!pressed || key !== e.key) return;
-
-    const wasHeld = held;
-
-    stop();
-    suppressClick = false;
-
-    if (!wasHeld) setBpm(state.bpm+direction);
-  };
-
-  button.onblur = cancel;
-  button.oncontextmenu = e => e.preventDefault();
-
-  tempoHoldStops.add(cancel);
-}
-
-function showTools() {
-  const c = curriculum(state.day,dayRecord().mode);
-  const notes = c.scale;
-  const pitches = notes.map(notePitch);
-  const rootPitch = notePitch(c.root);
-
-  const strings = [
-    ['E',64],
-    ['B',59],
-    ['G',55],
-    ['D',50],
-    ['A',45],
-    ['E',40]
-  ];
-
-  showSheet(
-    'tools',
-    t('박과 음을 손에 익히기','Make time & tone your own'),
-    'PRACTICE TOOLS',
-    `
-      <div class="block">
-        <span class="eyebrow">METRONOME · COWBELL · 4/4</span>
-
-        <div id="bpm" class="tempo">${state.bpm}</div>
-
-        <p style="text-align:center;margin:0">
-          ♩ = BPM · ${t('범위 30–240','Range 30–240')}
-        </p>
-
-        <div class="beat-dots" aria-hidden="true">
-          ${[0,1,2,3].map(i => `<i data-beat="${i}"></i>`).join('')}
-        </div>
-
-        <div class="row">
-          <button id="bpm-minus"
-            aria-label="${t('템포 1 줄이기','Decrease tempo by 1')}">− 1</button>
-          <button id="tap">TAP</button>
-          <button id="bpm-plus"
-            aria-label="${t('템포 1 늘리기','Increase tempo by 1')}">+ 1</button>
-        </div>
-
-        <label class="tempo-option" for="hold-ten">
-          <input id="hold-ten" type="checkbox"
-            ${state.holdTen ? 'checked' : ''}>
-          <span>${t(
-            '길게 누르면 10의 배수로 연속 조절',
-            'Hold to move through multiples of 10 BPM'
-          )}</span>
-        </label>
-
-        <p id="tempo-help" style="margin-top:4px">${t(
-          '짧게 누르면 1 BPM씩 · 길게 누르면 87 → 90 → 100',
-          'Tap: 1 BPM · Hold: 87 → 90 → 100'
-        )}</p>
-
-        <label class="field-label" for="bpm-range" style="margin-top:14px">
-          ${t('템포 조절','Tempo')}
-        </label>
-
-        <input class="range" id="bpm-range" type="range"
-          min="30" max="240" value="${state.bpm}">
-
-        <label for="click-pattern" class="field-label">
-          ${t('클릭 패턴','Click pattern')}
-        </label>
-
-        <select id="click-pattern" style="width:100%">
-          <option value="all">
-            ${t('매 박 · 첫 박 강조','Every beat · Accent beat 1')}
-          </option>
-          <option value="24">
-            ${t('2·4박만 · BPM은 4분음표 기준','Beats 2 & 4 · Quarter-note BPM')}
-          </option>
-          <option value="one">
-            ${t('첫 박만 · BPM은 4분음표 기준','Beat 1 only · Quarter-note BPM')}
-          </option>
-        </select>
-
-        <button class="primary" id="metro-play" style="margin-top:14px"></button>
-
-        <p>${t(
-          '메뉴를 닫아도 재생됩니다. 앱을 다른 화면으로 전환하면 정지합니다.',
-          'Playback continues when this menu closes. Switching away from the app stops it.'
-        )}</p>
-      </div>
-
-      <div class="block">
-        <div class="eyebrow">SCALE MAP</div>
-
-        <h3 style="margin-top:5px">
-          ${esc(c.root+' '+t(c.p.ko,c.p.en))}
-        </h3>
-
-        <p>${esc(notes.join(' · '))}</p>
-
-        <p>${t(
-          '민트 = 루트 · 초록 = 구성음. 표준 튜닝, 위쪽이 1번 줄입니다. 특정 운지법을 강제하지 않는 전체 음 지도입니다.',
-          'Mint = root · Green = scale notes. Standard tuning, high E on top. This map shows notes rather than prescribing a fingering.'
-        )}</p>
-
-        <div class="fret-scroll" tabindex="0"
-          aria-label="${t('좌우로 스크롤하는 지판 음 지도','Scrollable fretboard note map')}">
-          <table class="fretboard">
-            <caption class="hidden">${esc(c.root+' '+t(c.p.ko,c.p.en))}</caption>
-
-            <thead>
-              <tr>
-                <th>${t('줄','String')}</th>
-                ${Array.from({length:13},(_,f) => `
-                  <th scope="col">${f === 0 ? t('개방','Open') : f}</th>
-                `).join('')}
-              </tr>
-            </thead>
-
-            <tbody>
-              ${strings.map(([n,midi],si) => `
-                <tr>
-                  <th scope="row">${si+1} · ${n}</th>
-                  ${Array.from({length:13},(_,f) => {
-                    const pc = (midi+f)%12;
-                    const i = pitches.indexOf(pc);
-
-                    return `
-                      <td class="${pc === rootPitch ? 'root' : ''}">
-                        ${i >= 0 ? '<span>'+esc(notes[i])+'</span>' : ''}
-                      </td>
-                    `;
-                  }).join('')}
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    `
-  );
-
-  bindTempoButton($('bpm-minus'),-1);
-  bindTempoButton($('bpm-plus'),1);
-
-  $('hold-ten').onchange = e => {
-    stopTempoHolds();
-    state.holdTen = e.target.checked;
-    save();
-  };
-
-  $('bpm-range').oninput = e => setBpm(Number(e.target.value));
-  $('metro-play').onclick = toggleMetro;
-
-  $('click-pattern').value = metro.pattern;
-  $('click-pattern').onchange = e => metro.pattern = e.target.value;
-
-  $('tap').onclick = () => {
-    const now = performance.now();
-
-    if (tapTimes.length && now-tapTimes.at(-1) > 2500) {
-      tapTimes = [];
-    }
-
-    tapTimes.push(now);
-    tapTimes = tapTimes.slice(-6);
-
-    if (tapTimes.length >= 2) {
-      const avg = (tapTimes.at(-1)-tapTimes[0])/(tapTimes.length-1);
-      setBpm(60000/avg);
-    }
-  };
-
-  paintMetroButton();
-}
-
-/* 통계 */
-function showStats() {
-  const n = completedCount();
-
-  const seconds = Object.values(state.days).reduce(
-    (n,r) => n+Object.values(r.seconds).reduce((a,b) => a+b,0),
-    0
-  );
-
-  const partial = Object.values(state.days).filter(
-    r => !r.completed && Object.values(r.checked).some(Boolean)
-  ).length;
-
-  const start = Math.min(Math.max(1,state.day-14),TOTAL-29);
-  const end = start+29;
-
-  showSheet(
-    'stats',
-    t('쌓여가는 나의 연습','Your practice, accumulated'),
-    'PRACTICE JOURNAL',
-    `
-      <div class="metric-grid">
-        <div class="metric">
-          <strong>${n}</strong>
-          <small>${t('완료한 연습 회차','Completed sessions')}</small>
-        </div>
-
-        <div class="metric">
-          <strong>
-            ${(n/TOTAL*100).toFixed(1)}<span style="font-size:16px">%</span>
-          </strong>
-          <small>${t('전체 과정 진행률','Course progress')}</small>
-        </div>
-
-        <div class="metric">
-          <strong>${Math.floor(seconds/60)}</strong>
-          <small>${t('타이머 누적 시간 · 분','Tracked practice · minutes')}</small>
-        </div>
-
-        <div class="metric">
-          <strong>${partial}</strong>
-          <small>${t('연습 중인 회차','Sessions in progress')}</small>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>${t('연차별 기록','Progress by year')}</h3>
-
-        ${[1,2,3].map(y => {
-          const count = Object.entries(state.days).filter(
-            ([d,r]) => r.completed &&
-              Number(d) > (y-1)*365 &&
-              Number(d) <= y*365
-          ).length;
-
-          return `
-            <div class="progress-meta">
-              <span>YEAR ${y}</span>
-              <strong>${count} / 365</strong>
-            </div>
-            <div class="bar">
-              <span style="width:${count/365*100}%"></span>
-            </div>
-          `;
-        }).join('')}
-      </div>
-
-      <div class="block">
-        <h3>Day ${start}–${end}</h3>
-
-        <div class="heat">
-          ${Array.from({length:30},(_,i) => {
-            const d = start+i;
-            const r = state.days[d];
-
-            return `
-              <button data-jump="${d}"
-                class="${
-                  r?.completed
-                    ? 'done'
-                    : r && Object.values(r.checked).some(Boolean)
-                      ? 'partial'
-                      : ''
-                } ${d === state.day ? 'current' : ''}"
-                aria-label="Day ${d} · ${
-                  r?.completed ? t('완료','Complete') : t('미완료','Incomplete')
-                }">${d}</button>
-            `;
-          }).join('')}
-        </div>
-
-        <p>${t(
-          '민트: 완료 · 진초록: 연습 중 · 노란 테두리: 선택한 회차. 회차를 누르면 이동합니다.',
-          'Mint: complete · Dark green: in progress · Gold outline: selected. Tap a session to open it.'
-        )}</p>
-      </div>
-
-      <div class="block">
-        <p>${t(
-          '기존 완료 기록은 그대로 보존됩니다. 타이머 시간은 이번 버전에서 측정한 값만 집계합니다. 회차와 실제 날짜가 다르므로 연속 출석일로 표시하지 않습니다.',
-          'Imported completions are preserved. Tracked time includes only measurements made in this version. Session counts are independent of calendar dates.'
-        )}</p>
-      </div>
-    `
-  );
-
-  bindJumps();
-}
-
-/* 파일 내려받기 */
-function download(name,content,type) {
-  const blob = new Blob([content],{type});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-
-  a.href = url;
-  a.download = name;
-
-  document.body.append(a);
-  a.click();
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url),30000);
-}
-
-function exportBackup() {
-  checkpoint();
-
-  download(
-    '1095-guitar-backup-'+new Date().toISOString().slice(0,10)+'.json',
-    JSON.stringify({
-      app:'1095-jazz-guitar',
-      exportedAt:new Date().toISOString(),
-      state
-    },null,2),
-    'application/json'
-  );
-
-  toast(t('백업 파일을 내려받았습니다.','Backup downloaded.'));
-}
-
-function exportJournal() {
-  checkpoint();
-
-  const quote = s => '"'+String(s).replace(/"/g,'""')+'"';
-
-  const rows = [[
-    'Day','Key','Scale','Tune',
-    'Target minutes','Completed','Tracked seconds','Notes'
-  ]];
-
-  for (const [d,r] of Object.entries(state.days).sort(
-    (a,b) => Number(a[0])-Number(b[0])
-  )) {
-    if (
-      !r.completed &&
-      !r.memo &&
-      !Object.values(r.checked).some(Boolean) &&
-      !Object.values(r.seconds).some(Boolean)
-    ) continue;
-
-    const c = curriculum(Number(d),r.mode);
-
-    rows.push([
-      d,
-      c.root,
-      c.p.en,
-      c.tune,
-      r.mode,
-      r.completed,
-      Object.values(r.seconds).reduce((a,b) => a+b,0).toFixed(0),
-      r.memo
-    ]);
-  }
-
-  download(
-    '1095-practice-journal.csv',
-    '\uFEFF'+rows.map(r =>
-      r.map(s =>
-        quote(/^[=+@\-\t\r]/.test(String(s)) ? "'"+s : s)
-      ).join(',')
-    ).join('\r\n'),
-    'text/csv;charset=utf-8'
-  );
-}
-
-/* 백업 복원 */
-let pendingImport = null;
-
-async function readBackup(file) {
-  if (!file) return;
-
-  if (file.size > 5*1024*1024) {
-    toast(t(
-      '5MB 이하의 백업 파일을 선택하세요.',
-      'Choose a backup file under 5 MB.'
-    ));
-    return;
-  }
-
-  try {
-    const raw = JSON.parse(await file.text());
-
-    if (raw.app !== '1095-jazz-guitar') throw Error('invalid');
-
-    pendingImport = cleanState(raw.state);
-
-    const n = Object.values(pendingImport.days).filter(r => r.completed).length;
-
-    $('import-preview').hidden = false;
-
-    $('import-summary').textContent = t(
-      `완료 ${n}회차 · 저장 ${Object.keys(pendingImport.days).length}회차. 현재 기록과 합치며, 같은 회차의 체크·시간·메모·완료 상태는 백업 내용으로 바뀝니다.`,
-      `Backup: ${n} complete, ${Object.keys(pendingImport.days).length} saved sessions. Merge with current data; backup values replace matching sessions.`
-    );
-  } catch {
-    pendingImport = null;
-    $('import-preview').hidden = true;
-
-    toast(t(
-      '올바른 1095 기타 백업 파일이 아닙니다.',
-      'This is not a valid 1095 Guitar backup.'
-    ));
-  }
-}
-
-function applyImport() {
-  if (!pendingImport) return;
-
-  exportBackup();
-  flushTimer();
-  focusTimer = null;
-  stopMetro();
-
-  state = {
-    ...pendingImport,
-    days:{
-      ...state.days,
-      ...pendingImport.days
-    }
-  };
-
-  pendingImport = null;
-
-  save();
-  closeSheet();
-  render();
-
-  toast(t(
-    '복원했습니다. 복원 전 기록도 백업으로 내려받았습니다.',
-    'Restored. Your previous data was also downloaded as a backup.'
-  ));
-}
-
-/* 유튜브 및 개인레슨 카드 */
-function learningCard() {
-  return `
-    <section class="learn-card"
-      aria-label="${t('준킴과 함께 배우기','Learn with Jun Kim')}">
-      <div class="eyebrow">LEARN WITH JUN KIM</div>
-
-      <h2>${t('연습은 매일, 배움은 함께.','Daily practice. A real teacher.')}</h2>
-
-      <p>${t(
-        '목록 속 연습이 낯설다면 유튜브 강의로.<br>내 연주에 맞는 방향이 필요하다면 개인레슨으로.',
-        'New to an item? Watch Jun Kim’s YouTube lessons.<br>Want help with your own playing? Ask about private lessons.'
-      )}</p>
-
-      <div class="learn-actions">
-        <a class="lesson-video" href="${PLAYLIST}"
-          target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">▶</span>
-          <span>
-            ${t('유튜브 강의 보기','Watch the lessons')}
-            <small>${t(
-              '기타전공수업 플레이리스트',
-              'Guitar Major Class playlist'
-            )}</small>
-          </span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a class="lesson-personal" href="${LESSON}"
-          target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">↗</span>
-          <span>
-            ${t('준킴 개인레슨 문의','Private lessons with Jun Kim')}
-            <small>${t(
-              '카카오 오픈채팅으로 연결',
-              'Opens Kakao Open Chat'
-            )}</small>
-          </span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
-  `;
-}
-
-/* 커피잔은 HTML 안에 포함되어 별도 이미지 파일이 필요하지 않습니다. */
-function coffeeCard() {
-  return `
-    <section class="coffee-card"
-      aria-label="${t('준킴에게 커피 한 잔','Buy Jun Kim a coffee')}">
-      <div class="coffee-label">A LITTLE COFFEE, A LOT OF JAZZ.</div>
-
-      <div class="coffee-body">
-        <div class="coffee-illustration" aria-hidden="true">
-          <svg viewBox="0 0 116 128" width="96" height="106">
-            <path class="coffee-steam steam-one"
-              d="M37 39c-13-11 13-14 0-27"/>
-            <path class="coffee-steam steam-two"
-              d="M58 34c-13-11 13-14 0-27"/>
-            <path class="coffee-steam steam-three"
-              d="M78 39c-13-11 13-14 0-27"/>
-
-            <ellipse cx="57" cy="116" rx="45" ry="7"
-              fill="#291b18" opacity=".28"/>
-
-            <path d="M83 55h9c26 0 26 37-2 37h-7"
-              fill="none" stroke="#ffdda4" stroke-width="10"/>
-
-            <path d="M20 48h65v43c0 30-65 30-65 0z"
-              fill="#ffe6b9"/>
-
-            <ellipse cx="52.5" cy="49" rx="32.5" ry="9" fill="#fff0cf"/>
-            <ellipse cx="52.5" cy="50" rx="26" ry="6" fill="#65412b"/>
-
-            <path d="M43 79c-7-10-20 2 9 18 29-16 16-28 9-18l-9 8z"
-              fill="#ce7958"/>
-
-            <text x="52" y="111" text-anchor="middle"
-              fill="#7f4b30" font-size="8" font-family="sans-serif"
-              font-weight="700">JUN KIM</text>
-          </svg>
-
-          <span class="coffee-note">
-            ${t('연습의 연료 ☕','Jazz fuel ☕')}
-          </span>
-        </div>
-
-        <div class="coffee-copy">
-          <h2>${t('준킴에게<br>커피 한 잔','Buy Jun Kim<br>a coffee')}</h2>
-          <p>${t(
-            '덕분에 오늘도 기타를 잡았다면,<br>준킴에게 따뜻한 응원 한 잔.',
-            'If this list got you playing today,<br>send a warm little thank-you.'
-          )}</p>
-        </div>
-      </div>
-
-      <div class="coffee-buttons">
-        <a class="coffee-pay-kakao" href="${KAKAO_PAY}"
-          target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">☕</span>
-          ${t('카카오페이로 한 잔','Coffee via KakaoPay')} ↗
-        </a>
-
-        <a class="coffee-pay-kofi" href="${KOFI}"
-          target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">♡</span> Ko-fi ↗
-        </a>
-      </div>
-
-      <div class="coffee-footer">${t(
-        '당신의 연습에 박수를. 그 마음에 재즈를. ♫',
-        'Cheers to your practice. Thanks for keeping the jazz going. ♫'
-      )}</div>
-    </section>
-  `;
-}
-
-function showSupport() {
-  showSheet(
-    'support',
-    t('커피 한 잔의 응원','A coffee-sized thank-you'),
-    'THANK YOU FOR THE JAZZ',
-    coffeeCard()+`
-      <p class="support-note">${t(
-        '커피값으로 전하는 작은 응원, 고맙습니다.<br>카카오페이와 Ko-fi에서 편한 방법으로 후원할 수 있어요.',
-        'Thank you for supporting Jun Kim.<br>Choose KakaoPay or Ko-fi, whichever works for you.'
-      )}</p>
-    `
-  );
-}
-
-function bindSupport() {
-  document.querySelectorAll('[data-support]').forEach(b => {
-    b.onclick = showSupport;
-  });
-}
-
-/* 더보기 */
-function showMore() {
-  showSheet(
-    'more',
-    t('기록과 준킴의 연습실','Your records & Jun Kim’s studio'),
-    'JUN KIM · JAZZ LAB',
-    `
-      <button class="list-btn" id="stats-open">
-        <span>
-          ${t(
-            '연습 통계 & 회차별 기록',
-            'Practice statistics & session history'
-          )}
-          <small>${t(
-            '나의 1095일 여정 돌아보기',
-            'Look back on your 1095-session journey'
-          )}</small>
-        </span>
-        <span>→</span>
-      </button>
-
-      <hr class="divider">
-
-      ${learningCard()}
-      ${coffeeCard()}
-
-      <div class="block">
-        <h3>${t('백업 & 내보내기','Backup & export')}</h3>
-
-        <p>${t(
-          '기록은 현재 브라우저에 저장됩니다. 기기를 바꾸기 전에 백업하세요.',
-          'Records are saved in this browser. Back up before switching devices.'
-        )}</p>
-
-        <div class="stack" style="margin-top:14px">
-          <button id="backup">
-            ↓ ${t('전체 기록 백업 · JSON','Back up all records · JSON')}
-          </button>
-
-          <button id="journal">
-            ↓ ${t('연습 일지 내보내기 · CSV','Export practice journal · CSV')}
-          </button>
-        </div>
-
-        <label class="field-label" for="restore" style="margin-top:18px">
-          ${t('백업 파일에서 복원','Restore from backup')}
-        </label>
-
-        <input id="restore" type="file" accept=".json,application/json"
-          style="width:100%;font-size:14px">
-
-        <div id="import-preview" hidden>
-          <p id="import-summary"></p>
-
-          <button id="import-confirm" style="width:100%;margin-top:12px">
-            ${t(
-              '현재 기록 백업 후 복원하기',
-              'Back up current records & restore'
-            )}
-          </button>
-        </div>
-      </div>
-
-      <div class="block">
-        <h3>${t('앱과 강의, 이렇게 함께','The list and the lessons')}</h3>
-        <p>${t(
-          '앱은 매일의 연습 목록과 기록을 제공합니다. 연습 내용을 알고 있다면 체크하며 진행하고, 배우고 싶은 내용은 준킴 유튜브 강의 또는 개인레슨에서 만나세요.',
-          'This app provides daily practice lists and records. Check off the exercises you know, and turn to Jun Kim’s YouTube lessons or private lessons for teaching.'
-        )}</p>
-      </div>
-
-      <div class="block">
-        <h3>${t('준킴의 다른 연습실','More from Jun Kim')}</h3>
-
-        <div class="stack" style="margin-top:12px">
-          <a href="https://jazzography.github.io/harmony-buster/"
-            target="_blank" rel="noopener noreferrer">Harmony Buster ↗</a>
-
-          <a href="${CHANNEL}" target="_blank" rel="noopener noreferrer">
-            ${t('준킴 유튜브 채널 ↗','Jun Kim’s YouTube channel ↗')}
-          </a>
-
-          <a href="https://www.youtube.com/channel/UCI8PtsibK2wGkrvaKUdW0kg/join"
-            target="_blank" rel="noopener noreferrer">
-            ${t('Jun Kim 유튜브 멤버십 ↗','Jun Kim YouTube membership ↗')}
-          </a>
-        </div>
-      </div>
-
-      <p class="muted" style="text-align:center;font-size:14px">
-        1095 JAZZ GUITAR · 2.4<br>
-        Your daily list. Learn with Jun Kim.
-      </p>
-    `
-  );
-
-  $('stats-open').onclick = showStats;
-  $('backup').onclick = exportBackup;
-  $('journal').onclick = exportJournal;
-  $('restore').onchange = e => readBackup(e.target.files[0]);
-  $('import-confirm').onclick = applyImport;
-
-  bindSupport();
-}
-
-function checkpoint() {
-  if (focusTimer?.running) {
-    const f = focusTimer;
-    const r = dayRecord(f.day);
-
-    r.seconds[f.id] = (r.seconds[f.id] || 0)+elapsedTimer();
-    f.started = Date.now();
-  }
-
-  save();
-}
-
-/* 공통 이벤트 */
-$('support-open').onclick = showSupport;
-
-$('lang').onclick = () => {
-  checkpoint();
-
-  state.lang = state.lang === 'ko' ? 'en' : 'ko';
-
-  save();
-  render();
-
-  if (activeSheet === 'course') showCourse();
-  else if (activeSheet === 'tools') showTools();
-  else if (activeSheet === 'more') showMore();
-  else if (activeSheet === 'stats') showStats();
-  else if (activeSheet === 'support') showSupport();
-};
-
-$('close-sheet').onclick = () => {
-  closeSheet();
-  render();
-};
-
-$('sheet').addEventListener('cancel',e => {
-  e.preventDefault();
-
-  closeSheet();
-  render();
-});
-
-$('sheet').addEventListener('click',e => {
-  if (e.target === $('sheet')) {
-    const r = $('sheet').getBoundingClientRect();
-
-    if (
-      e.clientY < r.top ||
-      e.clientX < r.left ||
-      e.clientX > r.right
-    ) {
-      closeSheet();
-      render();
-    }
-  }
-});
-
-document.querySelectorAll('[data-nav]').forEach(b => {
-  b.onclick = () => {
-    if (b.dataset.nav === 'home') {
-      closeSheet();
-      render();
-      window.scrollTo({top:0,behavior:'smooth'});
-    } else if (b.dataset.nav === 'course') {
-      showCourse();
-    } else if (b.dataset.nav === 'tools') {
-      showTools();
-    } else {
-      showMore();
-    }
-  };
-});
-
-document.addEventListener('visibilitychange',() => {
-  if (document.hidden) {
-    stopTempoHolds();
-    checkpoint();
-    stopMetro();
-  }
-});
-
-window.addEventListener('pagehide',() => {
-  stopTempoHolds();
-  checkpoint();
-  stopMetro();
-});
-
-window.addEventListener('blur',stopTempoHolds);
-
-/* 다른 탭에서 변경한 기록 반영 */
-window.addEventListener('storage',e => {
-  if (e.key === STORE && e.newValue) {
-    try {
-      const incoming = cleanState(JSON.parse(e.newValue));
-
-      if (focusTimer?.running) {
-        const f = focusTimer;
-        const r = incoming.days[f.day] ||
-          (incoming.days[f.day] = dayRecord(f.day));
-
-        r.seconds[f.id] = Math.max(
-          r.seconds[f.id] || 0,
-          (dayRecord(f.day).seconds[f.id] || 0)+elapsedTimer()
-        );
-      }
-
-      state = incoming;
-      focusTimer = null;
-
-      closeSheet();
-      render();
-
-      toast(t(
-        '다른 탭에서 바뀐 기록을 불러왔습니다.',
-        'Loaded updated records from another tab.'
-      ));
-    } catch {
-      toast(t(
-        '다른 탭의 기록을 읽을 수 없습니다. 백업을 확인해 주세요.',
-        'Could not read changes from another tab. Check your backup.'
-      ));
-    }
-  }
-});
-
-render();
-if (!read(STORE)) save();
 </script>
 </body>
 </html>
