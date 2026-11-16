@@ -1,1209 +1,2807 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  
-  <title>1095 Jazz Guitar</title>
-  
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="1095 Jazz Guitar - 3년 완주 재즈기타 루틴">
-  <meta property="og:description" content="매일 3시간, 12키와 스케일·보이스리딩·코드멜로디 자동 배정 데일리 연습 엔진">
-  <meta property="og:url" content="https://jazzography.github.io/jazz-guitar/">
-  <meta name="twitter:card" content="summary">
-  
-  <meta name="apple-mobile-web-app-title" content="1095 Jazz Guitar">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0b0c10">
-  
-  <style>
-    :root {
-      --bg-base: #0b0c10;
-      --card-bg: #14161d;
-      --card-border: #232733;
-      --amber-main: #f59e0b;
-      --amber-glow: rgba(245, 158, 11, 0.28);
-      --amber-border: #ea580c;
-      --txt-primary: #f8fafc;
-      --txt-secondary: #94a3b8;
-      --txt-muted: #64748b;
-      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<meta name="description" content="1095일 재즈기타 연습. 12키, 스케일, 보이스리딩과 코드멜로디를 나의 속도로.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="1095 Guitar">
+<title>1095 Jazz Guitar — Daily Practice</title>
 
-    * { 
-      box-sizing: border-box; margin: 0; padding: 0; 
-      font-family: var(--font-stack);
-      -webkit-tap-highlight-color: transparent; 
-      touch-action: manipulation;
-    }
-
-    body {
-      background-color: #050507;
-      color: var(--txt-primary);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      font-size: 14.5px;
-      line-height: 1.45;
-    }
-
-    .app-viewport {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      background: var(--bg-base);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 50px rgba(0,0,0,0.85);
-      border-left: 1px solid #181b24;
-      border-right: 1px solid #181b24;
-      padding-bottom: 96px;
-    }
-
-    /* iOS 네이티브 헤더 */
-    .app-header {
-      padding: 16px 20px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(11, 12, 16, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    }
-    .header-logo {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: -0.4px;
-      color: #fff;
-    }
-    .lang-pill-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s;
-    }
-    .lang-pill-btn:active { transform: scale(0.95); }
-
-    .app-content {
-      padding: 12px 18px 20px;
-      flex: 1;
-    }
-
-    /* 상단 D-Day 가로 휠 셀렉터 */
-    .day-selector-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 6px 0 16px;
-      font-size: 13.5px;
-      font-weight: 800;
-      user-select: none;
-    }
-    .sub-day-btn {
-      color: var(--txt-muted);
-      cursor: pointer;
-      padding: 4px 6px;
-      transition: color 0.15s;
-    }
-    .sub-day-btn:active { color: #fff; }
-    .current-day-badge {
-      background: #171618;
-      border: 1.5px solid var(--amber-main);
-      color: #fff;
-      padding: 5px 18px;
-      border-radius: 9px;
-      font-size: 16.5px;
-      font-weight: 900;
-      letter-spacing: -0.2px;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
-      cursor: pointer;
-    }
-    .day-arrow {
-      color: var(--txt-muted);
-      cursor: pointer;
-      font-size: 11px;
-      padding: 6px 8px;
-    }
-
-    /* TODAY'S MISSION 앰버 네온 카드 */
-    .mission-card {
-      background: linear-gradient(180deg, #181412 0%, #121010 100%);
-      border: 2px solid var(--amber-border);
-      border-radius: 18px;
-      padding: 18px 18px 14px;
-      margin-bottom: 20px;
-      box-shadow: 0 0 28px var(--amber-glow), inset 0 0 16px rgba(245, 158, 11, 0.08);
-    }
-    .mission-badge-head {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #fbbf24;
-      margin-bottom: 14px;
-      letter-spacing: -0.2px;
-    }
-    .mission-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .mission-item-left {
-      border-right: 1px solid rgba(245, 158, 11, 0.2);
-      padding-right: 10px;
-    }
-    .mission-key-title {
-      font-size: 26px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-    }
-    .mission-rhythm-sub {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fde047;
-      margin-top: 5px;
-    }
-    .mission-pos-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #f1f5f9;
-      line-height: 1.3;
-    }
-    .mission-bpm-sub {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--txt-secondary);
-      margin-top: 5px;
-    }
-
-    .mission-progress-wrap {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 10px;
-    }
-    .mission-progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--txt-secondary);
-      margin-bottom: 6px;
-    }
-    .mission-bar-bg {
-      width: 100%;
-      height: 6px;
-      background: #252326;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .mission-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #d97706, #fbbf24);
-      border-radius: 3px;
-      transition: width 0.3s ease;
-    }
-
-    /* 루틴 스텝 아코디언 */
-    .sec-label {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--txt-muted);
-      letter-spacing: 0.8px;
-      margin-bottom: 8px;
-    }
-    .routine-accordion {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .step-card {
-      background: #14161c;
-      border: 1px solid #232733;
-      border-radius: 12px;
-      overflow: hidden;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .step-card.active {
-      border-color: rgba(245, 158, 11, 0.5);
-      background: #161820;
-    }
-    .step-head {
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-    }
-    .step-head:active { opacity: 0.8; }
-    .step-head-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #f1f5f9;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .step-head-num {
-      color: #fbbf24;
-      font-weight: 900;
-    }
-    .step-head-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--txt-muted);
-      flex-shrink: 0;
-    }
-    .step-body {
-      display: none;
-      padding: 4px 16px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      background: #0f1116;
-    }
-    .step-card.active .step-body { display: block; }
-    
-    .task-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px dashed #202430;
-      font-size: 13.5px;
-      color: #e2e8f0;
-      line-height: 1.45;
-    }
-    .task-row:last-child { border-bottom: none; }
-    .task-row input {
-      width: 17px; height: 17px;
-      margin-top: 2px;
-      accent-color: var(--amber-main);
-      cursor: pointer;
-    }
-    .video-sub-link {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 12px;
-      color: #60a5fa;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    /* 개인 연습 메모 박스 (복원) */
-    .memo-card {
-      background: #12141a;
-      border: 1px solid #202430;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-    .memo-head {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #c084fc;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .memo-textarea {
-      width: 100%;
-      background: #090a0d;
-      border: 1px solid #232733;
-      color: #fff;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-      line-height: 1.45;
-      resize: vertical;
-    }
-
-    /* 완주 버튼 */
-    .complete-action-btn {
-      width: 100%;
-      background: linear-gradient(180deg, #2a221b 0%, #1e1713 100%);
-      border: 1px solid #6b411d;
-      color: #fde047;
-      font-weight: 900;
-      font-size: 15.5px;
-      padding: 15px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-      transition: all 0.15s;
-    }
-    .complete-action-btn:active { transform: scale(0.97); }
-    .complete-action-btn.is-completed {
-      background: linear-gradient(180deg, #144026 0%, #0d2c1a 100%);
-      border-color: #22c55e;
-      color: #86efac;
-    }
-
-    /* 프리미엄 듀얼 커피 후원 배너 (복원) */
-    .sponsor-banner-card {
-      background: linear-gradient(145deg, #16171d 0%, #101115 100%);
-      border: 1px solid #332d25;
-      border-radius: 14px;
-      padding: 16px 14px;
-      text-align: center;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .sponsor-banner-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, #f59e0b, #ef4444, #f59e0b);
-    }
-    .sponsor-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde047; font-size: 11.5px; font-weight: 800;
-      padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;
-    }
-    .sponsor-title {
-      font-size: 14.5px; font-weight: 900; color: #f8fafc; margin-bottom: 5px;
-    }
-    .sponsor-desc {
-      font-size: 12px; color: #94a3b8; line-height: 1.5; margin-bottom: 12px; word-break: keep-all;
-    }
-    .sponsor-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    }
-    .sponsor-btn {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 8px; border-radius: 8px; text-decoration: none;
-      font-size: 12.5px; font-weight: 800; transition: transform 0.15s;
-    }
-    .sponsor-btn:active { transform: scale(0.97); }
-    .sponsor-btn-kakao { background: #fee500; color: #191919; }
-    .sponsor-btn-kofi { background: #ff5e5b; color: #ffffff; }
-
-    /* 하단 고정 탭바 */
-    .bottom-tab-bar {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      height: 72px;
-      background: rgba(15, 17, 23, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 100;
-      padding-bottom: env(safe-area-inset-bottom, 6px);
-    }
-    .tab-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #71717a;
-      text-decoration: none;
-      font-size: 10.5px;
-      font-weight: 700;
-      gap: 3px;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s;
-    }
-    .tab-item:active { transform: scale(0.92); }
-    .tab-item.active { color: #fbbf24; }
-    .tab-icon { font-size: 18px; }
-
-    /* 바텀 시트 오버레이 */
-    .sheet-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 200;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .sheet-overlay.open { display: flex; }
-    .bottom-sheet-card {
-      width: 100%;
-      max-width: 440px;
-      background: #181920;
-      border-top: 1px solid #323544;
-      border-radius: 20px 20px 0 0;
-      padding: 12px 18px 30px;
-      box-shadow: 0 -10px 40px rgba(0,0,0,0.6);
-      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      max-height: 82vh;
-      display: flex;
-      flex-direction: column;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    .drag-handle {
-      width: 40px;
-      height: 4px;
-      background: #3f4254;
-      border-radius: 2px;
-      margin: 0 auto 12px;
-    }
-    .sheet-title {
-      font-size: 15.5px;
-      font-weight: 900;
-      color: #f8fafc;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .sheet-scroll-box {
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-      padding-right: 2px;
-    }
-    .sheet-section-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: #c084fc;
-      margin: 10px 0 4px;
-      text-transform: uppercase;
-    }
-    .sheet-row-btn {
-      width: 100%;
-      background: #111217;
-      border: 1px solid #222530;
-      color: #f1f5f9;
-      padding: 11px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .sheet-row-btn:active { background: #1d202b; }
-    .sheet-row-btn.is-current { border-color: var(--amber-main); color: #fde047; }
-    
-    .sheet-direct-row {
-      display: flex;
-      gap: 8px;
-      border-top: 1px solid #262936;
-      padding-top: 10px;
-      align-items: center;
-    }
-    .sheet-input {
-      flex: 1;
-      background: #0f1015;
-      border: 1px solid #333748;
-      color: #fff;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 800;
-      text-align: center;
-    }
-    .sheet-jump-btn {
-      background: var(--amber-main);
-      color: #000;
-      border: none;
-      font-weight: 900;
-      padding: 0 16px;
-      height: 38px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* 팝업 모달 (명언 / 마스터) */
-    .center-modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 300;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .center-modal-overlay.open { display: flex; }
-    .center-modal-box {
-      background: #181a24;
-      border: 1.5px solid var(--amber-main);
-      border-radius: 16px;
-      padding: 24px 20px;
-      max-width: 360px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .grass-matrix {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
-      margin: 12px 0;
-    }
-    .grass-cell {
-      aspect-ratio: 1;
-      border-radius: 3px;
-      background: #212530;
-    }
-    .grass-cell.done { background: #22c55e; }
-    .grass-cell.current { border: 1.5px solid #fbbf24; }
-  </style>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0B1220;
+  --surface: #142034;
+  --card: #1A2B41;
+  --line: #2B3B52;
+  --mint: #63E6BE;
+  --text: #F1F6FC;
+  --muted: #93A4BA;
+  --gold: #F8C66A;
+  --danger: #FF9AAA;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #070C15;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+button, input, select, textarea { font: inherit; }
+button, a, input, select, summary { touch-action: manipulation; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-weight: 650;
+}
+button:hover { border-color: #59728d; }
+button:active { transform: translateY(1px); }
+button:disabled { cursor: default; opacity: .4; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+a { color: var(--mint); text-underline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 21px; letter-spacing: -.7px; }
+h2 { font-size: 21px; letter-spacing: -.6px; }
+h3 { font-size: 16px; }
+small, .muted { color: var(--muted); }
+.app {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: auto;
+  background: var(--bg);
+  border-inline: 1px solid #263449;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(16px, env(safe-area-inset-top)) 20px 14px;
+  border-bottom: 1px solid #1a293b;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--mint);
+  color: #09251E;
+  font-size: 25px;
+  font-weight: 900;
+}
+.brand { flex: 1; line-height: 1.3; }
+.brand strong { display: block; font-size: 13px; letter-spacing: 1px; }
+.brand small { font-size: 10px; letter-spacing: .5px; }
+.icon-btn { padding: 7px 11px; min-width: 44px; font-size: 12px; }
+main { padding: 22px 20px 12px; }
+.eyebrow {
+  font-size: 10px;
+  color: var(--mint);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.intro small { display: none; }
+.day-switch { display: flex; align-items: center; gap: 5px; }
+.day-switch button { padding: 6px 10px; }
+.day-switch .day {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.hero {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at top, #1C3044, #132034 80%);
+  position: relative;
+  margin-bottom: 16px;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pill {
+  font-size: 10px;
+  border: 1px solid #63e6be35;
+  background: #63e6be0c;
+  color: var(--mint);
+  padding: 4px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.hero h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 800;
+}
+.scale-name { color: #d0deed; font-size: 14px; margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  padding: 4px 9px;
+  background: #0b122080;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #b7c9da;
+}
+.hero-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 16px 0 7px;
+}
+.hero .progress-meta { margin-top: 12px; }
+.progress-meta strong { color: var(--mint); font-weight: 600; }
+.bar {
+  height: 5px;
+  background: #223148;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+  transition: width .2s;
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border-radius: 16px;
+  margin: 9px 0 7px;
+}
+.modes button {
+  border: 0;
+  background: transparent;
+  min-height: 40px;
+  border-radius: 12px;
+  padding: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.modes button[aria-pressed="true"] {
+  background: var(--mint);
+  color: #09251e;
+}
+.mode-note { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 22px 0 10px;
+}
+.section-head h2 { font-size: 14px; }
+.section-head span { font-size: 11px; color: var(--muted); }
+.routine {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #121E30;
+  margin-bottom: 9px;
+  overflow: hidden;
+}
+.routine summary {
+  list-style: none;
+  padding: 13px 16px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 66px;
+}
+.routine summary::-webkit-details-marker { display: none; }
+.step-num {
+  font-size: 12px;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #63e6be30;
+  border-radius: 11px;
+  width: 32px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #63e6be08;
+  flex-shrink: 0;
+}
+.step-title { flex: 1; }
+.step-title strong { font-size: 13px; display: block; }
+.step-title small { font-size: 11px; }
+.step-meta { font-size: 11px; color: var(--muted); text-align: right; }
+.routine summary:after { content: '＋'; color: var(--muted); font-size: 17px; }
+.routine[open] summary:after { content: '−'; }
+.routine[open] { border-color: #63e6be55; }
+.task-list { border-top: 1px solid #25354a; padding: 0 16px; }
+.task { padding: 14px 0; border-bottom: 1px solid #243248; }
+.task:last-child { border-bottom: 0; }
+.task label {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.task input {
+  accent-color: var(--mint);
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+}
+.task input:checked + span { color: #91b7ad; }
+.task-hint { color: var(--muted); font-size: 11px; margin: 5px 0 0 29px; }
+.task-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 9px 0 0 29px;
+  gap: 8px;
+}
+.task-foot span { font-size: 11px; color: var(--muted); }
+.task-foot button {
+  min-height: 32px;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  color: var(--mint);
+  background: #63e6be09;
+}
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 18px;
+}
+.note-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+.note-top small { font-size: 10px; }
+textarea {
+  resize: vertical;
+  width: 100%;
+  min-height: 85px;
+  border: 1px solid #30445d;
+  border-radius: 12px;
+  background: #0b1525;
+  color: var(--text);
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+input, select {
+  border: 1px solid #30445d;
+  border-radius: 12px;
+  background: #0b1525;
+  color: var(--text);
+  padding: 10px;
+  min-height: 44px;
+  max-width: 100%;
+}
+input[type="number"] { width: 100%; }
+.primary {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #09251e;
+  width: 100%;
+  min-height: 54px;
+  border-radius: 16px;
+}
+.finish { margin-top: 16px; }
+.finish-help {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 8px 0 20px;
+}
+.quick-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 11px;
+  margin-top: 14px;
+}
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  gap: 6px;
+  z-index: 10;
+  background: #0e1828ed;
+  backdrop-filter: blur(20px);
+  border-top: 1px solid #263449;
+}
+.nav button {
+  border: 0;
+  background: transparent;
+  border-radius: 14px;
+  padding: 7px 2px;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 10px;
+}
+.nav b { font-size: 20px; line-height: 24px; font-weight: 500; }
+.nav button[aria-current="page"] { background: #63e6be0e; color: var(--mint); }
+dialog {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90dvh;
+  border: 1px solid #30445d;
+  border-radius: 28px 28px 0 0;
+  background: #142034;
+  color: var(--text);
+  padding: 12px 22px max(24px, env(safe-area-inset-bottom));
+  box-shadow: 0 -20px 80px #0004;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #030915b8; backdrop-filter: blur(8px); }
+.handle {
+  width: 36px;
+  height: 4px;
+  background: #526278;
+  margin: 0 auto 18px;
+  border-radius: 5px;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.dialog-head button { min-width: 44px; }
+.dialog-head h2 { margin-top: 3px; }
+.block {
+  background: #0e192a;
+  border: 1px solid #2b3b52;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.block p { font-size: 12px; color: var(--muted); margin-top: 7px; }
+.block h3 { font-size: 14px; }
+.row { display: flex; gap: 9px; align-items: center; }
+.row > * { flex: 1; min-width: 0; }
+.stack { display: grid; gap: 10px; }
+.list-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.list-btn small { font-size: 10px; display: block; margin-top: 4px; }
+.list-btn.current { border-color: var(--mint); }
+.search { width: 100%; margin: 12px 0; }
+.tune-list {
+  max-height: 40dvh;
+  overflow: auto;
+  display: grid;
+  gap: 7px;
+}
+.tune-list button { min-height: 58px; }
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.metric {
+  background: #0e192a;
+  border: 1px solid #2b3b52;
+  border-radius: 16px;
+  padding: 15px;
+}
+.metric strong {
+  display: block;
+  font-size: 26px;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.metric small { font-size: 11px; }
+.heat {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin: 16px 0;
+}
+.heat button {
+  padding: 0;
+  min-height: 32px;
+  font-size: 10px;
+  border-radius: 6px;
+  background: #23334b;
+}
+.heat button.done { background: #63e6be; color: #09251e; }
+.heat button.partial { background: #285b53; color: #c3ffe9; }
+.heat button.current { outline: 2px solid var(--gold); outline-offset: 1px; }
+.tempo {
+  font-size: 64px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.beat-dots { display: flex; justify-content: center; gap: 12px; margin: 20px; }
+.beat-dots i {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #526278;
+  border-radius: 50%;
+  background: #223148;
+}
+.beat-dots i.on {
+  background: var(--mint);
+  border-color: var(--mint);
+  box-shadow: 0 0 12px #63e6be50;
+}
+.range { width: 100%; accent-color: var(--mint); padding: 0; }
+.field-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.tempo-option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 44px;
+}
+.tempo-option input {
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: var(--mint);
+}
+.timer-box {
+  position: sticky;
+  top: 0;
+  background: #102a29;
+  border: 1px solid #63e6be55;
+  border-radius: 18px;
+  padding: 15px;
+  margin-bottom: 15px;
+  z-index: 9;
+}
+.timer-box .row { margin-top: 10px; }
+.timer-box strong {
+  font-size: 30px;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.timer-box small { display: block; font-size: 11px; }
+.timer-box button { min-height: 37px; font-size: 11px; padding: 6px; }
+.timer-box[hidden] { display: none; }
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 100px;
+  width: calc(100% - 36px);
+  max-width: 428px;
+  border: 1px solid #63e6be60;
+  background: #17352f;
+  color: #d2fff0;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 12px;
+  z-index: 50;
+  box-shadow: 0 6px 30px #0006;
+}
+.toast:empty { display: none; }
+.warning {
+  font-size: 12px;
+  color: var(--gold);
+  padding: 12px;
+  background: #f8c66a0d;
+  border: 1px solid #f8c66a40;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.fret-scroll { overflow: auto; margin-top: 12px; }
+.fretboard {
+  border-collapse: collapse;
+  min-width: 650px;
+  width: 100%;
+  font-size: 10px;
+  text-align: center;
+}
+.fretboard th {
+  font-weight: 400;
+  color: var(--muted);
+  height: 27px;
+  min-width: 44px;
+}
+.fretboard td { border: 1px solid #344155; height: 34px; padding: 2px; }
+.fretboard td span {
+  display: inline-grid;
+  place-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #2b554e;
+  color: #c4fbee;
+  font-size: 9px;
+}
+.fretboard td.root span {
+  background: var(--mint);
+  color: #09251e;
+  font-weight: 800;
+}
+.divider { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.empty { color: var(--muted); font-size: 12px; padding: 20px 0; }
+.support {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 13px;
+}
+.support a {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  background: #1a2b41;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 12px;
+}
+.hidden, [hidden] { display: none !important; }
+@media (max-width: 360px) {
+  main { padding: 18px 14px; }
+  header { padding-inline: 14px; }
+  .hero { padding: 18px; }
+  .intro { gap: 4px; }
+  .intro h1 { font-size: 18px; }
+  .day-switch { gap: 2px; }
+  .day-switch button { padding: 6px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
+
 <body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true">♮</div>
+    <div class="brand">
+      <strong>1095 JAZZ GUITAR</strong>
+      <small>JUN KIM · DAILY PRACTICE</small>
+    </div>
+    <button id="lang" class="icon-btn" aria-label="언어 변경">EN</button>
+  </header>
 
-  <div class="app-viewport">
-    
-    <!-- 네이티브 앱 상단 헤더 -->
-    <header class="app-header">
-      <div class="header-logo">1095 Jazz Guitar</div>
-      <button onclick="toggleLang()" class="lang-pill-btn" id="langBtnTxt">
-        <span>🌐</span> <span id="curLangCode">EN</span>
-      </button>
-    </header>
+  <main id="main"></main>
 
-    <main class="app-content">
-      
-      <!-- 상단 D-Day 가로 휠 셀렉터 -->
-      <div class="day-selector-bar">
-        <span class="sub-day-btn" onclick="moveDay(-2)" id="prev2DayTxt">[ D-1 ]</span>
-        <span class="sub-day-btn" onclick="moveDay(-1)" id="prev1DayTxt">[ D-2 ]</span>
-        <span class="day-arrow" onclick="moveDay(-1)">▶</span>
-        <div class="current-day-badge" id="curDayBadge" onclick="openJumpSheet()">D-3</div>
-        <span class="day-arrow" onclick="moveDay(1)">◀</span>
-        <span class="sub-day-btn" onclick="moveDay(1)" id="next1DayTxt">[ D-4 ]</span>
+  <nav class="nav" aria-label="주 메뉴">
+    <button data-nav="home" aria-current="page">
+      <b aria-hidden="true">⌂</b>
+      <span data-ko="오늘 연습" data-en="Practice"></span>
+    </button>
+    <button data-nav="course">
+      <b aria-hidden="true">▤</b>
+      <span data-ko="커리큘럼" data-en="Courses"></span>
+    </button>
+    <button data-nav="tools">
+      <b aria-hidden="true">♩</b>
+      <span data-ko="연습 도구" data-en="Tools"></span>
+    </button>
+    <button data-nav="more">
+      <b aria-hidden="true">···</b>
+      <span data-ko="더보기" data-en="More"></span>
+    </button>
+  </nav>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="handle"></div>
+  <div class="dialog-head">
+    <div>
+      <div class="eyebrow" id="sheet-tag"></div>
+      <h2 id="sheet-title"></h2>
+    </div>
+    <button id="close-sheet" aria-label="닫기">✕</button>
+  </div>
+  <div id="sheet-body"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+const TUNES = [
+  "Autumn Leaves",
+  "Blue Bossa",
+  "Fly Me to the Moon",
+  "All of Me",
+  "Black Orpheus",
+  "Take the A Train",
+  "Now's the Time",
+  "There Will Never Be Another You",
+  "Satin Doll",
+  "Doxy",
+  "Someday My Prince Will Come",
+  "Blue Monk",
+  "All the Things You Are",
+  "Beautiful Love",
+  "Alone Together",
+  "Days of Wine and Roses",
+  "Night and Day",
+  "Stella by Starlight",
+  "Oleo",
+  "Body and Soul",
+  "Have You Met Miss Jones",
+  "Softly, as in a Morning Sunrise",
+  "My Romance",
+  "Wave",
+  "Just Friends",
+  "Cherokee",
+  "I'll Remember April",
+  "In a Mellow Tone",
+  "Four",
+  "Yardbird Suite",
+  "Corcovado",
+  "The Girl from Ipanema",
+  "Out of Nowhere",
+  "Billie's Bounce",
+  "What Is This Thing Called Love",
+  "Solar",
+  "Recorda Me",
+  "How Deep Is the Ocean",
+  "Giant Steps",
+  "Donna Lee",
+  "Round Midnight",
+  "Confirmation",
+  "Joy Spring",
+  "Inner Urge",
+  "Stablemates",
+  "Con Alma",
+  "Footprints",
+  "Like Someone in Love",
+  "Blues for Alice",
+  "Up Jumped Spring",
+  "Nardis",
+  "Very Early",
+  "Moment's Notice",
+  "Lazy Bird",
+  "Along Came Betty",
+  "Dolphin Dance",
+  "Maiden Voyage",
+  "Invitation",
+  "Central Park West",
+  "26-2",
+  "Impressions",
+  "Airegin",
+  "Spain",
+  "Anthropology"
+];
+
+const TOTAL = 1095;
+const STORE = 'jazz_v2_state';
+const PLAYLIST = 'https://youtube.com/playlist?list=PLUhKlj-gxAgo9UYVF1jAqp22rVRnKvqE_';
+const KEYS = ['C','F','Bb','Eb','Ab','Db','Gb','B','E','A','D','G'];
+
+const PHASES = [
+  {day:1,ko:'메이저 펜타토닉',en:'Major pentatonic',intervals:[0,2,4,7,9],degrees:[0,1,2,4,5],quality:'major'},
+  {day:15,ko:'마이너 펜타토닉',en:'Minor pentatonic',intervals:[0,3,5,7,10],degrees:[0,2,3,4,6],quality:'minor'},
+  {day:29,ko:'메이저 스케일',en:'Major scale',intervals:[0,2,4,5,7,9,11],quality:'major'},
+  {day:61,ko:'메이저 블루스',en:'Major blues',intervals:[0,2,3,4,7,9],quality:'major'},
+  {day:75,ko:'마이너 블루스',en:'Minor blues',intervals:[0,3,5,6,7,10],quality:'minor'},
+  {day:91,ko:'메이저 모드 · 도리안',en:'Major modes · Dorian',intervals:[0,2,3,5,7,9,10],quality:'minor'},
+  {day:181,ko:'메이저 모드 · 믹솔리디안',en:'Major modes · Mixolydian',intervals:[0,2,4,5,7,9,10],quality:'dominant'},
+  {day:271,ko:'메이저 모드 · 리디안',en:'Major modes · Lydian',intervals:[0,2,4,6,7,9,11],quality:'major'},
+  {day:366,ko:'멜로딕 마이너',en:'Melodic minor',intervals:[0,2,3,5,7,9,11],quality:'minor'},
+  {day:380,ko:'하모닉 마이너',en:'Harmonic minor',intervals:[0,2,3,5,7,8,11],quality:'minor'},
+  {day:394,ko:'홀톤',en:'Whole tone',intervals:[0,2,4,6,8,10],quality:'dominant'},
+  {day:408,ko:'디미니시드 H/W',en:'Half-whole diminished',intervals:[0,1,3,4,6,7,9,10],quality:'dominant'},
+  {day:422,ko:'얼터드',en:'Altered',intervals:[0,1,3,4,6,8,10],degrees:[0,1,1,2,3,4,6],quality:'dominant'},
+  {day:548,ko:'리디안 도미넌트',en:'Lydian dominant',intervals:[0,2,4,6,7,9,10],quality:'dominant'},
+  {day:731,ko:'하모닉 메이저',en:'Harmonic major',intervals:[0,2,4,5,7,8,11],quality:'major'},
+  {day:821,ko:'메이저 비밥',en:'Major bebop',intervals:[0,2,4,5,7,8,9,11],quality:'major'},
+  {day:913,ko:'도미넌트 비밥',en:'Dominant bebop',intervals:[0,2,4,5,7,9,10,11],quality:'dominant'},
+  {day:1005,ko:'실전 모드 전환',en:'Modal integration',intervals:[0,2,4,5,7,9,11],quality:'major'}
+];
+
+const $ = id => document.getElementById(id);
+const t = (ko,en) => state.lang === 'ko' ? ko : en;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
+const validDay = d => Number.isInteger(d) && d >= 1 && d <= TOTAL;
+const isObject = o => o !== null && typeof o === 'object' && !Array.isArray(o);
+
+let storageError = false;
+let toastTimeout;
+let activeSheet = '';
+let previousFocus = null;
+
+function read(k, fallback = null) {
+  try {
+    return localStorage.getItem(k) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function parse(s, fallback) {
+  try {
+    return JSON.parse(s);
+  } catch {
+    return fallback;
+  }
+}
+
+function cleanState(raw) {
+  if (!isObject(raw) || raw.version !== 2 || !isObject(raw.days)) {
+    throw Error('invalid');
+  }
+
+  const out = {
+    version: 2,
+    lang: raw.lang === 'en' ? 'en' : 'ko',
+    day: validDay(raw.day) ? raw.day : 1,
+    mode: [30,60,90,180].includes(raw.mode) ? raw.mode : 180,
+    bpm: Number.isFinite(raw.bpm)
+      ? Math.max(30, Math.min(240, Math.round(raw.bpm)))
+      : 85,
+    holdTen: raw.holdTen !== false,
+    days: {}
+  };
+
+  for (const [k,v] of Object.entries(raw.days)) {
+    if (!validDay(Number(k)) || !isObject(v)) continue;
+
+    const checked = {};
+    if (isObject(v.checked)) {
+      for (const [id,b] of Object.entries(v.checked)) {
+        if (/^(s[0-3]t[0-2]|r[0-2])$/.test(id) && b === true) {
+          checked[id] = true;
+        }
+      }
+    }
+
+    const secs = {};
+    if (isObject(v.seconds)) {
+      for (const [id,n] of Object.entries(v.seconds)) {
+        if (
+          /^(s[0-3]t[0-2]|r[0-2])$/.test(id) &&
+          Number.isFinite(n) &&
+          n >= 0 &&
+          n <= 86400
+        ) {
+          secs[id] = n;
+        }
+      }
+    }
+
+    out.days[k] = {
+      checked,
+      seconds: secs,
+      memo: typeof v.memo === 'string' ? v.memo.slice(0,20000) : '',
+      mode: [30,60,90,180].includes(v.mode) ? v.mode : out.mode,
+      completed: v.completed === true,
+      legacy: v.legacy === true,
+      completedAt:
+        typeof v.completedAt === 'string' &&
+        /^\d{4}-\d{2}-\d{2}T/.test(v.completedAt) &&
+        Number.isFinite(Date.parse(v.completedAt))
+          ? v.completedAt
+          : null
+    };
+  }
+
+  return out;
+}
+
+function migrate() {
+  const initial = {
+    version: 2,
+    lang: read('jazz_lang','ko') === 'en' ? 'en' : 'ko',
+    day: Number(read('jazz_day',1)),
+    mode: 180,
+    bpm: 85,
+    holdTen: true,
+    days: {}
+  };
+
+  if (!validDay(initial.day)) initial.day = 1;
+
+  const map = parse(read('jazz_completed_map','{}'), {});
+
+  for (let d = 1; d <= TOTAL; d++) {
+    const memo = read('jazz_memo_' + d, '');
+    const done = isObject(map) && map[d] === true;
+
+    if (done || memo) {
+      initial.days[d] = {
+        checked: {},
+        seconds: {},
+        memo,
+        mode: 180,
+        completed: done,
+        legacy: done,
+        completedAt: null
+      };
+    }
+  }
+
+  return initial;
+}
+
+let state;
+
+try {
+  const raw = read(STORE);
+  state = raw ? cleanState(JSON.parse(raw)) : migrate();
+} catch {
+  state = migrate();
+  storageError = true;
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(state));
+    return true;
+  } catch {
+    storageError = true;
+    toast(t(
+      '기기에 저장하지 못했습니다. 더보기에서 백업을 내려받아 주세요.',
+      'Storage unavailable. Download a backup from More.'
+    ));
+    return false;
+  }
+}
+
+function dayRecord(d = state.day) {
+  return state.days[d] || (state.days[d] = {
+    checked: {},
+    seconds: {},
+    memo: '',
+    mode: state.mode,
+    completed: false,
+    legacy: false,
+    completedAt: null
+  });
+}
+
+function phaseFor(d) {
+  return PHASES.filter(p => p.day <= d).at(-1);
+}
+
+function tuneIndex(d) {
+  return Math.min(
+    TUNES.length - 1,
+    d <= 360 ? Math.floor((d-1)/30) : 12 + Math.floor((d-361)/14)
+  );
+}
+
+function tuneStart(i) {
+  return i < 12 ? i*30+1 : 361+(i-12)*14;
+}
+
+function tuneEnd(i) {
+  return i === TUNES.length-1 ? TOTAL : tuneStart(i+1)-1;
+}
+
+function keyFor(d) {
+  return KEYS[(d-Math.floor(d/7)-1)%12];
+}
+
+function rhythmFor(d) {
+  return d <= 14 ? ['4분음표 ♩','Quarter notes ♩']
+    : d <= 28 ? ['8분음표 ♪','Eighth notes ♪']
+    : d <= 60 ? ['8분음표 · 스윙','Swing eighths']
+    : d <= 90 ? ['셋잇단음표','Eighth-note triplets']
+    : d <= 365 ? ['8분음표 ↔ 셋잇단음표','Eighths ↔ triplets']
+    : d <= 730 ? ['8분음표 ↔ 16분음표','Eighths ↔ sixteenths']
+    : ['싱코페이션 · 리듬 변형','Syncopation · rhythmic variation'];
+}
+
+const NAT = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+
+function notePitch(n) {
+  return (
+    NAT[n[0]] +
+    [...n.slice(1)].reduce(
+      (a,c) => a + (c === '#' ? 1 : c === 'b' ? -1 : 0),
+      0
+    ) +
+    24
+  ) % 12;
+}
+
+function spell(root, semitones, degree) {
+  const letters = 'CDEFGAB';
+  const letter = letters[(letters.indexOf(root[0])+degree)%7];
+  let diff = (notePitch(root)+semitones-NAT[letter]+120)%12;
+  if (diff > 6) diff -= 12;
+  return letter + (diff > 0 ? '#'.repeat(diff) : 'b'.repeat(-diff));
+}
+
+function scaleNotes(root,p) {
+  return p.intervals.map((v,i) =>
+    p.degrees
+      ? spell(root,v,p.degrees[i])
+      : p.intervals.length === 7
+        ? spell(root,v,i)
+        : (
+          root.includes('b')
+            ? ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B']
+            : ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']
+        )[(notePitch(root)+v)%12]
+  );
+}
+
+function progression(root, minor = false) {
+  return minor
+    ? [spell(root,2,1)+'m7♭5', spell(root,7,4)+'7', root+'m6']
+    : [spell(root,2,1)+'m7', spell(root,7,4)+'7', root+'maj7'];
+}
+
+function allocateMinutes(total, weights) {
+  let vals = weights.map(
+    w => Math.floor(total*w/weights.reduce((a,b) => a+b,0))
+  );
+  let remaining = total - vals.reduce((a,b) => a+b,0);
+
+  for (
+    let i = 0;
+    remaining > 0;
+    i = (i+1)%vals.length, remaining--
+  ) {
+    vals[i]++;
+  }
+
+  return vals;
+}
+
+function curriculum(d, mode = 180) {
+  const rest = d%7 === 0;
+  const year = Math.ceil(d/365);
+  const p = phaseFor(d);
+  const root = rest ? keyFor(d-1) : keyFor(d);
+  const rhythm = rhythmFor(d);
+  const pos = (d-1)%(year === 1 ? 5 : 7)+1;
+  const scale = scaleNotes(root,p);
+  const tune = TUNES[tuneIndex(d)];
+  const minor = p.quality === 'minor';
+  const prog = progression(root,minor).join(' → ');
+
+  const spec = {
+    d,rest,year,p,root,rhythm,pos,scale,tune,prog,groups:[]
+  };
+
+  const task = (id,ko,en,hko,hen,weight) => ({
+    id,ko,en,hko,hen,weight
+  });
+
+  if (rest) {
+    spec.groups = [{
+      ko: '복습 & 자유 연주',
+      en: 'Review & free play',
+      tasks: [
+        task(
+          'r0',
+          '지난 6일의 어려웠던 포지션 다시 연결하기',
+          'Revisit the difficult positions from this week',
+          '메모를 확인하고 같은 구간을 느린 템포에서 세 번 반복하세요.',
+          'Read your notes and repeat a difficult passage three times at a slower tempo.',
+          1
+        ),
+        task(
+          'r1',
+          '이번 주 곡으로 자유 즉흥연주',
+          'Improvise on this week’s tune',
+          '익숙한 키 하나를 골라 멜로디를 먼저 노래한 뒤 연주하세요.',
+          'Choose a familiar key. Sing a melody, then play it.',
+          2
+        ),
+        task(
+          'r2',
+          '연주 녹음 듣기 & 다음 주 목표 쓰기',
+          'Listen to your recording & set a goal',
+          '좋았던 점 하나, 다시 연습할 점 하나를 아래 메모에 남기세요. 녹음은 별도 앱을 사용하세요.',
+          'Use a separate recorder. Note one success and one thing to revisit below.',
+          1
+        )
+      ]
+    }];
+  } else {
+    const pairs = [
+      ['1–2–3–5','1–2–3–5'],
+      ['1–3–2–1','1–3–2–1'],
+      ['3–5–6–5','3–5–6–5'],
+      ['5–3–2–1','5–3–2–1']
+    ];
+
+    const cell = pairs[(d-1)%4][0];
+
+    spec.groups = [
+      {
+        ko: '기본기 & 스케일',
+        en: 'Core & scale',
+        tasks: [
+          task(
+            's0t0',
+            '가볍게 몸 풀고, 크로매틱 핑거링',
+            'Warm up & chromatic fingering',
+            '손에 힘을 빼고 1–2–3–4를 천천히. 과도하게 손가락을 벌리지 마세요.',
+            'Relax your hands. Play 1–2–3–4 slowly without forcing a stretch.',
+            1
+          ),
+          task(
+            's0t1',
+            root+' '+p.ko+' · 포지션 '+pos,
+            root+' '+p.en+' · position '+pos,
+            '구성음: '+scale.join(' · ')+'. 루트 위치를 먼저 찾고 오르내리세요.',
+            'Notes: '+scale.join(' · ')+'. Locate the roots, then ascend and descend.',
+            3
+          ),
+          task(
+            's0t2',
+            '리듬을 유지하며 포지션 연결',
+            'Connect positions with steady time',
+            rhythm[0]+'. 현재 포지션에서 이웃 포지션으로, 같은 두 마디를 반복하세요.',
+            rhythm[1]+'. Repeat two bars while moving to a neighboring position.',
+            2
+          )
+        ]
+      },
+      {
+        ko: '화성 & 보이스리딩',
+        en: 'Harmony & voice leading',
+        tasks: [
+          task(
+            's1t0',
+            d < 56 ? '장·단 3화음 구성음 말하고 연주하기' : '가이드톤 3도·7도 찾기',
+            d < 56 ? 'Name and play major & minor triads' : 'Locate the 3rds & 7ths',
+            d < 56
+              ? root+' 장3화음: '+[0,4,7].map((v,i) => spell(root,v,[0,2,4][i])).join('–')+'. 단3화음은 3도를 반음 내리세요.'
+              : prog+' 각 코드의 3도와 7도만 연주하세요.',
+            d < 56
+              ? root+' major: '+[0,4,7].map((v,i) => spell(root,v,[0,2,4][i])).join('–')+'. Lower the third for minor.'
+              : prog+'. Play only the 3rds and 7ths.',
+            2
+          ),
+          task(
+            's1t1',
+            d < 56
+              ? '3화음 전위 연결하기'
+              : year === 1
+                ? '가까운 음으로 ii–V–I 연결'
+                : '셸 보이싱에 텐션 하나 추가',
+            d < 56
+              ? 'Connect triad inversions'
+              : year === 1
+                ? 'Connect ii–V–I with minimal movement'
+                : 'Add one tension to shell voicings',
+            d < 56
+              ? '같은 줄 세트에서 기본형 → 1전위 → 2전위. 루트를 소리 내어 말하세요.'
+              : prog+'. 공통음은 유지하고 이동 거리를 줄이세요.',
+            d < 56
+              ? 'Stay on one string set: root position → first → second inversion. Name the roots.'
+              : prog+'. Keep common tones and move other voices as little as possible.',
+            2
+          ),
+          task(
+            's1t2',
+            '두 마디 컴핑으로 적용하기',
+            'Apply it to two-bar comping',
+            '코드를 길게 누르기 → 2·4박 → 싱코페이션. 템포보다 일정한 박을 우선하세요.',
+            'Sustain chords, then play on 2 & 4, then add syncopation. Keep time steady.',
+            2
+          )
+        ]
+      },
+      {
+        ko: '코드멜로디 · '+tune,
+        en: 'Chord melody · '+tune,
+        tasks: [
+          task(
+            's2t0',
+            '멜로디 4마디를 노래하고 연주하기',
+            'Sing and play four bars of melody',
+            '['+tune+'] 원곡 키에서 먼저 익힌 뒤 오늘의 '+root+'키로 옮기세요. 멜로디를 최상성부에 두세요.',
+            '['+tune+'] Learn it in the original key first, then transpose to '+root+'. Keep the melody on top.',
+            2
+          ),
+          task(
+            's2t1',
+            d <= 60 ? '멜로디 아래에 루트 추가' : '멜로디 아래에 셸 보이싱 추가',
+            d <= 60 ? 'Add roots under the melody' : 'Add shell voicings under the melody',
+            '한 번에 4마디만. 어려운 연결은 멜로디와 베이스 두 음으로 단순화하세요.',
+            'Work on four bars at a time. Simplify difficult changes to melody and bass.',
+            2
+          ),
+          task(
+            's2t2',
+            '4마디 연결하고 연주 점검하기',
+            'Connect four bars and review',
+            '중단 없이 세 번 연결하세요. 원곡의 리듬과 프레이징이 남아 있는지 들어보세요.',
+            'Connect the phrase three times without stopping. Listen for the original rhythm and phrasing.',
+            2
+          )
+        ]
+      },
+      {
+        ko: '재즈 언어 & 귀 훈련',
+        en: 'Jazz language & ear training',
+        tasks: [
+          task(
+            's3t0',
+            year === 1 ? '짧은 모티프 '+cell : '도착음을 향한 어프로치',
+            year === 1 ? 'Short motif '+cell : 'Approach a target note',
+            year === 1
+              ? '오늘 루트의 메이저 스케일 도수 '+cell+'를 노래하고 연주하세요. 스케일 과제와 별도의 메이저 도수 훈련입니다.'
+              : '다음 코드의 3도를 목표로 반음 아래에서 접근 → 온음 위에서 접근 → 두 음을 결합하세요.',
+            year === 1
+              ? 'Sing and play major-scale degrees '+cell+' from today’s root. This is a separate major-degree exercise.'
+              : 'Target the next chord’s third: approach from a semitone below, a whole tone above, then combine.',
+            2
+          ),
+          task(
+            's3t1',
+            '두 마디 듣고 따라 연주하기',
+            'Learn two bars by ear',
+            '좋아하는 연주의 두 마디를 골라 노래 → 음 찾기 → 리듬 따라하기. 아래 메모에 출처를 남기세요.',
+            'Choose two bars from a recording: sing, find the notes, then copy the rhythm. Note the source below.',
+            2
+          ),
+          task(
+            's3t2',
+            year === 1 ? '모티프로 질문과 대답 만들기' : '트랜스크립션을 오늘의 키에 적용',
+            year === 1 ? 'Create a musical question and answer' : 'Transpose your transcription to today’s key',
+            year === 1
+              ? '두 마디 질문 + 두 마디 대답. 같은 모티프의 끝음과 리듬만 바꿔 보세요.'
+              : '배운 프레이즈를 '+prog+'에 적용하고, 끝음을 다음 코드의 코드톤으로 해결하세요.',
+            year === 1
+              ? 'Play a two-bar question and a two-bar answer. Change the ending note and rhythm.'
+              : 'Apply your phrase to '+prog+' and resolve to a chord tone of the next chord.',
+            2
+          )
+        ]
+      }
+    ];
+  }
+
+  const groupMinutes = allocateMinutes(mode, spec.groups.map(() => 1));
+
+  spec.groups.forEach((g,i) => {
+    g.minutes = groupMinutes[i];
+    const mins = allocateMinutes(g.minutes, g.tasks.map(x => x.weight));
+    g.tasks.forEach((x,j) => x.minutes = mins[j]);
+  });
+
+  return spec;
+}
+
+function tasksOf(d = state.day) {
+  const r = dayRecord(d);
+  return curriculum(d,r.mode).groups.flatMap(g => g.tasks);
+}
+
+function countDone(d = state.day) {
+  const r = dayRecord(d);
+  return tasksOf(d).filter(x => r.checked[x.id]).length;
+}
+
+function completedCount() {
+  return Object.values(state.days).filter(r => r.completed).length;
+}
+
+function setTexts() {
+  document.documentElement.lang = state.lang;
+  $('lang').textContent = state.lang === 'ko' ? 'EN' : 'KO';
+  $('lang').ariaLabel = t('언어 변경','Change language');
+
+  document.querySelectorAll('[data-ko]').forEach(n => {
+    n.textContent = n.dataset[state.lang];
+  });
+
+  document.querySelector('nav').ariaLabel = t('주 메뉴','Main navigation');
+  $('close-sheet').ariaLabel = t('닫기','Close');
+}
+
+function render() {
+  setTexts();
+
+  const r = dayRecord();
+  const c = curriculum(state.day,r.mode);
+  const tasks = c.groups.flatMap(g => g.tasks);
+  const done = countDone();
+  const n = completedCount();
+  const pct = n/TOTAL*100;
+  const localPct = done/tasks.length*100;
+
+  $('main').innerHTML = `
+    ${storageError ? `
+      <div class="warning">
+        ${t(
+          '자동 저장이 제한되었거나 저장 데이터를 읽지 못했습니다. 백업 파일을 보관해 주세요.',
+          'Storage is limited or saved data could not be read. Keep a backup file.'
+        )}
+      </div>
+    ` : ''}
+
+    <div class="intro">
+      <div>
+        <div class="eyebrow">YOUR DAILY SESSION</div>
+        <h1>${t('오늘도, 나의 속도로.','One day at a time.')}</h1>
+        <small>${t('작은 반복이 나의 언어가 됩니다.','Small repetitions become your language.')}</small>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">${c.rest ? 'REVIEW & FREE PLAY' : 'TODAY’S MISSION'}</span>
+        <span class="pill">YEAR ${c.year} / 3</span>
       </div>
 
-      <!-- TODAY'S MISSION 앰버 네온 카드 -->
-      <div class="mission-card">
-        <div class="mission-badge-head">
-          <span>🎸</span> <span id="missionHeading">TODAY'S MISSION (Year 1)</span>
-        </div>
-        
-        <div class="mission-grid">
-          <div class="mission-item-left">
-            <div class="mission-key-title" id="mKeyTitle">C Major</div>
-            <div class="mission-rhythm-sub" id="mRhythmTitle">16분음표 ♬</div>
+      <div class="hero-top">
+        <div>
+          <h2>${c.rest ? t('자유 연주','Free play') : esc(c.root)}</h2>
+          <div class="scale-name">
+            ${c.rest
+              ? t('한 주를 돌아보고, 음악으로.','Reflect on the week. Make music.')
+              : esc(t(c.p.ko,c.p.en))}
           </div>
-          <div class="mission-item-right">
-            <div class="mission-pos-title" id="mPosTitle">Pos 3 (CAGED)</div>
-            <div class="mission-bpm-sub" id="mBpmTitle">BPM 85</div>
-          </div>
         </div>
 
-        <div class="mission-progress-wrap">
-          <div class="mission-progress-meta">
-            <span>진척도 <strong id="mDoneCount" style="color:#fff;">0</strong> / 1095일</span>
-            <span id="mDonePct">0.0%</span>
-          </div>
-          <div class="mission-bar-bg">
-            <div class="mission-bar-fill" id="mProgressBar"></div>
-          </div>
+        <div class="day-switch">
+          <button id="prev"
+            aria-label="${t('이전 연습일','Previous practice day')}"
+            ${state.day === 1 ? 'disabled' : ''}>‹</button>
+          <button id="day-jump" class="day">Day ${state.day}</button>
+          <button id="next"
+            aria-label="${t('다음 연습일','Next practice day')}"
+            ${state.day === TOTAL ? 'disabled' : ''}>›</button>
         </div>
       </div>
 
-      <!-- ROUTINE STEPS 목록 -->
-      <div class="sec-label" id="routineSecLabel">ROUTINE STEPS</div>
-      <div class="routine-accordion" id="accordionBox"></div>
-
-      <!-- 개인 교재 & 레슨 메모 (복원) -->
-      <div class="memo-card">
-        <div class="memo-head">
-          <span id="personalTitle">★ MY PERSONAL PRACTICE</span>
-          <span style="font-size:11px; color:#64748b;" id="personalSub">자유 과제</span>
-        </div>
-        <textarea id="memoBox" class="memo-textarea" rows="2" placeholder="교재 페이지, 과제 곡, 레슨 메모 입력" oninput="saveMemo()"></textarea>
+      <div class="chips">
+        ${c.rest ? `
+          <span class="chip">${t('매 7번째 연습일','Every seventh practice day')}</span>
+          <span class="chip">${t('회복 · 복습 · 잼','Recovery · Review · Jam')}</span>
+        ` : `
+          <span class="chip">${c.year === 1 ? 'CAGED' : '3NPS'} · ${c.pos}</span>
+          <span class="chip">${esc(t(...c.rhythm))}</span>
+          <span class="chip">♩ = ${state.bpm}</span>
+        `}
       </div>
 
-      <!-- 완주 체크 버튼 -->
-      <button class="complete-action-btn" id="finishBtn" onclick="toggleComplete()">
-        <span>✓</span> <span id="finishBtnTxt">오늘 3시간 루틴 완주하기</span>
-      </button>
-
-      <!-- Harmony Buster 감성의 듀얼 커피 후원 배너 -->
-      <div class="sponsor-banner-card">
-        <div class="sponsor-badge" id="sponsorBadge">☕ Buy JunKim a Coffee</div>
-        <div class="sponsor-title" id="sponsorTitle">준킴 코치에게 커피 한 잔으로 응원하기</div>
-        <div class="sponsor-desc" id="sponsorDesc">
-          매일 3시간, 묵묵히 12키의 벽을 넘어서는 여러분의 페이스메이커가 되어 드립니다. 오늘의 연습에 작은 영감이 되었다면 따뜻한 커피 한 잔을 선물해 주세요!
-        </div>
-        <div class="sponsor-actions">
-          <a href="https://qr.kakaopay.com/FMnnbr8OU" target="_blank" rel="noopener" class="sponsor-btn sponsor-btn-kakao">
-            <span>💛</span> <span id="btnKakaoTxt">카카오페이 송금</span>
-          </a>
-          <a href="https://ko-fi.com/junkimmusic" target="_blank" rel="noopener" class="sponsor-btn sponsor-btn-kofi">
-            <span>☕</span> <span>Ko-fi (Global)</span>
-          </a>
-        </div>
-      </div>
-
-    </main>
-
-    <!-- 하단 고정 5개 네비게이션 탭바 -->
-    <nav class="bottom-tab-bar">
-      <div class="tab-item active" onclick="switchTab('routine')">
-        <span class="tab-icon">🏠</span>
-        <span id="tab1Txt">오늘루틴</span>
-      </div>
-      <div class="tab-item" onclick="switchTab('fretboard')">
-        <span class="tab-icon">🎸</span>
-        <span id="tab2Txt">주제점프</span>
-      </div>
-      <div class="tab-item" onclick="switchTab('metro')">
-        <span class="tab-icon">⏱️</span>
-        <span id="tab3Txt">메트로놈</span>
-      </div>
-      <div class="tab-item" onclick="switchTab('stats')">
-        <span class="tab-icon">📊</span>
-        <span id="tab4Txt">완주통계</span>
-      </div>
-      <div class="tab-item" onclick="switchTab('settings')">
-        <span class="tab-icon">⚙️</span>
-        <span id="tab5Txt">설정</span>
-      </div>
-    </nav>
-
-  </div>
-
-  <!-- 바텀 시트: 연습 주제 & 스탠다드 64곡 점프 -->
-  <div class="sheet-overlay" id="jumpSheet" onclick="closeJumpSheet(event)">
-    <div class="bottom-sheet-card" onclick="event.stopPropagation()">
-      <div class="drag-handle"></div>
-      <div class="sheet-title">🎯 <span id="sheetHeadTitle">연습 곡 / 주제 바로가기</span></div>
-      
-      <div class="sheet-scroll-box" id="sheetListItems"></div>
-
-      <div class="sheet-direct-row">
-        <input type="number" id="sheetDayInput" class="sheet-input" min="1" max="1095" placeholder="Day 직접 입력 (1~1095)">
-        <button class="sheet-jump-btn" onclick="directJumpFromSheet()" id="sheetMoveBtn">이동</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 메트로놈 바텀 시트 -->
-  <div class="sheet-overlay" id="metroSheet" onclick="closeMetroSheet(event)">
-    <div class="bottom-sheet-card" onclick="event.stopPropagation()" style="text-align:center;">
-      <div class="drag-handle"></div>
-      <div class="sheet-title">⏱️ Web Audio 메트로놈</div>
-      <div style="font-size:46px; font-weight:900; color:#fbbf24; margin:10px 0;">
-        <span id="bpmDisplay">85</span> <span style="font-size:14px; color:#94a3b8;">BPM</span>
-      </div>
-      <div style="display:flex; justify-content:center; gap:8px; margin-bottom:20px;">
-        <button onclick="stepBpm(-5)" style="background:#222530; border:none; color:#fff; width:44px; height:44px; border-radius:8px; font-weight:bold; font-size:16px;">-5</button>
-        <button onclick="stepBpm(-1)" style="background:#222530; border:none; color:#fff; width:44px; height:44px; border-radius:8px; font-weight:bold; font-size:18px;">-</button>
-        <button onclick="stepBpm(1)" style="background:#222530; border:none; color:#fff; width:44px; height:44px; border-radius:8px; font-weight:bold; font-size:18px;">+</button>
-        <button onclick="stepBpm(5)" style="background:#222530; border:none; color:#fff; width:44px; height:44px; border-radius:8px; font-weight:bold; font-size:16px;">+5</button>
-      </div>
-      <button id="metroPlayBtn" onclick="toggleMetro()" style="width:100%; background:#f59e0b; color:#000; border:none; font-weight:900; padding:15px; border-radius:10px; font-size:16px; cursor:pointer;">▶ START</button>
-    </div>
-  </div>
-
-  <!-- 완주 통계 바텀 시트 -->
-  <div class="sheet-overlay" id="statsSheet" onclick="closeStatsSheet(event)">
-    <div class="bottom-sheet-card" onclick="event.stopPropagation()">
-      <div class="drag-handle"></div>
-      <div class="sheet-title">📊 3년 완주 스트릭 & 잔디</div>
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; text-align:center;">
-        <div style="background:#111217; padding:10px; border-radius:8px; border:1px solid #232733;"><div style="font-size:11px; color:#888;">1년차 (기초)</div><div id="stY1" style="color:#fbbf24; font-weight:bold; margin-top:4px;">0/365</div></div>
-        <div style="background:#111217; padding:10px; border-radius:8px; border:1px solid #232733;"><div style="font-size:11px; color:#888;">2년차 (심화)</div><div id="stY2" style="color:#fbbf24; font-weight:bold; margin-top:4px;">0/365</div></div>
-        <div style="background:#111217; padding:10px; border-radius:8px; border:1px solid #232733;"><div style="font-size:11px; color:#888;">3년차 (마스터)</div><div id="stY3" style="color:#fbbf24; font-weight:bold; margin-top:4px;">0/365</div></div>
-      </div>
-      <div style="font-size:12px; color:#94a3b8; font-weight:bold; margin-bottom:6px;">최근 30일 루틴 달성 잔디:</div>
-      <div class="grass-matrix" id="grassGrid"></div>
-      <button onclick="closeStatsSheet()" style="width:100%; background:#222530; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:bold; margin-top:10px; cursor:pointer;">닫기</button>
-    </div>
-  </div>
-
-  <!-- 설정 바텀 시트 -->
-  <div class="sheet-overlay" id="settingsSheet" onclick="closeSettingsSheet(event)">
-    <div class="bottom-sheet-card" onclick="event.stopPropagation()">
-      <div class="drag-handle"></div>
-      <div class="sheet-title">⚙️ 앱 환경설정</div>
-      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-        <button onclick="toggleLang(); closeSettingsSheet();" class="sheet-row-btn">
-          <span>🌐 언어 변경 (Toggle Language)</span>
-          <span style="color:#fbbf24;" id="setLangTxt">한국어 / English</span>
-        </button>
-        <a href="https://www.youtube.com/channel/UCI8PtsibK2wGkrvaKUdW0kg/join" target="_blank" rel="noopener" class="sheet-row-btn" style="text-decoration:none;">
-          <span>● 준킴뮤직 프로반 멤버십 라이브</span>
-          <span style="color:#ef4444;">월 9pm ↗</span>
-        </a>
-      </div>
-      <button onclick="closeSettingsSheet()" style="width:100%; background:#222530; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">닫기</button>
-    </div>
-  </div>
-
-  <!-- 완주 축하 명언 팝업 모달 (복원) -->
-  <div class="center-modal-overlay" id="praiseModal">
-    <div class="center-modal-box">
-      <div style="font-size:32px;">🎸</div>
-      <h3 style="font-size:18px; margin-top:6px; color:#fff;" id="praiseHead">오늘의 세션 완료!</h3>
-      <p id="praiseQuote" style="margin:14px 0; font-size:14px; color:#fde047; font-weight:600; line-height:1.6;"></p>
-      <button onclick="closePraiseModal()" style="background:#22c55e; color:#000; font-weight:900; border:none; padding:10px 24px; border-radius:8px; cursor:pointer;">확인</button>
-    </div>
-  </div>
-
-  <!-- 1,095일 최종 완주 모달 (복원) -->
-  <div class="center-modal-overlay" id="masterModal">
-    <div class="center-modal-box" style="max-width:380px;">
-      <div style="font-size:38px;">🏆</div>
-      <h3 style="font-size:20px; color:#facc15; margin:8px 0;">1,095일 완주를 축하합니다!</h3>
-      <p style="font-size:13.5px; color:#e2e8f0; line-height:1.6; text-align:left; margin:14px 0;">
-        <strong>"당신은 해냈습니다."</strong><br><br>
-        3년이라는 시간 동안 매일 3시간, 묵묵히 12키와 스케일, 보이스 리딩, 그리고 코드 멜로디의 벽을 넘어서셨습니다. 이제 자유롭게 당신만의 재즈를 노래하세요!
+      <p class="hero-note">
+        ${c.rest
+          ? t('시간은 자유롭게 조절하세요. 복습도 소중한 한 회차입니다.','Adjust the session length freely. Review is a valuable session, too.')
+          : esc(c.tune)+' · '+t('오늘은 4마디를 온전히 연결해 보세요.','Connect four bars with intention.')}
       </p>
-      <div style="font-size:12px; color:#94a3b8; text-align:right; margin-bottom:14px;">- 준킴 드림</div>
-      <button onclick="closeMasterModal()" style="width:100%; background:#facc15; color:#000; font-weight:900; border:none; padding:12px; border-radius:8px; cursor:pointer;">나만의 재즈 연주 시작하기 🎺</button>
+
+      <div class="progress-meta">
+        <span>${t('3년 여정','Your journey')} <strong>${n} / ${TOTAL}</strong></span>
+        <span>${pct.toFixed(1)}%</span>
+      </div>
+      <div class="bar" role="progressbar"
+        aria-label="${t('3년 과정 진행률','Course progress')}"
+        aria-valuemin="0"
+        aria-valuemax="1095"
+        aria-valuenow="${n}">
+        <span style="width:${pct}%"></span>
+      </div>
     </div>
-  </div>
 
-  <script>
-    var PLAYLIST_URL = "https://youtube.com/playlist?list=PLUhKlj-gxAgo9UYVF1jAqp22rVRnKvqE_";
-    var JOIN_URL = "https://www.youtube.com/channel/UCI8PtsibK2wGkrvaKUdW0kg/join";
+    <div class="section-head">
+      <h2>${t('오늘의 연습 시간','Today’s session length')}</h2>
+      <span>${r.completed
+        ? t('완료한 회차','Completed session')
+        : t('4가지 영역 균형 배정','Balanced across four areas')}</span>
+    </div>
 
-    var keys = ["C", "F", "Bb", "Eb", "Ab", "Db", "Gb", "B", "E", "A", "D", "G"];
-    var fallbackPatterns = [
-      "2도 스텝와이즈", "3도 인터벌", "4도 인터벌", "5도 인터벌",
-      "6도 인터벌", "7도 인터벌", "옥타브 도약", "다이아토닉 3화음",
-      "다이아토닉 7th", "3연음 그룹핑", "4연음 그룹핑"
-    ];
+    <div class="modes">
+      ${[30,60,90,180].map(m => `
+        <button data-mode="${m}"
+          aria-pressed="${r.mode === m}"
+          ${r.completed ? 'disabled' : ''}>${m}${t('분',' min')}</button>
+      `).join('')}
+    </div>
 
-    var standardTunes = [
-      "Autumn Leaves", "Blue Bossa", "Fly Me to the Moon", "All of Me",
-      "Black Orpheus", "Take the A Train", "Now's the Time", "There Will Never Be Another You",
-      "Satin Doll", "Doxy", "Someday My Prince Come", "Blue Monk",
-      "All the Things You Are", "Beautiful Love", "Alone Together", "Days of Wine and Roses",
-      "Night and Day", "Stella by Starlight", "Oleo", "Body and Soul",
-      "Have You Met Miss Jones", "Softly, as in a Morning Sunrise", "My Romance", "Wave",
-      "Just Friends", "Cherokee", "I'll Remember April", "In a Mellow Tone",
-      "Four", "Yardbird Suite", "Corcovado", "The Girl from Ipanema",
-      "Out of Nowhere", "Billie's Bounce", "What Is This Thing Called Love", "Solar",
-      "Recorda Me", "How Deep Is the Ocean",
-      "Giant Steps", "Donna Lee", "Round Midnight", "Confirmation",
-      "Joy Spring", "Inner Urge", "Stablemates", "Con Alma",
-      "Footprints", "Like Someone in Love", "Blues for Alice", "Up Jumped Spring",
-      "Nardis", "Very Early", "Moment's Notice", "Lazy Bird",
-      "Along Came Betty", "Dolphin Dance", "Maiden Voyage", "Invitation",
-      "Central Park West", "26-2", "Impressions", "Airegin",
-      "Spain", "Anthropology"
-    ];
+    <p class="mode-note">
+      ${t(
+        '목표 시간은 과제별로 배분됩니다. 체크는 직접 연습한 뒤 표시하세요.',
+        'Target time is divided among tasks. Check each task after practicing.'
+      )}
+    </p>
 
-    var quotesList = [
-      "대가들은 새로운 것을 많이 아는 사람이 아니라, 기본 진행을 눈 감고도 칠 때까지 반복한 사람입니다.",
-      "재즈에서 같은 루틴을 다시 연습한다는 건, 비로소 내 온전한 언어가 되기 시작했다는 뜻입니다.",
-      "1회독 때는 음을 보고, 2회독 때는 소리를 듣고, 3회독 때는 음악을 만듭니다.",
-      "오늘 이 Key에서의 미세한 마찰과 저항은 내일의 가장 매끄러운 프레이즈가 됩니다.",
-      "루틴을 매일 묵묵히 통과한 연주자만이 무대 위에서 완전한 자유를 누립니다."
-    ];
+    <div id="timer" class="timer-box" hidden></div>
 
-    function safeSave(k, v) { try { localStorage.setItem(k, String(v)); } catch(e) {} }
-    function safeGet(k, def) {
-      try {
-        var v = localStorage.getItem(k);
-        if (v !== null && v !== 'undefined' && v !== '') return v;
-      } catch(e) {}
-      return def;
+    <div class="section-head">
+      <h2>${t('오늘의 루틴','Today’s routine')}</h2>
+      <span id="daily-count">${done} / ${tasks.length} ${t('완료','done')}</span>
+    </div>
+    <div class="bar" style="margin-bottom:14px">
+      <span id="daily-bar" style="width:${localPct}%"></span>
+    </div>
+
+    ${c.groups.map((g,i) => `
+      <details class="routine" data-group="${i}" ${openGroups.has(i) ? 'open' : ''}>
+        <summary>
+          <span class="step-num">${String(i+1).padStart(2,'0')}</span>
+          <span class="step-title">
+            <strong>${esc(t(g.ko,g.en))}</strong>
+            <small data-group-count="${i}">
+              ${g.tasks.filter(x => r.checked[x.id]).length} / ${g.tasks.length} ${t('완료','done')}
+            </small>
+          </span>
+          <span class="step-meta">${g.minutes}${t('분',' min')}</span>
+        </summary>
+        <div class="task-list">
+          ${g.tasks.map(x => `
+            <div class="task">
+              <label>
+                <input type="checkbox" data-task="${x.id}"
+                  ${r.checked[x.id] ? 'checked' : ''}
+                  ${r.completed ? 'disabled' : ''}>
+                <span>${esc(t(x.ko,x.en))}</span>
+              </label>
+              <div class="task-hint">${esc(t(x.hko,x.hen))}</div>
+              <div class="task-foot">
+                <span>
+                  ${x.minutes}${t('분 목표',' min target')} ·
+                  <span id="elapsed-${x.id}">${fmt(r.seconds[x.id] || 0)}</span>
+                </span>
+                <button data-timer="${x.id}" ${r.completed ? 'disabled' : ''}>
+                  ▷ ${t('집중 연습','Focus')}
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </details>
+    `).join('')}
+
+    <div class="note-card">
+      <div class="note-top">
+        <label for="memo">${t('나의 연습 노트','Practice notes')}</label>
+        <small id="save-status">${t('기기에 자동 저장','Autosaved on this device')}</small>
+      </div>
+      <textarea id="memo" maxlength="20000"
+        placeholder="${t('교재 페이지, 어려웠던 연결, 다음에 다시 연습할 것…','Book pages, tricky changes, what to revisit…')}">${esc(r.memo)}</textarea>
+    </div>
+
+    <button id="finish" class="primary finish"
+      ${!r.completed && done !== tasks.length ? 'disabled' : ''}>
+      ${r.completed
+        ? '✓ '+t('기록 완료 · 다음 연습으로','Session saved · Continue')
+        : '✓ '+t('이번 회차 완료하기','Complete this session')}
+    </button>
+
+    <p class="finish-help">
+      ${r.completed
+        ? r.legacy
+          ? t('기존 앱에서 가져온 완료 기록입니다.','Completion imported from the original app.')
+          : t('체크한 과제를 기준으로 완료를 기록했습니다.','Completion is based on checked tasks.')
+        : t('중간에 멈춰도 체크와 노트는 그대로 남아요.','Your checks and notes stay saved when you stop.')}
+    </p>
+
+    ${r.completed ? `
+      <button id="undo" style="width:100%;font-size:12px">
+        ${t('완료 취소하고 다시 연습하기','Undo completion & revisit')}
+      </button>
+    ` : ''}
+
+    <div class="quick-links">
+      <a href="${PLAYLIST}" target="_blank" rel="noopener noreferrer">
+        ${t('준킴 해설 강의 ↗','Jun Kim’s lessons ↗')}
+      </a>
+      <a href="https://jazzography.github.io/harmony-buster/"
+        target="_blank" rel="noopener noreferrer">Harmony Buster ↗</a>
+    </div>
+  `;
+
+  $('prev').onclick = () => goDay(state.day-1);
+  $('next').onclick = () => goDay(state.day+1);
+  $('day-jump').onclick = () => showCourse();
+
+  document.querySelectorAll('[data-mode]').forEach(b => {
+    b.onclick = () => {
+      flushTimer();
+      focusTimer = null;
+      r.mode = Number(b.dataset.mode);
+      state.mode = r.mode;
+      save();
+      render();
+    };
+  });
+
+  document.querySelectorAll('[data-task]').forEach(x => {
+    x.onchange = () => {
+      r.checked[x.dataset.task] = x.checked;
+      save();
+      updateDaily();
+    };
+  });
+
+  document.querySelectorAll('[data-timer]').forEach(b => {
+    b.onclick = () => startTimer(b.dataset.timer);
+  });
+
+  document.querySelectorAll('details.routine').forEach(x => {
+    x.ontoggle = () => {
+      const i = Number(x.dataset.group);
+      x.open ? openGroups.add(i) : openGroups.delete(i);
+    };
+  });
+
+  $('memo').oninput = () => {
+    r.memo = $('memo').value;
+    $('save-status').textContent = save()
+      ? t('저장됨','Saved')
+      : t('저장 실패 · 백업 필요','Save failed · Back up');
+  };
+
+  $('finish').onclick = completeDay;
+
+  if ($('undo')) {
+    $('undo').onclick = () => {
+      r.completed = false;
+      r.completedAt = null;
+      r.legacy = false;
+      save();
+      render();
+      toast(t(
+        '완료를 취소했습니다. 체크와 메모는 유지됩니다.',
+        'Completion undone. Checks and notes are kept.'
+      ));
+    };
+  }
+
+  paintTimer();
+}
+
+let openGroups = new Set([0]);
+
+function updateDaily() {
+  const done = countDone();
+  const total = tasksOf().length;
+
+  $('daily-count').textContent = `${done} / ${total} ${t('완료','done')}`;
+  $('daily-bar').style.width = (done/total*100)+'%';
+  $('finish').disabled = done !== total;
+
+  const r = dayRecord();
+  const c = curriculum(state.day,r.mode);
+
+  document.querySelectorAll('[data-group-count]').forEach(n => {
+    const g = c.groups[Number(n.dataset.groupCount)];
+    n.textContent =
+      g.tasks.filter(x => r.checked[x.id]).length +
+      ' / ' + g.tasks.length + ' ' + t('완료','done');
+  });
+}
+
+function goDay(d) {
+  if (!validDay(d)) return;
+  flushTimer();
+  state.day = d;
+  save();
+  openGroups = new Set([0]);
+  closeSheet();
+  render();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function nextIncomplete() {
+  for (let i = state.day+1; i <= TOTAL; i++) {
+    if (!state.days[i]?.completed) return i;
+  }
+
+  for (let i = 1; i < state.day; i++) {
+    if (!state.days[i]?.completed) return i;
+  }
+
+  return state.day;
+}
+
+function completeDay() {
+  const r = dayRecord();
+
+  if (r.completed) {
+    const d = nextIncomplete();
+
+    if (d === state.day) {
+      toast(t(
+        '1095회차를 모두 완료했습니다!',
+        'All 1095 sessions are complete!'
+      ));
+      return;
     }
 
-    var currentLang = safeGet('jazz_lang', 'ko');
-    var rawDay = parseInt(safeGet('jazz_day', '1'), 10);
-    var currentDay = (!isNaN(rawDay) && rawDay >= 1 && rawDay <= 1095) ? rawDay : 1;
-    var activeStepIdx = 0;
+    goDay(d);
+    return;
+  }
 
-    function getTuneStartDay(i) {
-      if (i < 12) return (i * 30) + 1;
-      return 361 + ((i - 12) * 14);
+  if (countDone() !== tasksOf().length) return;
+
+  flushTimer();
+  focusTimer = null;
+  r.completed = true;
+  r.completedAt = new Date().toISOString();
+  r.legacy = false;
+
+  save();
+  render();
+
+  if (completedCount() === TOTAL) {
+    showSheet(
+      'milestone',
+      t('1095번의 연습, 당신의 음악.','1095 sessions. Your music.'),
+      'YOUR JOURNEY',
+      `
+        <div class="block">
+          <h3>${t('3년 과정을 모두 완료했습니다.','You completed the entire course.')}</h3>
+          <p>${t(
+            '이제 좋아하는 곡으로 나만의 레퍼토리를 넓혀가세요.',
+            'Keep growing your repertoire with the music you love.'
+          )}</p>
+        </div>
+      `
+    );
+  } else {
+    toast(t(
+      '한 회차를 쌓았습니다. 수고하셨어요.',
+      'Another session in the books. Well done.'
+    ));
+  }
+}
+
+function fmt(seconds) {
+  const s = Math.max(0,Math.floor(seconds));
+  return Math.floor(s/60).toString().padStart(2,'0') +
+    ':' + (s%60).toString().padStart(2,'0');
+}
+
+function toast(msg) {
+  $('toast').textContent = msg;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => $('toast').textContent = '',5000);
+}
+
+/* 집중 연습 타이머 */
+let focusTimer = null;
+
+function elapsedTimer() {
+  if (!focusTimer?.running) return 0;
+  return Math.max(0,(Date.now()-focusTimer.started)/1000);
+}
+
+function flushTimer() {
+  if (!focusTimer) return;
+  const f = focusTimer;
+  const r = dayRecord(f.day);
+  r.seconds[f.id] = (r.seconds[f.id] || 0) + elapsedTimer();
+  f.running = false;
+  f.started = 0;
+  save();
+  paintTimer();
+}
+
+function startTimer(id) {
+  flushTimer();
+
+  const x = tasksOf().find(x => x.id === id);
+  if (!x) return;
+
+  focusTimer = {
+    id,
+    day: state.day,
+    running: true,
+    started: Date.now(),
+    target: x.minutes*60,
+    notified: false
+  };
+
+  paintTimer();
+}
+
+function paintTimer() {
+  const box = $('timer');
+  if (!box) return;
+
+  if (!focusTimer || focusTimer.day !== state.day) {
+    box.hidden = true;
+    return;
+  }
+
+  const f = focusTimer;
+  const r = dayRecord(f.day);
+  const x = tasksOf(f.day).find(x => x.id === f.id);
+  if (!x) return;
+
+  box.hidden = false;
+  const seconds = (r.seconds[f.id] || 0) + elapsedTimer();
+
+  box.innerHTML = `
+    <small>${esc(t(x.ko,x.en))}</small>
+    <div class="row">
+      <strong id="timer-value">${fmt(seconds)}</strong>
+      <span class="muted" style="text-align:right;font-size:11px">
+        ${t('목표','Target')} ${fmt(f.target)}
+      </span>
+    </div>
+    <div class="row">
+      <button id="timer-toggle">
+        ${f.running ? 'Ⅱ '+t('일시 정지','Pause') : '▷ '+t('계속하기','Resume')}
+      </button>
+      <button id="timer-end">${t('타이머 닫기','Close timer')}</button>
+    </div>
+  `;
+
+  $('timer-toggle').onclick = () => {
+    if (f.running) {
+      flushTimer();
+    } else {
+      f.started = Date.now();
+      f.running = true;
     }
+    paintTimer();
+  };
 
-    function getTodayRhythm(d) {
-      var isEn = (currentLang === 'en');
-      var r4 = isEn ? "Quarter Note ♩" : "4분음표 ♩";
-      var r8 = isEn ? "8th Note ♪" : "8분음표 ♪";
-      var r16 = isEn ? "16th Note ♬" : "16분음표 ♬";
-      var r3trip = isEn ? "Triplets" : "3잇단음표";
-      var r6trip = isEn ? "Sextuplets" : "6잇단음표";
-      var r32 = isEn ? "32nd / Sync" : "32분음표/변형";
+  $('timer-end').onclick = () => {
+    flushTimer();
+    focusTimer = null;
+    paintTimer();
+  };
+}
 
-      if (d <= 14) return [r4, r8, r16][(d - 1) % 3];
-      if (d <= 28) return [r4, r8, r16, r3trip, r6trip][(d - 1) % 5];
-      return [r4, r8, r16, r3trip, r6trip, r32][(d - 1) % 6];
-    }
+setInterval(() => {
+  if (!focusTimer?.running) return;
 
-    function getCompletedMap() {
-      try { return JSON.parse(safeGet('jazz_completed_map', '{}')) || {}; } catch(e) { return {}; }
-    }
+  const f = focusTimer;
+  const r = dayRecord(f.day);
+  const sec = (r.seconds[f.id] || 0) + elapsedTimer();
 
-    function toggleStep(idx) {
-      activeStepIdx = (activeStepIdx === idx) ? -1 : idx;
-      render(currentDay);
-    }
+  if ($('timer-value')) $('timer-value').textContent = fmt(sec);
 
-    function toggleLang() {
-      currentLang = (currentLang === 'ko') ? 'en' : 'ko';
-      safeSave('jazz_lang', currentLang);
-      document.getElementById('curLangCode').innerText = (currentLang === 'ko') ? 'EN' : 'KO';
-      updateSponsorText();
-      render(currentDay);
-    }
+  const el = $('elapsed-'+f.id);
+  if (el && f.day === state.day) el.textContent = fmt(sec);
 
-    function updateSponsorText() {
-      var isKo = (currentLang === 'ko');
-      document.getElementById('sponsorBadge').innerText = isKo ? "☕ Buy JunKim a Coffee" : "☕ Support Coach Jun Kim";
-      document.getElementById('sponsorTitle').innerText = isKo ? "준킴 코치에게 커피 한 잔으로 응원하기" : "Support JunKim with a Coffee";
-      document.getElementById('sponsorDesc').innerText = isKo 
-        ? "매일 3시간, 묵묵히 12키의 벽을 넘어서는 여러분의 페이스메이커가 되어 드립니다. 오늘의 연습에 작은 영감이 되었다면 따뜻한 커피 한 잔을 선물해 주세요!"
-        : "Practicing 3 hours daily across all 12 keys is a tough journey. If this routine inspires your practice, consider buying Coach JunKim a coffee!";
-      document.getElementById('btnKakaoTxt').innerText = isKo ? "카카오페이 송금" : "KakaoPay";
-    }
+  if (sec >= f.target && !f.notified) {
+    f.notified = true;
+    toast(t(
+      '목표 시간이 되었습니다. 연습을 마쳤다면 과제를 체크하세요.',
+      'Target time reached. Check the task when you finish practicing.'
+    ));
+  }
+},500);
 
-    function moveDay(step) {
-      currentDay = Math.max(1, Math.min(1095, currentDay + step));
-      safeSave('jazz_day', currentDay);
-      render(currentDay);
-    }
+setInterval(() => {
+  if (focusTimer?.running) {
+    const f = focusTimer;
+    const r = dayRecord(f.day);
+    r.seconds[f.id] = (r.seconds[f.id] || 0) + elapsedTimer();
+    f.started = Date.now();
+    save();
+  }
+},5000);
 
-    function jumpToDay(d) {
-      currentDay = Math.max(1, Math.min(1095, d));
-      safeSave('jazz_day', currentDay);
-      closeJumpSheet();
-      render(currentDay);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+/* 메뉴 */
+function showSheet(type,title,tag,body) {
+  stopTempoHolds();
+  tempoHoldStops.clear();
 
-    function directJumpFromSheet() {
-      var val = parseInt(document.getElementById('sheetDayInput').value, 10);
-      if (!isNaN(val) && val >= 1 && val <= 1095) jumpToDay(val);
-    }
+  activeSheet = type;
+  previousFocus = document.activeElement;
 
-    function saveMemo() {
-      safeSave('jazz_memo_' + currentDay, document.getElementById('memoBox').value);
-    }
+  $('sheet-title').textContent = title;
+  $('sheet-tag').textContent = tag;
+  $('sheet-body').innerHTML = body;
 
-    function toggleComplete() {
-      var map = getCompletedMap();
-      if (map[currentDay]) {
-        delete map[currentDay];
-        safeSave('jazz_completed_map', JSON.stringify(map));
-      } else {
-        map[currentDay] = true;
-        safeSave('jazz_completed_map', JSON.stringify(map));
-        if (currentDay >= 1095) {
-          document.getElementById('masterModal').classList.add('open');
-        } else {
-          document.getElementById('praiseQuote').innerText = '"' + quotesList[Math.floor(Math.random() * quotesList.length)] + '"';
-          document.getElementById('praiseModal').classList.add('open');
-        }
+  document.querySelectorAll('[data-nav]').forEach(b => {
+    b.setAttribute(
+      'aria-current',
+      b.dataset.nav === (type === 'stats' ? 'more' : type) ? 'page' : 'false'
+    );
+  });
+
+  if (!$('sheet').open) $('sheet').showModal();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSheet() {
+  stopTempoHolds();
+  tempoHoldStops.clear();
+
+  if ($('sheet').open) $('sheet').close();
+
+  activeSheet = '';
+  document.body.style.overflow = '';
+
+  document.querySelectorAll('[data-nav]').forEach(b => {
+    b.setAttribute('aria-current', b.dataset.nav === 'home' ? 'page' : 'false');
+  });
+
+  if (previousFocus?.isConnected) previousFocus.focus();
+}
+
+function showCourse() {
+  showSheet(
+    'course',
+    t('나의 3년 커리큘럼','Your three-year curriculum'),
+    'THE LONG GAME',
+    `
+      <div class="block">
+        <h3>${t(
+          '진도는 달력이 아닌 연습 회차입니다.',
+          'Days count practice sessions, not calendar dates.'
+        )}</h3>
+        <p>${t(
+          '매 7번째 회차는 복습·자유 연주입니다. 원래의 64곡 순서를 유지하며 마지막 곡은 Day 1095까지 배정합니다. 스케일은 새 단계부터 누적해서 복습하세요.',
+          'Every seventh session is for review. The original 64-tune order is preserved, and the last tune extends through Day 1095. Keep reviewing earlier scales.'
+        )}</p>
+      </div>
+
+      <label class="field-label" for="jump-input">
+        ${t('연습일 바로 이동 · 1–1095','Jump to a session · 1–1095')}
+      </label>
+
+      <form id="jump-form" class="row">
+        <input id="jump-input" type="number"
+          min="1" max="1095" step="1" required
+          value="${state.day}"
+          aria-label="${t('이동할 연습일','Session number')}">
+        <button type="submit">${t('이동','Go')} →</button>
+      </form>
+
+      <hr class="divider">
+      <h3>${t('스케일 & 모드 로드맵','Scale & mode roadmap')}</h3>
+
+      <div class="stack" style="margin-top:12px">
+        ${PHASES.map((p,i) => `
+          <button class="list-btn ${phaseFor(state.day) === p ? 'current' : ''}"
+            data-jump="${p.day}">
+            <span>
+              ${esc(t(p.ko,p.en))}
+              <small>Day ${p.day}–${(PHASES[i+1]?.day || 1096)-1}</small>
+            </span>
+            <span>↗</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <hr class="divider">
+      <h3>${t('스탠다드 64곡','64 jazz standards')}</h3>
+
+      <input class="search" id="tune-search" type="search"
+        placeholder="${t('곡명 검색','Search tunes')}"
+        aria-label="${t('곡명 검색','Search tunes')}">
+
+      <div class="tune-list" id="tune-list">
+        ${TUNES.map((name,i) => `
+          <button class="list-btn ${tuneIndex(state.day) === i ? 'current' : ''}"
+            data-jump="${tuneStart(i)}"
+            data-tune="${esc(name.toLowerCase())}">
+            <span>
+              ${String(i+1).padStart(2,'0')} · ${esc(name)}
+              <small>Day ${tuneStart(i)}–${tuneEnd(i)}</small>
+            </span>
+            <span>→</span>
+          </button>
+        `).join('')}
+      </div>
+    `
+  );
+
+  $('jump-form').onsubmit = e => {
+    e.preventDefault();
+    const d = Number($('jump-input').value);
+    if (validDay(d)) goDay(d);
+  };
+
+  bindJumps();
+
+  $('tune-search').oninput = () => {
+    const q = $('tune-search').value.toLowerCase().trim();
+    document.querySelectorAll('[data-tune]').forEach(b => {
+      b.hidden = !b.dataset.tune.includes(q);
+    });
+  };
+}
+
+function bindJumps() {
+  document.querySelectorAll('[data-jump]').forEach(b => {
+    b.onclick = () => goDay(Number(b.dataset.jump));
+  });
+}
+
+/* 카우벨 메트로놈 */
+let audio = null;
+
+let metro = {
+  running: false,
+  beat: 0,
+  next: 0,
+  timeout: null,
+  pattern: 'all',
+  nodes: new Set(),
+  visuals: new Set()
+};
+
+let tapTimes = [];
+
+async function toggleMetro() {
+  if (metro.running) {
+    stopMetro();
+    return;
+  }
+
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw Error('unsupported');
+
+    audio = audio || new AC();
+    await audio.resume();
+
+    if (audio.state !== 'running') throw Error('suspended');
+
+    metro.running = true;
+    metro.beat = 0;
+    metro.next = audio.currentTime + .08;
+
+    scheduleMetro();
+    paintMetroButton();
+  } catch {
+    toast(t(
+      '이 브라우저에서 소리를 시작할 수 없습니다. 기기의 소리 설정을 확인해 주세요.',
+      'Audio could not start. Check your browser and device sound settings.'
+    ));
+  }
+}
+
+/* 두 개의 사각파와 필터·감쇠를 조합한 합성 카우벨 */
+function playCowbell(when, accent = false) {
+  const filter = audio.createBiquadFilter();
+  const envelope = audio.createGain();
+
+  filter.type = 'bandpass';
+  filter.frequency.value = 1000;
+  filter.Q.value = .7;
+
+  envelope.gain.setValueAtTime(0,when);
+  envelope.gain.linearRampToValueAtTime(accent ? .24 : .17,when+.002);
+  envelope.gain.exponentialRampToValueAtTime(.018,when+.045);
+  envelope.gain.exponentialRampToValueAtTime(.0001,when+.16);
+
+  filter.connect(envelope);
+  envelope.connect(audio.destination);
+
+  let remaining = 2;
+
+  for (const frequency of [540,800]) {
+    const osc = audio.createOscillator();
+
+    osc.type = 'square';
+    osc.frequency.value = frequency;
+    osc.connect(filter);
+
+    metro.nodes.add(osc);
+
+    osc.onended = () => {
+      metro.nodes.delete(osc);
+      osc.disconnect();
+
+      if (--remaining === 0) {
+        filter.disconnect();
+        envelope.disconnect();
       }
-      render(currentDay);
+    };
+
+    osc.start(when);
+    osc.stop(when+.17);
+  }
+}
+
+function scheduleMetro() {
+  if (!metro.running) return;
+
+  let safety = 0;
+
+  if (metro.next < audio.currentTime-.1) {
+    metro.next = audio.currentTime+.04;
+  }
+
+  while (metro.next < audio.currentTime+.12 && safety++ < 12) {
+    const beat = metro.beat;
+    const when = metro.next;
+    const pattern = metro.pattern;
+
+    if (
+      pattern === 'all' ||
+      (pattern === '24' && (beat === 1 || beat === 3)) ||
+      (pattern === 'one' && beat === 0)
+    ) {
+      playCowbell(when,beat === 0);
     }
 
-    function closePraiseModal() { document.getElementById('praiseModal').classList.remove('open'); }
-    function closeMasterModal() { document.getElementById('masterModal').classList.remove('open'); }
+    const id = setTimeout(() => {
+      metro.visuals.delete(id);
 
-    /* 바텀 시트 열기/닫기 */
-    function openJumpSheet() {
-      buildSheetList();
-      document.getElementById('jumpSheet').classList.add('open');
+      if (metro.running) {
+        document.querySelectorAll('[data-beat]').forEach(n => {
+          n.classList.toggle('on', Number(n.dataset.beat) === beat);
+        });
+      }
+    },Math.max(0,(when-audio.currentTime)*1000));
+
+    metro.visuals.add(id);
+    metro.beat = (beat+1)%4;
+    metro.next += 60/state.bpm;
+  }
+
+  metro.timeout = setTimeout(scheduleMetro,25);
+}
+
+function stopMetro() {
+  metro.running = false;
+  clearTimeout(metro.timeout);
+
+  for (const id of metro.visuals) clearTimeout(id);
+  metro.visuals.clear();
+
+  for (const n of metro.nodes) {
+    try { n.stop(); } catch {}
+  }
+
+  metro.nodes.clear();
+
+  document.querySelectorAll('[data-beat]').forEach(n => {
+    n.classList.remove('on');
+  });
+
+  paintMetroButton();
+}
+
+function paintMetroButton() {
+  if ($('metro-play')) {
+    $('metro-play').textContent = metro.running
+      ? '■ '+t('정지','Stop')
+      : '▷ '+t('메트로놈 시작','Start metronome');
+
+    $('metro-play').setAttribute('aria-pressed',String(metro.running));
+  }
+}
+
+function setBpm(v) {
+  if (!Number.isFinite(v)) return;
+
+  state.bpm = Math.max(30,Math.min(240,Math.round(v)));
+  save();
+
+  if ($('bpm')) $('bpm').textContent = state.bpm;
+  if ($('bpm-range')) $('bpm-range').value = state.bpm;
+}
+
+/* 짧게 누르면 5 BPM, 길게 누르면 10 BPM씩 반복 */
+const tempoHoldStops = new Set();
+
+function stopTempoHolds() {
+  for (const stop of tempoHoldStops) stop();
+}
+
+function bindTempoButton(button,direction) {
+  let wait = null;
+  let repeat = null;
+  let held = false;
+  let pressed = false;
+  let key = null;
+  let suppressClick = false;
+
+  function stop() {
+    clearTimeout(wait);
+    clearInterval(repeat);
+    wait = null;
+    repeat = null;
+    pressed = false;
+    key = null;
+  }
+
+  function cancel() {
+    if (pressed) suppressClick = true;
+    stop();
+  }
+
+  function begin() {
+    stopTempoHolds();
+
+    held = false;
+    suppressClick = false;
+    pressed = true;
+
+    if (state.holdTen) {
+      wait = setTimeout(() => {
+        if (!pressed) return;
+
+        held = true;
+        suppressClick = true;
+        setBpm(state.bpm + direction*10);
+
+        repeat = setInterval(() => {
+          setBpm(state.bpm + direction*10);
+        },180);
+      },450);
     }
-    function closeJumpSheet() { document.getElementById('jumpSheet').classList.remove('open'); }
-    function closeMetroSheet() { document.getElementById('metroSheet').classList.remove('open'); }
-    function closeStatsSheet() { document.getElementById('statsSheet').classList.remove('open'); }
-    function closeSettingsSheet() { document.getElementById('settingsSheet').classList.remove('open'); }
+  }
 
-    function buildSheetList() {
-      var container = document.getElementById('sheetListItems');
-      var curTuneIdx = currentDay <= 360 ? Math.floor((currentDay - 1) / 30) : 12 + Math.floor((currentDay - 361) / 14);
-      if (curTuneIdx >= standardTunes.length) curTuneIdx = standardTunes.length - 1;
+  button.style.touchAction = 'none';
+  button.style.userSelect = 'none';
 
-      var html = '<div class="sheet-section-tag">핵심 스케일 & 모드 도입일</div>';
-      var milestones = [
-        { d: 1, name: "메이저 펜타토닉" }, { d: 15, name: "마이너 펜타토닉" },
-        { d: 29, name: "메이저 스케일" }, { d: 61, name: "메이저 블루스" },
-        { d: 75, name: "마이너 블루스" }, { d: 366, name: "멜로딕 마이너" },
-        { d: 380, name: "하모닉 마이너" }, { d: 394, name: "홀톤 (Whole-Tone)" },
-        { d: 408, name: "디미니쉬드 H/W" }, { d: 731, name: "하모닉 메이저" }
-      ];
-      for (var m = 0; m < milestones.length; m++) {
-        html += '<button class="sheet-row-btn" onclick="jumpToDay(' + milestones[m].d + ')">' +
-                  '<span>[Day ' + milestones[m].d + '] ' + milestones[m].name + '</span><span>➔</span>' +
-                '</button>';
-      }
+  button.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    begin();
+    button.setPointerCapture(e.pointerId);
+  };
 
-      html += '<div class="sheet-section-tag" style="margin-top:14px;">스탠다드 64곡 코드멜로디</div>';
-      for (var i = 0; i < standardTunes.length; i++) {
-        var startDay = getTuneStartDay(i);
-        var endDay = (i < 12) ? startDay + 29 : startDay + 13;
-        var isCurrent = (i === curTuneIdx) ? 'is-current' : '';
-        html += '<button class="sheet-row-btn ' + isCurrent + '" onclick="jumpToDay(' + startDay + ')">' +
-                  '<span>#' + (i + 1) + ' ' + standardTunes[i] + ' (Day ' + startDay + '~' + endDay + ')</span>' +
-                  '<span>➔</span>' +
-                '</button>';
-      }
-      container.innerHTML = html;
-    }
+  button.onpointerup = () => {
+    if (!pressed) return;
+    suppressClick = held;
+    stop();
+  };
 
-    function switchTab(type) {
-      if (type === 'routine') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (type === 'fretboard') {
-        openJumpSheet();
-      } else if (type === 'metro') {
-        document.getElementById('metroSheet').classList.add('open');
-      } else if (type === 'stats') {
-        renderStatsModal();
-        document.getElementById('statsSheet').classList.add('open');
-      } else if (type === 'settings') {
-        document.getElementById('settingsSheet').classList.add('open');
-      }
-    }
+  button.onpointercancel = cancel;
+  button.onlostpointercapture = cancel;
 
-    function renderStatsModal() {
-      var map = getCompletedMap();
-      var y1 = 0, y2 = 0, y3 = 0;
-      for (var k in map) {
-        var d = parseInt(k, 10);
-        if (d <= 365) y1++;
-        else if (d <= 730) y2++;
-        else if (d <= 1095) y3++;
-      }
-      document.getElementById('stY1').innerText = y1 + '/365 (' + ((y1/365)*100).toFixed(0) + '%)';
-      document.getElementById('stY2').innerText = y2 + '/365 (' + ((y2/365)*100).toFixed(0) + '%)';
-      document.getElementById('stY3').innerText = y3 + '/365 (' + ((y3/365)*100).toFixed(0) + '%)';
-
-      var start = Math.max(1, currentDay - 15);
-      var end = Math.min(1095, start + 29);
-      var gHtml = '';
-      for (var i = start; i <= end; i++) {
-        var isDone = map[i] ? 'done' : '';
-        var isCur = (i === currentDay) ? 'current' : '';
-        gHtml += '<div class="grass-cell ' + isDone + ' ' + isCur + '" title="Day ' + i + '"></div>';
-      }
-      document.getElementById('grassGrid').innerHTML = gHtml;
-    }
-
-    function render(d) {
-      document.getElementById('curDayBadge').innerText = 'D-' + d;
-      document.getElementById('prev2DayTxt').innerText = d > 2 ? '[ D-' + (d-2) + ' ]' : '';
-      document.getElementById('prev1DayTxt').innerText = d > 1 ? '[ D-' + (d-1) + ' ]' : '';
-      document.getElementById('next1DayTxt').innerText = d < 1095 ? '[ D-' + (d+1) + ' ]' : '';
-
-      // 메모 복원
-      document.getElementById('memoBox').value = safeGet('jazz_memo_' + d, '');
-
-      var isEn = (currentLang === 'en');
-      var yr = d <= 365 ? 1 : (d <= 730 ? 2 : 3);
-      var map = getCompletedMap();
-      var doneCount = Object.keys(map).length;
-      var pct = ((doneCount / 1095) * 100).toFixed(1);
-      document.getElementById('mDoneCount').innerText = doneCount;
-      document.getElementById('mDonePct').innerText = pct + '%';
-      document.getElementById('mProgressBar').style.width = Math.max(1, pct) + '%';
-
-      var finishBtn = document.getElementById('finishBtn');
-      if (map[d]) {
-        finishBtn.classList.add('is-completed');
-        finishBtn.innerHTML = '<span>✓</span> <span>' + (isEn ? 'Completed Day ' + d + ' (Click to Undo)' : '오늘(Day ' + d + ') 완주 완료됨 (취소)') + '</span>';
-      } else {
-        finishBtn.classList.remove('is-completed');
-        finishBtn.innerHTML = '<span>✓</span> <span>' + (isEn ? 'Complete Today 3-Hour Routine' : '오늘 3시간 루틴 완주하기') + '</span>';
-      }
-
-      // 일요일(7의 배수) 자율 세션 복원
-      if (d % 7 === 0) {
-        document.getElementById('missionHeading').innerText = "REST & FREE JAM (Week " + Math.ceil(d/7) + ")";
-        document.getElementById('mKeyTitle').innerText = "Open Jam";
-        document.getElementById('mRhythmTitle').innerText = "자율 세션";
-        document.getElementById('mPosTitle').innerText = "자유 백킹트랙";
-        document.getElementById('mBpmTitle').innerText = "자율 템포";
-
-        document.getElementById('accordionBox').innerHTML = 
-          '<div class="step-card active">' +
-            '<div class="step-head">' +
-              '<div class="step-head-left"><span class="step-head-num">☕</span> <span>FREE JAM & REVIEW</span></div>' +
-              '<div class="step-head-right"><span>자율</span></div>' +
-            '</div>' +
-            '<div class="step-body" style="display:block;">' +
-              '<div class="task-row"><input type="checkbox"><div>손과 어깨 스트레칭 & 크로매틱 (15m)</div></div>' +
-              '<div class="task-row"><input type="checkbox"><div>이번 주 6개 키 중 뻑뻑했던 포지션 복습</div></div>' +
-              '<div class="task-row"><input type="checkbox"><div>백킹트랙 위에서 자유 즉흥연주 (Free Jam)</div></div>' +
-              '<a href="' + JOIN_URL + '" target="_blank" rel="noopener" class="video-sub-link">💬 [일 10pm] 라이브 Q&A 참여하기 (멤버십) →</a>' +
-            '</div>' +
-          '</div>';
-        return;
-      }
-
-      var activeIdx = (d - Math.floor(d / 7) - 1);
-      var curKey = keys[activeIdx % 12];
-      var rhythm = getTodayRhythm(d);
-      var posTxt = yr === 1 ? ("Pos " + (((d - 1) % 5) + 1) + " (CAGED)") : ("Pos " + (((d - 1) % 7) + 1) + " (3NPS)");
-
-      document.getElementById('missionHeading').innerText = "TODAY'S MISSION (Year " + yr + ")";
-      document.getElementById('mKeyTitle').innerText = curKey + " Major";
-      document.getElementById('mRhythmTitle').innerText = rhythm;
-      document.getElementById('mPosTitle').innerText = posTxt;
-      document.getElementById('mBpmTitle').innerText = "BPM " + bpm;
-
-      var tuneIdx = d <= 360 ? Math.floor((d - 1) / 30) : 12 + Math.floor((d - 361) / 14);
-      if (tuneIdx >= standardTunes.length) tuneIdx = standardTunes.length - 1;
-      var curTune = standardTunes[tuneIdx];
-      var pattern = fallbackPatterns[(d - 1) % fallbackPatterns.length];
-
-      var steps = [
-        {
-          num: "[1]", name: isEn ? "Daily Core (Stretch & Scale)" : "Daily Core (스트레칭 & 스케일)", time: "45m",
-          tasks: [
-            isEn ? "Hand & Shoulder Relaxation Stretching (5m)" : "손과 어깨 릴랙스 스트레칭 (5m)",
-            isEn ? "Finger Independence Chromatic 1-2-3-4 (10m)" : "크로매틱 핑거링 독립성 (10m)",
-            curKey + " Scale [" + posTxt + "] (20m) └ " + rhythm,
-            d > 90 ? "Swing Comping & Walking Bass (10m)" : "Metronome 2&4 Alternate Picking (10m)"
-          ]
-        },
-        {
-          num: "[2]", name: "Harmony & Voice Leading", time: "45m",
-          tasks: [
-            d < 56 ? curKey + " Diatonic Triads & Arpeggios" :
-            (yr === 1 ? curKey + " 2-5-1 Guide Tone Voice Leading (Drop 2/Shell)" :
-            curKey + " Harmonic Cycles & Substitutions")
-          ]
-        },
-        {
-          num: "[3]", name: "Chord-Melody (" + curTune + ")", time: "45m",
-          tasks: [
-            d <= 60 ? "[" + curTune + "] (" + curKey + ") Melody Execution" :
-            "[" + curTune + "] (" + curKey + ") 2-Voice Comping & Walking Bass"
-          ]
-        },
-        {
-          num: "[4]", name: "Jazz Language & Cells", time: "45m",
-          tasks: [
-            d <= 90 ? curKey + " Pattern Training └ " + pattern + " (" + rhythm + ")" :
-            "★ Today's Target Language Cells"
-          ]
-        }
-      ];
-
-      var accHtml = '';
-      for (var i = 0; i < steps.length; i++) {
-        var isOpen = (i === activeStepIdx) ? 'active' : '';
-        accHtml += 
-          '<div class="step-card ' + isOpen + '">' +
-            '<div class="step-head" onclick="toggleStep(' + i + ')">' +
-              '<div class="step-head-left">' +
-                '<span class="step-head-num">' + steps[i].num + '</span> ' +
-                '<span>' + steps[i].name + '</span>' +
-              '</div>' +
-              '<div class="step-head-right">' +
-                '<span>' + steps[i].time + '</span>' +
-                '<span>' + (isOpen ? '▲' : '▼') + '</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="step-body">';
-        
-        for (var j = 0; j < steps[i].tasks.length; j++) {
-          accHtml += '<div class="task-row"><input type="checkbox"><div>' + steps[i].tasks[j] + '</div></div>';
-        }
-
-        accHtml += '<a href="' + PLAYLIST_URL + '" target="_blank" rel="noopener" class="video-sub-link">▶ ' + (isEn ? "Watch JunKim Pro Guide Video" : "프로반 해설 강의 영상 시청") + '</a>';
-        accHtml += '</div></div>';
-      }
-
-      document.getElementById('accordionBox').innerHTML = accHtml;
+  button.onclick = () => {
+    if (suppressClick) {
+      suppressClick = false;
+      return;
     }
 
-    /* 메트로놈 사운드 엔진 */
-    var actx = null, ticking = false, bpm = 85, nextTick = 0.0, timerId = null;
-    function stepBpm(diff) {
-      bpm = Math.max(30, Math.min(300, bpm + diff));
-      document.getElementById('bpmDisplay').innerText = bpm;
-      document.getElementById('mBpmTitle').innerText = "BPM " + bpm;
-    }
-    function playBeep(t) {
-      var osc = actx.createOscillator();
-      var gain = actx.createGain();
-      osc.frequency.setValueAtTime(1050, t);
-      gain.gain.setValueAtTime(1, t);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
-      osc.connect(gain);
-      gain.connect(actx.destination);
-      osc.start(t);
-      osc.stop(t + 0.025);
-    }
-    function loopMetro() {
-      while (nextTick < actx.currentTime + 0.1) {
-        playBeep(nextTick);
-        nextTick += 60.0 / bpm;
-      }
-      if (ticking) timerId = setTimeout(loopMetro, 25);
-    }
-    function toggleMetro() {
-      if (!actx) {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        actx = new AC();
-      }
-      if (actx.state === 'suspended') actx.resume();
-      ticking = !ticking;
-      var btn = document.getElementById('metroPlayBtn');
-      if (ticking) {
-        btn.innerText = '■ STOP';
-        btn.style.background = '#ef4444';
-        btn.style.color = '#fff';
-        nextTick = actx.currentTime + 0.05;
-        loopMetro();
-      } else {
-        btn.innerText = '▶ START';
-        btn.style.background = '#f59e0b';
-        btn.style.color = '#000';
-        clearTimeout(timerId);
-      }
+    setBpm(state.bpm + direction*5);
+  };
+
+  button.onkeydown = e => {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+
+    e.preventDefault();
+    if (e.repeat || pressed) return;
+
+    begin();
+    key = e.key;
+  };
+
+  button.onkeyup = e => {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+
+    e.preventDefault();
+    if (!pressed || key !== e.key) return;
+
+    const wasHeld = held;
+    stop();
+    suppressClick = false;
+
+    if (!wasHeld) setBpm(state.bpm + direction*5);
+  };
+
+  button.onblur = cancel;
+  button.oncontextmenu = e => e.preventDefault();
+
+  tempoHoldStops.add(cancel);
+}
+
+function showTools() {
+  const c = curriculum(state.day,dayRecord().mode);
+  const notes = c.scale;
+  const pitches = notes.map(notePitch);
+  const rootPitch = notePitch(c.root);
+
+  const strings = [
+    ['E',64],
+    ['B',59],
+    ['G',55],
+    ['D',50],
+    ['A',45],
+    ['E',40]
+  ];
+
+  showSheet(
+    'tools',
+    t('박과 음을 손에 익히기','Make time & tone your own'),
+    'PRACTICE TOOLS',
+    `
+      <div class="block">
+        <span class="eyebrow">METRONOME · COWBELL · 4/4</span>
+
+        <div id="bpm" class="tempo">${state.bpm}</div>
+
+        <p style="text-align:center;margin:0">
+          ♩ = BPM · ${t('범위 30–240','Range 30–240')}
+        </p>
+
+        <div class="beat-dots" aria-hidden="true">
+          ${[0,1,2,3].map(i => `<i data-beat="${i}"></i>`).join('')}
+        </div>
+
+        <div class="row">
+          <button id="bpm-minus"
+            aria-label="${t('템포 5 줄이기','Decrease tempo by 5')}">− 5</button>
+          <button id="tap">TAP</button>
+          <button id="bpm-plus"
+            aria-label="${t('템포 5 늘리기','Increase tempo by 5')}">+ 5</button>
+        </div>
+
+        <label class="tempo-option" for="hold-ten">
+          <input id="hold-ten" type="checkbox" ${state.holdTen ? 'checked' : ''}>
+          <span>${t(
+            '길게 누르면 10 BPM씩 연속 조절',
+            'Hold to repeat in steps of 10 BPM'
+          )}</span>
+        </label>
+
+        <p id="tempo-help" style="margin-top:4px">
+          ${t(
+            '짧게 누르면 5 BPM씩 조절합니다.',
+            'A short press changes the tempo by 5 BPM.'
+          )}
+        </p>
+
+        <label class="field-label" for="bpm-range" style="margin-top:14px">
+          ${t('템포 조절','Tempo')}
+        </label>
+
+        <input class="range" id="bpm-range" type="range"
+          min="30" max="240" value="${state.bpm}">
+
+        <label for="click-pattern" class="field-label">
+          ${t('클릭 패턴','Click pattern')}
+        </label>
+
+        <select id="click-pattern" style="width:100%">
+          <option value="all">
+            ${t('매 박 · 첫 박 강조','Every beat · Accent beat 1')}
+          </option>
+          <option value="24">
+            ${t('2·4박만 · BPM은 4분음표 기준','Beats 2 & 4 · Quarter-note BPM')}
+          </option>
+          <option value="one">
+            ${t('첫 박만 · BPM은 4분음표 기준','Beat 1 only · Quarter-note BPM')}
+          </option>
+        </select>
+
+        <button class="primary" id="metro-play" style="margin-top:14px"></button>
+
+        <p>${t(
+          '메뉴를 닫아도 재생됩니다. 앱을 다른 화면으로 전환하면 정지합니다.',
+          'Playback continues when this menu closes. Switching away from the app stops it.'
+        )}</p>
+      </div>
+
+      <div class="block">
+        <div class="eyebrow">SCALE MAP</div>
+
+        <h3 style="margin-top:5px">
+          ${esc(c.root+' '+t(c.p.ko,c.p.en))}
+        </h3>
+
+        <p>${esc(notes.join(' · '))}</p>
+
+        <p>${t(
+          '민트 = 루트 · 초록 = 구성음. 표준 튜닝, 위쪽이 1번 줄입니다. 특정 운지법을 강제하지 않는 전체 음 지도입니다.',
+          'Mint = root · Green = scale notes. Standard tuning, high E on top. This map shows notes rather than prescribing a fingering.'
+        )}</p>
+
+        <div class="fret-scroll" tabindex="0"
+          aria-label="${t('좌우로 스크롤하는 지판 음 지도','Scrollable fretboard note map')}">
+          <table class="fretboard">
+            <caption class="hidden">${esc(c.root+' '+t(c.p.ko,c.p.en))}</caption>
+            <thead>
+              <tr>
+                <th>${t('줄','String')}</th>
+                ${Array.from({length:13},(_,f) => `
+                  <th scope="col">${f === 0 ? t('개방','Open') : f}</th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${strings.map(([n,midi],si) => `
+                <tr>
+                  <th scope="row">${si+1} · ${n}</th>
+                  ${Array.from({length:13},(_,f) => {
+                    const pc = (midi+f)%12;
+                    const i = pitches.indexOf(pc);
+                    return `
+                      <td class="${pc === rootPitch ? 'root' : ''}">
+                        ${i >= 0 ? '<span>'+esc(notes[i])+'</span>' : ''}
+                      </td>
+                    `;
+                  }).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `
+  );
+
+  bindTempoButton($('bpm-minus'),-1);
+  bindTempoButton($('bpm-plus'),1);
+
+  $('hold-ten').onchange = e => {
+    stopTempoHolds();
+    state.holdTen = e.target.checked;
+    save();
+  };
+
+  $('bpm-range').oninput = e => setBpm(Number(e.target.value));
+  $('metro-play').onclick = toggleMetro;
+
+  $('click-pattern').value = metro.pattern;
+  $('click-pattern').onchange = e => metro.pattern = e.target.value;
+
+  $('tap').onclick = () => {
+    const now = performance.now();
+
+    if (tapTimes.length && now-tapTimes.at(-1) > 2500) {
+      tapTimes = [];
     }
 
-    updateSponsorText();
-    render(currentDay);
-  </script>
+    tapTimes.push(now);
+    tapTimes = tapTimes.slice(-6);
+
+    if (tapTimes.length >= 2) {
+      const avg = (tapTimes.at(-1)-tapTimes[0])/(tapTimes.length-1);
+      setBpm(60000/avg);
+    }
+  };
+
+  paintMetroButton();
+}
+
+/* 통계 */
+function showStats() {
+  const n = completedCount();
+
+  const seconds = Object.values(state.days).reduce(
+    (n,r) => n + Object.values(r.seconds).reduce((a,b) => a+b,0),
+    0
+  );
+
+  const partial = Object.values(state.days).filter(
+    r => !r.completed && Object.values(r.checked).some(Boolean)
+  ).length;
+
+  const start = Math.min(Math.max(1,state.day-14),TOTAL-29);
+  const end = start+29;
+
+  showSheet(
+    'stats',
+    t('쌓여가는 나의 연습','Your practice, accumulated'),
+    'PRACTICE JOURNAL',
+    `
+      <div class="metric-grid">
+        <div class="metric">
+          <strong>${n}</strong>
+          <small>${t('완료한 연습 회차','Completed sessions')}</small>
+        </div>
+        <div class="metric">
+          <strong>${(n/TOTAL*100).toFixed(1)}<span style="font-size:13px">%</span></strong>
+          <small>${t('전체 과정 진행률','Course progress')}</small>
+        </div>
+        <div class="metric">
+          <strong>${Math.floor(seconds/60)}</strong>
+          <small>${t('타이머 누적 시간 · 분','Tracked practice · minutes')}</small>
+        </div>
+        <div class="metric">
+          <strong>${partial}</strong>
+          <small>${t('연습 중인 회차','Sessions in progress')}</small>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>${t('연차별 기록','Progress by year')}</h3>
+        ${[1,2,3].map(y => {
+          const count = Object.entries(state.days).filter(
+            ([d,r]) => r.completed && Number(d) > (y-1)*365 && Number(d) <= y*365
+          ).length;
+
+          return `
+            <div class="progress-meta">
+              <span>YEAR ${y}</span>
+              <strong>${count} / 365</strong>
+            </div>
+            <div class="bar">
+              <span style="width:${count/365*100}%"></span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="block">
+        <h3>Day ${start}–${end}</h3>
+        <div class="heat">
+          ${Array.from({length:30},(_,i) => {
+            const d = start+i;
+            const r = state.days[d];
+
+            return `
+              <button data-jump="${d}"
+                class="${
+                  r?.completed
+                    ? 'done'
+                    : r && Object.values(r.checked).some(Boolean)
+                      ? 'partial'
+                      : ''
+                } ${d === state.day ? 'current' : ''}"
+                aria-label="Day ${d} · ${r?.completed ? t('완료','Complete') : t('미완료','Incomplete')}">
+                ${d}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <p>${t(
+          '민트: 완료 · 진초록: 연습 중 · 노란 테두리: 선택한 회차. 회차를 누르면 이동합니다.',
+          'Mint: complete · Dark green: in progress · Gold outline: selected. Tap a session to open it.'
+        )}</p>
+      </div>
+
+      <div class="block">
+        <p>${t(
+          '기존 완료 기록은 그대로 보존됩니다. 타이머 시간은 이번 버전에서 측정한 값만 집계합니다. 회차와 실제 날짜가 다르므로 연속 출석일로 표시하지 않습니다.',
+          'Imported completions are preserved. Tracked time includes only measurements made in this version. Session counts are independent of calendar dates.'
+        )}</p>
+      </div>
+    `
+  );
+
+  bindJumps();
+}
+
+/* 백업 및 복원 */
+function download(name,content,type) {
+  const blob = new Blob([content],{type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+
+  a.href = url;
+  a.download = name;
+
+  document.body.append(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+}
+
+function exportBackup() {
+  checkpoint();
+
+  download(
+    '1095-guitar-backup-'+new Date().toISOString().slice(0,10)+'.json',
+    JSON.stringify({
+      app: '1095-jazz-guitar',
+      exportedAt: new Date().toISOString(),
+      state
+    },null,2),
+    'application/json'
+  );
+
+  toast(t('백업 파일을 내려받았습니다.','Backup downloaded.'));
+}
+
+function exportJournal() {
+  checkpoint();
+
+  const quote = s => '"'+String(s).replace(/"/g,'""')+'"';
+
+  const rows = [[
+    'Day','Key','Scale','Tune','Target minutes',
+    'Completed','Tracked seconds','Notes'
+  ]];
+
+  for (const [d,r] of Object.entries(state.days).sort(
+    (a,b) => Number(a[0])-Number(b[0])
+  )) {
+    if (
+      !r.completed &&
+      !r.memo &&
+      !Object.values(r.checked).some(Boolean) &&
+      !Object.values(r.seconds).some(Boolean)
+    ) continue;
+
+    const c = curriculum(Number(d),r.mode);
+
+    rows.push([
+      d,
+      c.root,
+      c.p.en,
+      c.tune,
+      r.mode,
+      r.completed,
+      Object.values(r.seconds).reduce((a,b) => a+b,0).toFixed(0),
+      r.memo
+    ]);
+  }
+
+  download(
+    '1095-practice-journal.csv',
+    '\uFEFF'+rows.map(r => r.map(s =>
+      quote(/^[=+@\-\t\r]/.test(String(s)) ? "'"+s : s)
+    ).join(',')).join('\r\n'),
+    'text/csv;charset=utf-8'
+  );
+}
+
+let pendingImport = null;
+
+async function readBackup(file) {
+  if (!file) return;
+
+  if (file.size > 5*1024*1024) {
+    toast(t(
+      '5MB 이하의 백업 파일을 선택하세요.',
+      'Choose a backup file under 5 MB.'
+    ));
+    return;
+  }
+
+  try {
+    const raw = JSON.parse(await file.text());
+
+    if (raw.app !== '1095-jazz-guitar') throw Error('invalid');
+
+    pendingImport = cleanState(raw.state);
+
+    const n = Object.values(pendingImport.days).filter(r => r.completed).length;
+
+    $('import-preview').hidden = false;
+
+    $('import-summary').textContent = t(
+      `완료 ${n}회차 · 저장 ${Object.keys(pendingImport.days).length}회차. 현재 기록과 합치며, 같은 회차의 체크·시간·메모·완료 상태는 백업 내용으로 바뀝니다.`,
+      `Backup: ${n} complete, ${Object.keys(pendingImport.days).length} saved sessions. Merge with current data; backup values replace matching sessions.`
+    );
+  } catch {
+    pendingImport = null;
+    $('import-preview').hidden = true;
+
+    toast(t(
+      '올바른 1095 기타 백업 파일이 아닙니다.',
+      'This is not a valid 1095 Guitar backup.'
+    ));
+  }
+}
+
+function applyImport() {
+  if (!pendingImport) return;
+
+  exportBackup();
+  flushTimer();
+  focusTimer = null;
+  stopMetro();
+
+  state = {
+    ...pendingImport,
+    days: {
+      ...state.days,
+      ...pendingImport.days
+    }
+  };
+
+  pendingImport = null;
+
+  save();
+  closeSheet();
+  render();
+
+  toast(t(
+    '복원했습니다. 복원 전 기록도 백업으로 내려받았습니다.',
+    'Restored. Your previous data was also downloaded as a backup.'
+  ));
+}
+
+/* 더보기 */
+function showMore() {
+  showSheet(
+    'more',
+    t('기록과 설정','Your practice, your way'),
+    'JUN KIM · JAZZ LAB',
+    `
+      <button class="list-btn" id="stats-open">
+        <span>
+          ${t('연습 통계 & 회차별 기록','Practice statistics & session history')}
+          <small>${t('나의 1095일 여정 돌아보기','Look back on your 1095-session journey')}</small>
+        </span>
+        <span>→</span>
+      </button>
+
+      <hr class="divider">
+
+      <div class="block">
+        <h3>${t('백업 & 내보내기','Backup & export')}</h3>
+
+        <p>${t(
+          '기록은 현재 브라우저에 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요. 같은 주소에 업데이트하면 이전 앱의 완료 기록과 메모를 자동으로 가져옵니다.',
+          'Records live in this browser. Back up before switching devices or clearing browser data. Updating at the same URL imports original completions and notes automatically.'
+        )}</p>
+
+        <div class="stack" style="margin-top:14px">
+          <button id="backup">
+            ↓ ${t('전체 기록 백업 · JSON','Back up all records · JSON')}
+          </button>
+          <button id="journal">
+            ↓ ${t('연습 일지 내보내기 · CSV','Export practice journal · CSV')}
+          </button>
+        </div>
+
+        <label class="field-label" for="restore" style="margin-top:18px">
+          ${t('백업 파일에서 복원','Restore from backup')}
+        </label>
+
+        <input id="restore" type="file" accept=".json,application/json"
+          style="width:100%;font-size:12px">
+
+        <div id="import-preview" hidden>
+          <p id="import-summary"></p>
+          <button id="import-confirm" style="width:100%;margin-top:12px">
+            ${t('현재 기록 백업 후 복원하기','Back up current records & restore')}
+          </button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>${t('연습 방법','How to practice')}</h3>
+
+        <p>${t(
+          '체크는 직접 연습을 마친 뒤 표시하세요. 타이머는 보조 도구이며 완료의 필수 조건은 아닙니다. 180분 모드에서는 각 영역이 45분입니다. 집중이 떨어지면 영역 사이에 충분히 쉬세요. 표시 시간은 목표이며 실제 타이머 측정값과 구분됩니다.',
+          'Check tasks after practicing. Timers are optional. In 180-minute mode each area receives 45 minutes. Rest between blocks when needed. Targets and measured practice time are separate.'
+        )}</p>
+
+        <p>${t(
+          'CAGED/3NPS 포지션 번호는 연습 순번입니다. 지판 지도에서 실제 구성음을 확인하고, 사용하는 교재의 운지와 연결하세요.',
+          'CAGED/3NPS numbers indicate practice positions. Use the fretboard map to locate notes and connect them with your book’s fingerings.'
+        )}</p>
+      </div>
+
+      <div class="block">
+        <h3>${t('준킴의 다른 연습실','More from Jun Kim')}</h3>
+
+        <div class="stack" style="margin-top:12px">
+          <a href="https://jazzography.github.io/harmony-buster/"
+            target="_blank" rel="noopener noreferrer">Harmony Buster ↗</a>
+
+          <a href="${PLAYLIST}" target="_blank" rel="noopener noreferrer">
+            ${t('기타 해설 강의 ↗','Guitar lesson playlist ↗')}
+          </a>
+
+          <a href="https://www.youtube.com/channel/UCI8PtsibK2wGkrvaKUdW0kg/join"
+            target="_blank" rel="noopener noreferrer">
+            ${t('Jun Kim 유튜브 멤버십 ↗','Jun Kim YouTube membership ↗')}
+          </a>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Buy JunKim a Coffee</h3>
+
+        <p>${t(
+          '연습에 도움이 되었다면, 커피 한 잔으로 응원해 주세요.',
+          'If this helps your practice, you can support Jun Kim with a coffee.'
+        )}</p>
+
+        <div class="support">
+          <a href="https://qr.kakaopay.com/FMnnbr8OU"
+            target="_blank" rel="noopener noreferrer">
+            ${t('카카오페이 ↗','KakaoPay ↗')}
+          </a>
+
+          <a href="https://ko-fi.com/junkimmusic"
+            target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+        </div>
+      </div>
+
+      <p class="muted" style="text-align:center;font-size:10px">
+        1095 JAZZ GUITAR · 2.1<br>
+        Practice with intention. Play with freedom.
+      </p>
+    `
+  );
+
+  $('stats-open').onclick = showStats;
+  $('backup').onclick = exportBackup;
+  $('journal').onclick = exportJournal;
+  $('restore').onchange = e => readBackup(e.target.files[0]);
+  $('import-confirm').onclick = applyImport;
+}
+
+function checkpoint() {
+  if (focusTimer?.running) {
+    const f = focusTimer;
+    const r = dayRecord(f.day);
+    r.seconds[f.id] = (r.seconds[f.id] || 0) + elapsedTimer();
+    f.started = Date.now();
+  }
+
+  save();
+}
+
+/* 이벤트 연결 */
+$('lang').onclick = () => {
+  checkpoint();
+
+  state.lang = state.lang === 'ko' ? 'en' : 'ko';
+
+  save();
+  render();
+
+  if (activeSheet === 'course') showCourse();
+  else if (activeSheet === 'tools') showTools();
+  else if (activeSheet === 'more') showMore();
+  else if (activeSheet === 'stats') showStats();
+};
+
+$('close-sheet').onclick = () => {
+  closeSheet();
+  render();
+};
+
+$('sheet').addEventListener('cancel',e => {
+  e.preventDefault();
+  closeSheet();
+  render();
+});
+
+$('sheet').addEventListener('click',e => {
+  if (e.target === $('sheet')) {
+    const r = $('sheet').getBoundingClientRect();
+
+    if (
+      e.clientY < r.top ||
+      e.clientX < r.left ||
+      e.clientX > r.right
+    ) {
+      closeSheet();
+      render();
+    }
+  }
+});
+
+document.querySelectorAll('[data-nav]').forEach(b => {
+  b.onclick = () => {
+    if (b.dataset.nav === 'home') {
+      closeSheet();
+      render();
+      window.scrollTo({top:0,behavior:'smooth'});
+    } else if (b.dataset.nav === 'course') {
+      showCourse();
+    } else if (b.dataset.nav === 'tools') {
+      showTools();
+    } else {
+      showMore();
+    }
+  };
+});
+
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) {
+    stopTempoHolds();
+    checkpoint();
+    stopMetro();
+  }
+});
+
+window.addEventListener('pagehide',() => {
+  stopTempoHolds();
+  checkpoint();
+  stopMetro();
+});
+
+window.addEventListener('blur',stopTempoHolds);
+
+/* 다른 탭에서 변경된 기록 반영 */
+window.addEventListener('storage',e => {
+  if (e.key === STORE && e.newValue) {
+    try {
+      const incoming = cleanState(JSON.parse(e.newValue));
+
+      if (focusTimer?.running) {
+        const f = focusTimer;
+        const r = incoming.days[f.day] || (incoming.days[f.day] = dayRecord(f.day));
+
+        r.seconds[f.id] = Math.max(
+          r.seconds[f.id] || 0,
+          (dayRecord(f.day).seconds[f.id] || 0) + elapsedTimer()
+        );
+      }
+
+      state = incoming;
+      focusTimer = null;
+
+      closeSheet();
+      render();
+
+      toast(t(
+        '다른 탭에서 바뀐 기록을 불러왔습니다.',
+        'Loaded updated records from another tab.'
+      ));
+    } catch {
+      toast(t(
+        '다른 탭의 기록을 읽을 수 없습니다. 백업을 확인해 주세요.',
+        'Could not read changes from another tab. Check your backup.'
+      ));
+    }
+  }
+});
+
+render();
+if (!read(STORE)) save();
+</script>
 </body>
 </html>
